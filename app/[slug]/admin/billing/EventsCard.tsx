@@ -67,6 +67,7 @@ function EventBlock({ kind, slug, claims, canApply }: { kind: EventKind; slug: s
         <span style={{ fontSize: 16, fontWeight: 700 }}>{ev.title}</span>
       </div>
       <div style={{ fontSize: 14, color: '#5A6270', lineHeight: 1.7 }}>{ev.short}</div>
+      {kind === 'feedback' && <div style={{ fontSize: 13, color: '#5A6270' }}>의견은 메뉴의 <a href={`/${slug}/admin/feedback`} style={{ color: '#1E5645', fontWeight: 700 }}>💬 의견 보내기</a>에서 언제든 여러 번 보낼 수 있고, 거기서 이 이벤트도 함께 신청할 수 있습니다.</div>}
       {latest && <StatusLine c={latest} />}
 
       {!done && canApply && !open && (

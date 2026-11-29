@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { AdminMobileBar } from '@/components/admin/AdminMobileBar';
 
-type Active = 'academies' | 'hidden' | 'diagnosis' | 'events' | 'blog' | 'settings';
+type Active = 'academies' | 'hidden' | 'diagnosis' | 'events' | 'feedback' | 'blog' | 'settings';
 
 const navItems = [
   {
@@ -49,6 +49,16 @@ const navItems = [
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <rect x="3" y="8" width="18" height="13" rx="1" />
         <path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s4 1 6 1c2 0 6 2 6-1s-4-3-6 1" />
+      </svg>
+    ),
+  },
+  {
+    key: 'feedback' as Active,
+    href: '/platform/feedback',
+    label: '의견함',
+    icon: (
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       </svg>
     ),
   },

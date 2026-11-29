@@ -29,6 +29,11 @@ export function HelpBot({ slug }: { slug: string }) {
   const pathname = usePathname() ?? '';
   const current = topicForPath(pathname, slug, HELP_TOPICS);
   const [open, setOpen] = useState(false);
+  // 지금 보던 화면을 함께 넘겨 의견 보내기로 이동
+  const goFeedback = () => {
+    const from = window.location.pathname;
+    window.location.href = `/${slug}/admin/feedback${from.startsWith(`/${slug}/admin`) ? `?from=${encodeURIComponent(from)}` : ''}`;
+  };
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState('');
   const seq = useRef(0);
@@ -115,6 +120,7 @@ export function HelpBot({ slug }: { slug: string }) {
             딱 맞는 답을 찾지 못했습니다. 짧은 낱말로 다시 물어보시거나(예: &ldquo;직원 초대&rdquo;, &ldquo;야간 발송&rdquo;), 아래에서 메뉴를 골라 사용법을 보세요.
             <div style={{ marginTop: 8 }}>
               <button type="button" style={chip} onClick={() => push({ from: 'bot', kind: 'menus' })}>메뉴별 사용법 보기</button>
+              <button type="button" style={chip} onClick={goFeedback}>더클에 의견 보내기</button>
             </div>
             <div style={{ marginTop: 8, fontSize: 13, color: '#5A6270' }}>그래도 해결되지 않으면 {HELP_CONTACT_EMAIL} 로 문의해 주세요.</div>
           </div>
@@ -161,6 +167,7 @@ export function HelpBot({ slug }: { slug: string }) {
               <div style={{ fontSize: 12, color: '#C8CDD5', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{current ? `지금 메뉴: ${current.label}` : '메뉴를 골라 주세요'}</div>
             </div>
             <button type="button" onClick={() => push({ from: 'bot', kind: 'menus' })} style={{ height: 30, padding: '0 10px', borderRadius: 8, border: '1px solid #3E4652', background: 'transparent', color: '#FFFFFF', font: 'inherit', fontSize: 12, cursor: 'pointer', whiteSpace: 'nowrap' }}>전체 메뉴</button>
+            <button type="button" onClick={goFeedback} style={{ height: 30, padding: '0 10px', borderRadius: 8, border: 'none', background: '#F5B700', color: '#1B2430', font: 'inherit', fontSize: 12, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>의견 보내기</button>
             <button type="button" onClick={() => setOpen(false)} aria-label="닫기" style={{ width: 30, height: 30, borderRadius: 8, border: 'none', background: 'transparent', color: '#FFFFFF', fontSize: 20, cursor: 'pointer', lineHeight: 1 }}>×</button>
           </div>
 

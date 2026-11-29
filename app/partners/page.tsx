@@ -82,7 +82,7 @@ export default async function PartnersPage() {
             <h2 style={{ margin: 0, fontSize: 24 }}>부탁드리는 것은 두 가지뿐입니다</h2>
             <ol style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 10, fontSize: 16, lineHeight: 1.7, color: '#3C4659' }}>
               <li><b>실제로 써 주세요.</b> 홈페이지로 상담 신청을 받고, 학생부나 출결처럼 필요한 기능을 평소처럼 써 보시면 됩니다.</li>
-              <li><b>불편한 점을 알려 주세요.</b> 한 달에 한 번 정도 짧은 통화나 관리자 화면의 개선 제안으로 충분합니다.</li>
+              <li><b>불편한 점을 알려 주세요.</b> 한 달에 한 번 정도 짧은 통화나 관리자 화면의 &lsquo;의견 보내기&rsquo;로 충분합니다.</li>
             </ol>
             <div style={{ fontSize: 14, color: '#5A6478', lineHeight: 1.7 }}>후기 작성이나 홍보는 의무가 아닙니다.</div>
           </div>

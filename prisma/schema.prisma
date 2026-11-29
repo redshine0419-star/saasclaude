@@ -94,6 +94,7 @@ model Tenant {
   refundPolicyText     RefundPolicyText?
   leads                Lead[]
   eventClaims          EventClaim[]
+  feedbacks            Feedback[]
   consents             Consent[]
   posts                Post[]
   reviews              Review[]
@@ -1420,4 +1421,28 @@ model EventClaim {
   @@index([tenantId, kind])
   @@index([status, createdAt])
   @@map("event_claims")
+}
+
+/// 학원 의견함 (2026-11-29) — 원장·직원이 관리자에서 횟수 제한 없이 보내는 개선 의견.
+/// category: inconvenience | feature | bug · status: new | reviewing | planned | done | onhold
+model Feedback {
+  id              String    @id @default(cuid())
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @default(now()) @updatedAt
+  tenantId        String
+  authorEmail     String
+  authorRole      String // owner | staff
+  category        String
+  content         String
+  pagePath        String? // 보낼 때 보던 관리자 화면
+  status          String    @default("new")
+  operatorNote    String? // 운영자 답변 (원장에게 보인다)
+  statusChangedAt DateTime?
+  eventClaimId    String? // '개선 제안 1개월 무료' 이벤트 신청으로도 쓴 경우
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@index([status, createdAt])
+  @@map("feedbacks")
 }

@@ -25,6 +25,7 @@ type ActiveKey =
   | 'students'
   | 'attendance'
   | 'billing'
+  | 'feedback'
   | 'resources';
 
 interface AdminSideProps {
@@ -116,6 +117,7 @@ const ACTIVE_LABEL: Record<ActiveKey, string> = {
   students: '학생부',
   attendance: '출결',
   billing: '결제',
+  feedback: '의견 보내기',
   resources: '자료실',
 };
 
@@ -162,6 +164,7 @@ export function AdminSide({ slug, tenantName, active }: AdminSideProps) {
       {!kakaoOn && <NavItem href={`${base}/kakao/log`} label="광고 수신 동의" active={active === 'kakaolog'} />}
       <NavItem href={`${base}/billing`} label="결제" active={active === 'billing'} />
       <NavItem href={`${base}/settings`} label="설정" active={active === 'settings'} />
+      <NavItem href={`${base}/feedback`} label="💬 의견 보내기" active={active === 'feedback'} />
       <NavItem href={`/${slug}`} label="내 홈페이지 보기 ↗" active={false} />
     </>
   );
