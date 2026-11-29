@@ -44,6 +44,7 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getPublishedPost(slug);
   if (!post) notFound();
   const blocks = parseMarkdown(post.body);
+  const partnerLeft = await partnerSlotsLeft();
   const toc = tableOfContents(blocks);
   const related = await relatedPosts(post);
 
@@ -83,9 +84,10 @@ export default async function BlogPostPage({ params }: Props) {
             </nav>
           )}
           <div style={{ marginTop: 8 }}>
-            <Markdown blocks={blocks} />
+            <Markdown blocks={blocks} partnerLeft={partnerLeft} />
           </div>
-          <BlogBottomCta partnerLeft={await partnerSlotsLeft()} />
+          {/* 본문에 배너 자리([[진단]])가 있으면 끝 배너는 겹치지 않게 뺀다 */}
+          {!blocks.some((b) => b.t === 'cta') && <BlogBottomCta partnerLeft={partnerLeft} />}
         </article>
 
         {related.length > 0 && (

@@ -3,9 +3,10 @@ import type { ReactNode } from 'react';
 import { parseMarkdown, type Block, type Inline } from '@/lib/blog/markdown';
 
 /** 블로그 본문 — 마크다운을 React 요소로 그린다 (HTML을 넣지 않는다) */
-export function Markdown({ source, blocks }: { source?: string; blocks?: Block[] }) {
+/** partnerLeft: 첫 파트너 학원 남은 자리 — 있으면 본문 [[진단]] 자리도 파트너 모집 배너로 보인다 */
+export function Markdown({ source, blocks, partnerLeft = 0 }: { source?: string; blocks?: Block[]; partnerLeft?: number }) {
   const list = blocks ?? parseMarkdown(source ?? '');
-  return <div className="blog-prose">{list.map((b, i) => <BlockView key={i} b={b} />)}</div>;
+  return <div className="blog-prose">{list.map((b, i) => <BlockView key={i} b={b} partnerLeft={partnerLeft} />)}</div>;
 }
 
 function inl(c: Inline[]): ReactNode {
@@ -25,7 +26,7 @@ function inl(c: Inline[]): ReactNode {
   });
 }
 
-function BlockView({ b }: { b: Block }) {
+function BlockView({ b, partnerLeft }: { b: Block; partnerLeft: number }) {
   switch (b.t) {
     case 'h2': return <h2 id={b.id}>{inl(b.c)}</h2>;
     case 'h3': return <h3>{inl(b.c)}</h3>;
@@ -63,7 +64,7 @@ function BlockView({ b }: { b: Block }) {
           </table>
         </div>
       );
-    case 'cta': return <BlogCta />;
+    case 'cta': return <BlogBottomCta partnerLeft={partnerLeft} />;
   }
 }
 
