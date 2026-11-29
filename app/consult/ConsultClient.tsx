@@ -133,7 +133,7 @@ export function ConsultClient({ partnerSlotsLeft = 0 }: { partnerSlotsLeft?: num
                 <input type="checkbox" checked={partner} onChange={(e) => setPartner(e.target.checked)} style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0 }} />
                 <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   <span style={{ fontSize: 15, fontWeight: 700 }}>첫 파트너 학원으로도 신청합니다</span>
-                  <span style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.6 }}>오픈일부터 12개월 무료 + 홈페이지 세팅을 함께 도와드립니다. 10곳 중 {partnerSlotsLeft}곳 남음. <a href="/partners" target="_blank" rel="noopener noreferrer" style={{ color: '#14213D' }}>자세히</a></span>
+                  <span style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.6 }}>10곳 한정 · 오픈일부터 12개월 무료 + 홈페이지 세팅을 함께 도와드립니다. <a href="/partners" target="_blank" rel="noopener noreferrer" style={{ color: '#14213D' }}>자세히</a></span>
                 </span>
               </label>
             )}

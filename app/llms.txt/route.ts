@@ -40,7 +40,7 @@ export async function GET() {
     `- 스탠다드: 재원생 50명까지 ${won(prices.standard)}`,
     `- 플러스: 재원생 51명 이상 ${won(prices.plus)}`,
     '- 모든 요금제의 기능은 같고, 재원생 수(학생부 "재원" 상태)로 구간이 정해진다',
-    ...(partnerLeft > 0 ? [`- 첫 파트너 학원 모집: ${PARTNER_SLOTS}곳 한정(${partnerLeft}곳 남음), 오픈일부터 ${PARTNER_FREE_MONTHS}개월 무료 + 홈페이지 세팅 지원 (${SITE_URL}/partners)`] : []),
+    ...(partnerLeft > 0 ? [`- 첫 파트너 학원 모집: ${PARTNER_SLOTS}곳 한정, 오픈일부터 ${PARTNER_FREE_MONTHS}개월 무료 + 홈페이지 세팅 지원 (${SITE_URL}/partners)`] : []),
     `- 이벤트: ${EVENTS.feedback.title} ${EVENTS.feedback.months}개월 무료, ${EVENTS.blog.title} ${EVENTS.blog.months}개월 무료 (학원당 이벤트마다 1회)`,
     '',
     '## 자주 묻는 질문',

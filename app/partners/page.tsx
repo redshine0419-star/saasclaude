@@ -40,7 +40,7 @@ export default async function PartnersPage() {
       <section style={{ padding: 'clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px)', background: '#14213D', color: '#FFFFFF' }}>
         <div style={{ maxWidth: 820, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 22, alignItems: 'flex-start' }}>
           <span style={{ padding: '6px 14px', borderRadius: 6, background: '#F5B700', color: '#14213D', fontSize: 14, fontWeight: 700 }}>
-            {open ? `${PARTNER_SLOTS}곳 한정 · ${left}곳 남음` : `${PARTNER_SLOTS}곳 모집 마감`}
+            {open ? `${PARTNER_SLOTS}곳 한정 모집` : `${PARTNER_SLOTS}곳 모집 마감`}
           </span>
           <h1 style={{ margin: 0, fontSize: 'clamp(32px, 4.6vw, 56px)', lineHeight: 1.25, letterSpacing: '-1px', wordBreak: 'keep-all' }}>
             더클과 함께 만들어 갈<br />첫 파트너 학원을 모십니다
@@ -118,7 +118,7 @@ export default async function PartnersPage() {
             ))}
           </div>
           <div style={{ textAlign: 'center', marginTop: 12 }}>
-            <Link href="/consult?partner=1" style={cta}>{open ? `파트너 신청하기 (${left}곳 남음)` : '모집이 마감되었습니다'}</Link>
+            <Link href="/consult?partner=1" style={cta}>{open ? '파트너 신청하기' : '모집이 마감되었습니다'}</Link>
           </div>
         </div>
       </section>

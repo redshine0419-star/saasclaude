@@ -79,7 +79,7 @@ export function BlogBottomCta({ partnerLeft }: { partnerLeft: number }) {
     <aside className="blog-cta">
       <div>
         <b>더클 첫 파트너 학원을 모집합니다 — 12개월 무료</b>
-        <span>홈페이지 세팅을 함께 도와드리고, 써 보시며 불편한 점만 알려 주시면 됩니다. 10곳 중 {partnerLeft}곳 남음.</span>
+        <span>홈페이지 세팅을 함께 도와드리고, 써 보시며 불편한 점만 알려 주시면 됩니다. 10곳 한정.</span>
       </div>
       <Link href="/partners">파트너 신청하기 →</Link>
     </aside>
