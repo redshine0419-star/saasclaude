@@ -44,6 +44,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v17', slug: 'student-privacy-consent', oldBodySha256: ['b7886ea911760b2f93339b714ed5b7fa0da99e3ca824241c5cecf06802ed5a38'], evenIfPublished: true },
   // v18: academy-review-result-ads를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v18', slug: 'academy-review-result-ads', oldBodySha256: ['48fd6db2d944d22b7b4d7df0e6ae82f69f4a5620b9d84f651e503ccea21e6bf5'] },
+  // v19: 홍보 채널 글 — 배너 위에 첫 파트너 학원 모집 안내 한 줄 (v14가 이미 돌았으면 이걸로 바꾼다)
+  { marker: 'seed:blog-drafts:v19', slug: 'homepage-blog-instagram', oldBodySha256: ['d44ae95b9ec5665393a6198720feb3cce2b3785e20f4822b12eed2273550d549', 'fb1d7afbcb0ffe0a144074a3fbd7ac56a918ae919be7f851c8b2c57e866e5ab3'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
