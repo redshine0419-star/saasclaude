@@ -1,6 +1,10 @@
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, ORG_ID, breadcrumb, webPage } from '@/lib/seo/jsonld';
 import { ConsultClient } from './ConsultClient';
+import { partnerSlotsLeft } from '@/lib/partners';
+
+// 파트너 남은 자리를 보여 주므로 5분마다 다시 만든다
+export const revalidate = 300;
 
 const TITLE = '학원 홈페이지 무료 진단 — 모바일·검색·상담 신청 점검 | 더클';
 const DESC = '지금 쓰는 학원 홈페이지·블로그 주소를 넣으면 모바일 화면, 검색 노출, 상담 신청 구조, 학원 정보 표기를 바로 점검해 드립니다. 무료입니다.';
@@ -29,11 +33,12 @@ const DIAGNOSIS_SERVICE = {
   },
 };
 
-export default function ConsultPage() {
+export default async function ConsultPage() {
+  const slots = await partnerSlotsLeft();
   return (
     <>
       <JsonLd nodes={[webPage({ path: '/consult', name: TITLE, description: DESC, extra: { mainEntity: { '@id': `${SITE_URL}/consult#service` } } }), DIAGNOSIS_SERVICE, breadcrumb([{ name: '무료 진단', path: '/consult' }])]} />
-      <ConsultClient />
+      <ConsultClient partnerSlotsLeft={slots} />
     </>
   );
 }

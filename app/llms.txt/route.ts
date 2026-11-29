@@ -5,6 +5,7 @@ import { EVENTS } from '@/lib/events';
 import { AUDIENCE, SERVICE_DEFINITION, SERVICE_FEATURES, SITE_URL, homeFaq } from '@/lib/seo/jsonld';
 import { getPlanPrices } from '@/lib/seo/prices';
 import { OPERATOR } from '@/lib/legal/documents';
+import { PARTNER_FREE_MONTHS, PARTNER_SLOTS, partnerSlotsLeft } from '@/lib/partners';
 
 /**
  * /llms.txt — AI 검색(ChatGPT·Perplexity·Claude 등)이 더클을 정확히 요약하도록 돕는 안내 파일 (llmstxt.org 형식).
@@ -13,11 +14,12 @@ import { OPERATOR } from '@/lib/legal/documents';
 export const revalidate = 3600;
 
 export async function GET() {
-  const [prices, posts] = await Promise.all([
+  const [prices, posts, partnerLeft] = await Promise.all([
     getPlanPrices(),
     prisma.blogPost
       .findMany({ where: publishedWhere(), orderBy: { publishedAt: 'desc' }, take: 50, select: { slug: true, title: true, summary: true, category: true } })
       .catch(() => []),
+    partnerSlotsLeft(),
   ]);
   const won = (n: number) => `월 ${n.toLocaleString('ko-KR')}원`;
   const lines = [
@@ -38,6 +40,7 @@ export async function GET() {
     `- 스탠다드: 재원생 50명까지 ${won(prices.standard)}`,
     `- 플러스: 재원생 51명 이상 ${won(prices.plus)}`,
     '- 모든 요금제의 기능은 같고, 재원생 수(학생부 "재원" 상태)로 구간이 정해진다',
+    ...(partnerLeft > 0 ? [`- 첫 파트너 학원 모집: ${PARTNER_SLOTS}곳 한정(${partnerLeft}곳 남음), 오픈일부터 ${PARTNER_FREE_MONTHS}개월 무료 + 홈페이지 세팅 지원 (${SITE_URL}/partners)`] : []),
     `- 이벤트: ${EVENTS.feedback.title} ${EVENTS.feedback.months}개월 무료, ${EVENTS.blog.title} ${EVENTS.blog.months}개월 무료 (학원당 이벤트마다 1회)`,
     '',
     '## 자주 묻는 질문',

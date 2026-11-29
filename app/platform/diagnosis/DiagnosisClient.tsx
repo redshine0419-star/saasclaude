@@ -14,6 +14,7 @@ type DiagRequest = {
   subject: string;
   phone: string | null;
   email: string | null;
+  partnerApply: boolean;
   currentUrl: string | null;
   status: string;
   resultNote: string | null;
@@ -194,7 +195,10 @@ export function DiagnosisClient({ requests }: { requests: DiagRequest[] }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>{r.academyName}</td>
+                  <td style={{ padding: '14px 20px', fontWeight: 600 }}>
+                    {r.academyName}
+                    {r.partnerApply && <span style={{ marginLeft: 6, padding: '2px 7px', borderRadius: 6, background: '#FFF3CC', color: '#5C4300', fontSize: 11, fontWeight: 700, whiteSpace: 'nowrap' }}>⭐ 파트너 신청</span>}
+                  </td>
                   <td style={{ padding: '14px 16px', color: '#5A6270' }}>{r.area}</td>
                   <td style={{ padding: '14px 16px', color: '#5A6270' }}>{r.subject}</td>
                   <td style={{ padding: '14px 16px', color: '#5A6270' }}>{maskedContact(r)}</td>
@@ -261,6 +265,7 @@ export function DiagnosisClient({ requests }: { requests: DiagRequest[] }) {
           </div>
 
           <div style={{ fontSize: 13, color: '#5A6270', lineHeight: 1.7 }}>
+            {selected.partnerApply && <div style={{ fontWeight: 700, color: '#5C4300' }}>⭐ 첫 파트너 학원 신청 — 연락 후 홈페이지를 만들면 플랫폼 › 학원 상세에서 &lsquo;첫 파트너 학원으로 선정&rsquo;</div>}
             <div>{selected.subject} · {selected.area}</div>
             {selected.email && <div>이메일: {selected.email}</div>}
             {selected.phone && <div>연락처: {selected.phone} <span style={{ color: '#9AA3AF' }}>(예전 신청)</span></div>}

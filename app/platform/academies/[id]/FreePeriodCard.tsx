@@ -7,6 +7,8 @@ import { EVENTS, isEventKind } from '@/lib/events';
 
 export type FreePeriodInfo = {
   tenantId: string;
+  /** 파트너 남은 자리 (전체 10곳 기준) */
+  partnerSlotsLeft: number;
   planStatus: string;
   betaEndsAt: string | null;
   nextBillingAt: string | null;
@@ -14,7 +16,7 @@ export type FreePeriodInfo = {
 };
 
 const MONTHS = [1, 2, 3, 6, 12];
-const label = (k: string) => (k === 'manual' ? '운영자 추가' : isEventKind(k) ? EVENTS[k].title : k);
+const label = (k: string) => (k === 'manual' ? '운영자 추가' : k === 'partner' ? '첫 파트너 학원' : isEventKind(k) ? EVENTS[k].title : k);
 
 /** 플랫폼 관리자 › 학원 상세 — 무료 기간 직접 추가 */
 export function FreePeriodCard({ info }: { info: FreePeriodInfo }) {
@@ -25,6 +27,24 @@ export function FreePeriodCard({ info }: { info: FreePeriodInfo }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const paying = info.planStatus === 'paid' && info.nextBillingAt;
+
+  const isPartner = info.history.some((h) => h.kind === 'partner');
+  async function makePartner() {
+    if (!confirm('이 학원을 첫 파트너 학원으로 선정할까요? 오픈일부터 12개월까지 무료로 바뀌고 원장님께 알림이 갑니다.')) return;
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch(`/api/platform/academies/${info.tenantId}/partner`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ note: reason }) });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) return setMsg({ ok: false, text: d.error ?? '선정하지 못했습니다.' });
+      setMsg({ ok: true, text: `파트너로 선정했습니다. ${formatKstDate(d.until)}까지 무료입니다.` });
+      router.refresh();
+    } catch {
+      setMsg({ ok: false, text: '선정하지 못했습니다.' });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function grant() {
     if (!reason.trim()) return setMsg({ ok: false, text: '사유를 적어 주세요.' });
@@ -48,6 +68,18 @@ export function FreePeriodCard({ info }: { info: FreePeriodInfo }) {
   return (
     <div style={{ padding: 20, borderRadius: 14, background: '#FFFFFF', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={{ fontSize: 14, fontWeight: 700 }}>무료 기간 추가</div>
+      <div style={{ padding: 12, borderRadius: 10, background: isPartner ? '#E4EEE9' : '#FFF7E0', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {isPartner ? (
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#1E5645' }}>✓ 첫 파트너 학원 (오픈일부터 12개월 무료)</div>
+        ) : (
+          <>
+            <div style={{ fontSize: 13, color: '#5A4A12', lineHeight: 1.6 }}>첫 파트너 학원 남은 자리 <b>{info.partnerSlotsLeft}곳</b> / 10곳 · 선정하면 오픈일부터 12개월까지 무료</div>
+            <button type="button" disabled={busy || info.partnerSlotsLeft <= 0} onClick={makePartner} style={{ height: 36, border: 'none', borderRadius: 8, background: info.partnerSlotsLeft > 0 ? '#F5B700' : '#E2DDD2', color: '#1B2430', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: busy || info.partnerSlotsLeft <= 0 ? 'not-allowed' : 'pointer' }}>
+              {info.partnerSlotsLeft > 0 ? '첫 파트너 학원으로 선정' : '파트너 10곳이 모두 찼습니다'}
+            </button>
+          </>
+        )}
+      </div>
       <div style={{ fontSize: 13, color: '#5A6270', lineHeight: 1.6 }}>
         {paying
           ? <>유료 결제 중 · 다음 결제일 <b style={{ color: '#1B2430' }}>{formatKstDate(info.nextBillingAt!)}</b> — 추가하면 다음 결제일이 늦춰집니다.</>

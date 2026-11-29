@@ -1,7 +1,7 @@
 'use client';
 
 import { trackEvent } from '@/lib/analytics';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { FdHeader } from '@/components/fd/FdHeader';
 import { FdFooter } from '@/components/fd/FdFooter';
@@ -10,7 +10,7 @@ import { DIAGNOSIS_CONSENTS, requiredAgreed } from '@/lib/legal/consents';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function ConsultClient() {
+export function ConsultClient({ partnerSlotsLeft = 0 }: { partnerSlotsLeft?: number }) {
   const [form, setForm] = useState({
     academyName: '',
     area: '',
@@ -21,6 +21,14 @@ export function ConsultClient() {
   const [consents, setConsents] = useState<Record<string, boolean>>({ privacy: false, ad: false });
   const agreed = requiredAgreed(DIAGNOSIS_CONSENTS, consents);
   const [loading, setLoading] = useState(false);
+  const [partner, setPartner] = useState(false);
+  // /partners 에서 들어오면 (?partner=1) 파트너 신청을 미리 체크
+  useEffect(() => {
+    if (partnerSlotsLeft > 0 && new URLSearchParams(window.location.search).get('partner') === '1') {
+      const t = window.setTimeout(() => setPartner(true), 0);
+      return () => window.clearTimeout(t);
+    }
+  }, [partnerSlotsLeft]);
   const [error, setError] = useState('');
 
   const set = (field: string, value: string) => setForm((f) => ({ ...f, [field]: value }));
@@ -36,7 +44,7 @@ export function ConsultClient() {
       const res = await fetch('/api/consult', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, agreed, agreePrivacy: consents.privacy, agreeAd: consents.ad }),
+        body: JSON.stringify({ ...form, agreed, agreePrivacy: consents.privacy, agreeAd: consents.ad, partnerApply: partner && partnerSlotsLeft > 0 }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error ?? '오류가 발생했습니다.'); return; }
@@ -119,6 +127,16 @@ export function ConsultClient() {
                 style={{ height: 48, padding: '0 14px', borderRadius: 10, border: '1px solid #CDD3DD', fontSize: 15, outline: 'none', fontFamily: 'inherit', background: '#FFFFFF' }}
               />
             </label>
+
+            {partnerSlotsLeft > 0 && (
+              <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '14px 16px', borderRadius: 12, background: partner ? '#FFF3CC' : '#FFFFFF', border: `1px solid ${partner ? '#F5B700' : '#CDD3DD'}`, cursor: 'pointer' }}>
+                <input type="checkbox" checked={partner} onChange={(e) => setPartner(e.target.checked)} style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0 }} />
+                <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
+                  <span style={{ fontSize: 15, fontWeight: 700 }}>첫 파트너 학원으로도 신청합니다</span>
+                  <span style={{ fontSize: 13, color: '#4A5568', lineHeight: 1.6 }}>오픈일부터 12개월 무료 + 홈페이지 세팅을 함께 도와드립니다. 10곳 중 {partnerSlotsLeft}곳 남음. <a href="/partners" target="_blank" rel="noopener noreferrer" style={{ color: '#14213D' }}>자세히</a></span>
+                </span>
+              </label>
+            )}
 
             <ConsentList items={DIAGNOSIS_CONSENTS} values={consents} onChange={setConsents} idPrefix="diag" />
 

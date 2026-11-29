@@ -368,3 +368,10 @@ source 판별 순서: UTM → referrer (naver.com 검색/플레이스, kakao, bl
 - 기본은 꺼짐(기존 학원·데모 영향 없음). 관리자 › 홈페이지 구성에서 켜면 메인 바로 아래로 올라가고 ▲▼로 옮긴다. 내용은 학원 정보 › 원장 소개
 - 라벨: A '원장 소개', B 'DIRECTOR', C "DIRECTOR'S NOTE". 섹션 허용 목록은 `themeSections(theme)`(홈페이지·저장·버전 복원 공통)
 
+## 첫 파트너 학원 모집 (2026-11-29)
+
+- 10곳 한정, 홈페이지 오픈일(tenants.createdAt)부터 12개월 무료 + 운영자가 세팅을 함께 도움 (`lib/partners.ts`)
+- 안내 `/partners`(남은 자리는 실제 선정 수로만 계산), 서비스 사이트 메인·요금 위쪽 띠, 사이트맵·llms.txt
+- 신청: 무료 진단 신청서의 '첫 파트너 학원으로도 신청' 체크(`diagnostic_requests.partnerApply`, `/consult?partner=1`이면 미리 체크). 운영자 메일 제목·앱 알림에 [파트너 신청], 플랫폼 › 무료 진단 목록에 배지
+- 선정: 플랫폼 › 학원 상세 › '첫 파트너 학원으로 선정'(`/api/platform/academies/[id]/partner`) → 무료 종료일을 오픈일+12개월로(이미 더 길면 그대로, 결제 중이면 다음 결제일), `event_claims` kind=partner, 원장 알림·메일. 10곳이 차면 선정 버튼·신청 체크·배너가 사라진다
+

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FdHeader } from '@/components/fd/FdHeader';
 import { FdFooter } from '@/components/fd/FdFooter';
 import { SampleSlider } from '@/components/fd/SampleSlider';
+import { PartnerBanner } from '@/components/fd/PartnerBanner';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, faqPage, homeFaq, organization, softwareApp, webPage, website } from '@/lib/seo/jsonld';
 import { getPlanPrices } from '@/lib/seo/prices';
@@ -93,6 +94,7 @@ export default async function MarketingHome() {
     <div data-theme="fd" style={{ fontFamily: "'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif", background: '#FFFFFF', color: '#14213D' }}>
       <JsonLd nodes={[organization(), website(), softwareApp(prices), webPage({ path: '/', name: HOME_TITLE, description: HOME_DESC, extra: { about: { '@id': `${SITE_URL}/#software` } } }), faqPage(faq, '/')]} />
       <FdHeader active="home" />
+      <PartnerBanner />
 
       {/* Hero */}
       <section style={{ padding: 'clamp(48px, 7vw, 96px) clamp(20px, 4vw, 56px) clamp(56px, 7vw, 104px)' }}>

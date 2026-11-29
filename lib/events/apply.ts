@@ -2,12 +2,13 @@ import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { notifyOwner } from '@/lib/notify/owner';
 import { formatKstDate } from '@/lib/format-date';
-import { EVENTS, isEventKind, planExtension, resetBetaNotices, type ExtensionPlan } from './index';
+import { EVENTS, addMonths, isEventKind, planExtension, resetBetaNotices, type ExtensionPlan } from './index';
+import { PARTNER_FREE_MONTHS, PARTNER_SLOTS } from '@/lib/partners';
 
 type TenantForExtension = { id: string; lifecycleNotices: unknown };
 type SubForExtension = { id: string; status: string; nextBillingAt: Date } | null;
 
-const TENANT_SELECT = { id: true, slug: true, planStatus: true, betaEndsAt: true, lifecycleNotices: true, subscription: { select: { id: true, status: true, nextBillingAt: true } } } as const;
+const TENANT_SELECT = { id: true, slug: true, createdAt: true, planStatus: true, betaEndsAt: true, lifecycleNotices: true, subscription: { select: { id: true, status: true, nextBillingAt: true } } } as const;
 
 /** 계획대로 무료 종료일 또는 다음 결제일을 늦춘다 (한 트랜잭션) */
 async function applyExtension(t: TenantForExtension, sub: SubForExtension, plan: ExtensionPlan) {
@@ -142,4 +143,44 @@ export async function grantFreeMonths(
     }).catch(() => undefined);
   }
   return { ok: true as const, target: plan.target, until: plan.until };
+}
+
+/**
+ * 첫 파트너 학원 선정 — 홈페이지 오픈일부터 12개월까지 무료로 맞춘다(이미 더 길면 그대로).
+ * 결제 중이면 다음 결제일을 그날 이후로 늦춘다. event_claims(kind=partner)에 남기고 원장에게 알린다.
+ */
+export async function grantPartner(tenantId: string, operator: string, note: string, now = new Date()) {
+  const t = await prisma.tenant.findUnique({ where: { id: tenantId }, select: TENANT_SELECT });
+  if (!t) return { ok: false as const, error: '학원을 찾을 수 없습니다.' };
+  const mine = await prisma.eventClaim.findFirst({ where: { tenantId, kind: 'partner', status: 'approved' }, select: { id: true } });
+  if (mine) return { ok: false as const, error: '이미 파트너 학원입니다.' };
+  const taken = await prisma.eventClaim.findMany({ where: { kind: 'partner', status: 'approved' }, select: { tenantId: true }, distinct: ['tenantId'] });
+  if (taken.length >= PARTNER_SLOTS) return { ok: false as const, error: `파트너 ${PARTNER_SLOTS}곳이 모두 찼습니다.` };
+
+  const target = addMonths(t.createdAt, PARTNER_FREE_MONTHS);
+  const sub = t.subscription;
+  const paying = !!sub && sub.status !== 'canceled' && t.planStatus === 'paid';
+  const current = paying ? sub!.nextBillingAt : t.betaEndsAt;
+  const until = current && current > target ? current : target;
+  const plan: ExtensionPlan = paying ? { target: 'subscription', from: current ?? now, until } : { target: 'beta', from: current ?? now, until };
+
+  const rec = await prisma.eventClaim.create({
+    data: { tenantId, kind: 'partner', status: 'approved', months: PARTNER_FREE_MONTHS, content: note.trim().slice(0, 300) || '첫 파트너 학원', submittedBy: operator, reviewedAt: now, reviewedBy: operator, appliedTo: plan.target, freeUntil: until },
+    select: { id: true },
+  });
+  try {
+    await applyExtension(t, sub, plan);
+  } catch (e) {
+    await prisma.eventClaim.delete({ where: { id: rec.id } }).catch(() => undefined);
+    throw e;
+  }
+  await notifyOwner(t.id, {
+    kind: 'event',
+    title: '더클 첫 파트너 학원으로 선정되었습니다',
+    body: `함께해 주셔서 감사합니다. 홈페이지 오픈일부터 ${PARTNER_FREE_MONTHS}개월, ${formatKstDate(until)}까지 무료로 이용하실 수 있습니다. 써 보시면서 불편한 점을 편하게 알려 주세요.`,
+    url: `/${t.slug}/admin/billing`,
+    tag: 'event',
+    email: true,
+  }).catch(() => undefined);
+  return { ok: true as const, target: plan.target, until };
 }

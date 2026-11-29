@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
 import { PlatformSide } from '@/components/platform/PlatformSide';
 import { AcademyEditClient } from './AcademyEditClient';
+import { partnerSlotsLeft } from '@/lib/partners';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -81,6 +82,7 @@ export default async function AcademyEditPage({ params }: Props) {
         overlaps={overlaps}
         freePeriod={{
           tenantId: tenant.id,
+          partnerSlotsLeft: await partnerSlotsLeft(),
           planStatus: tenant.planStatus,
           betaEndsAt: tenant.betaEndsAt?.toISOString() ?? null,
           nextBillingAt: sub && sub.status !== 'canceled' ? sub.nextBillingAt.toISOString() : null,

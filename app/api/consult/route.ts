@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
   const now = new Date();
 
   const record = await prisma.diagnosticRequest.create({
-    data: { academyName, area, subject, email, currentUrl, privacyAgreedAt: now, adAgreedAt: body.agreeAd === true ? now : null },
+    data: { academyName, area, subject, email, currentUrl, privacyAgreedAt: now, adAgreedAt: body.agreeAd === true ? now : null, partnerApply: body.partnerApply === true },
   });
 
   // 자동 진단: 결과를 바로 보여주고, 운영자는 P-03에서 필요할 때만 보완한다.
@@ -65,8 +65,8 @@ export async function POST(req: NextRequest) {
 
   after(() =>
     notifyOperator({
-      subject: `[더클] 무료 진단 신청 — ${academyName}`,
-      heading: '무료 진단 신청이 들어왔습니다',
+      subject: `[더클] ${body.partnerApply === true ? '[파트너 신청] ' : ''}무료 진단 신청 — ${academyName}`,
+      heading: body.partnerApply === true ? '첫 파트너 학원 신청이 들어왔습니다 (무료 진단 포함)' : '무료 진단 신청이 들어왔습니다',
       rows: [
         ['학원명', academyName],
         ['지역 · 과목', `${area} · ${subject}`],
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
   // 운영자 앱 알림 (연락처는 넣지 않는다)
   after(() =>
     pushToOperators({
-      title: `무료 진단 신청 — ${academyName}`,
+      title: `${body.partnerApply === true ? '⭐ 파트너 신청 · ' : ''}무료 진단 신청 — ${academyName}`,
       body: [`${area} · ${subject}`, currentUrl ? '홈페이지 있음' : '홈페이지 없음', body.agreeAd === true ? '광고성 수신 동의' : ''].filter(Boolean).join(' · '),
       url: '/platform/diagnosis',
       tag: 'op-diagnosis',

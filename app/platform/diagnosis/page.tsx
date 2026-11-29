@@ -12,6 +12,7 @@ export default async function PlatformDiagnosisPage() {
     subject: r.subject,
     phone: r.phone,
     email: r.email,
+    partnerApply: r.partnerApply,
     currentUrl: r.currentUrl,
     status: r.status,
     resultNote: r.resultNote,

@@ -8,6 +8,7 @@ import { DISCLOSURE_EXAMPLE, EVENTS } from '@/lib/events';
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getPlanPrices } from '@/lib/seo/prices';
+import { PartnerBanner } from '@/components/fd/PartnerBanner';
 import { SITE_URL, breadcrumb, faqPage, softwareApp, webPage } from '@/lib/seo/jsonld';
 
 const manwon = (n: number) => (n % 10000 === 0 ? `${n / 10000}만 원` : `${n.toLocaleString('ko-KR')}원`);
@@ -87,6 +88,7 @@ export default async function PricingPage() {
     <div data-theme="fd" style={{ fontFamily: "'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif", background: '#FFFFFF', color: '#14213D' }}>
       <JsonLd nodes={[webPage({ path: '/pricing', name: pricingTitle(planPrices), description: pricingDesc(planPrices), extra: { about: { '@id': `${SITE_URL}/#software` } } }), softwareApp(planPrices), faqPage(faq.map((f) => ({ q: f.q, a: f.a })), '/pricing'), breadcrumb([{ name: '요금', path: '/pricing' }])]} />
       <FdHeader active="pricing" />
+      <PartnerBanner />
 
       {/* Hero */}
       <section style={{ padding: 'clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px)' }}>
