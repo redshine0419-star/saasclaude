@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { isPlatformAdmin } from '@/lib/platform-admin';
 import { prisma } from '@/lib/prisma';
 import { sendMail } from '@/lib/mail/send';
 import { renderDiagnosisMail, type DiagnosisScores } from '@/lib/diagnosis/result-mail';
@@ -21,10 +22,7 @@ export async function POST(req: NextRequest, { params }: { params: Params }) {
   const session = await auth();
   if (!session?.user?.email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const membership = await prisma.membership.findFirst({
-    where: { user: { email: session.user.email }, role: 'platform_admin' },
-  });
-  if (!membership) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await isPlatformAdmin(session.user.email))) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const request = await prisma.diagnosticRequest.findUnique({ where: { id } });
   if (!request) return NextResponse.json({ error: '신청을 찾을 수 없습니다.' }, { status: 404 });

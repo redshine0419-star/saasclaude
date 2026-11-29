@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { isPlatformAdmin } from '@/lib/platform-admin';
 import { prisma } from '@/lib/prisma';
 
 type Params = Promise<{ id: string }>;
@@ -10,10 +11,7 @@ export async function POST(req: NextRequest, { params }: { params: Params }) {
   const session = await auth();
   if (!session?.user?.email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const platformMembership = await prisma.membership.findFirst({
-    where: { user: { email: session.user.email }, role: 'platform_admin' },
-  });
-  if (!platformMembership) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  if (!(await isPlatformAdmin(session.user.email))) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
   const tenant = await prisma.tenant.findUnique({ where: { id }, select: { id: true } });
   if (!tenant) return NextResponse.json({ error: '학원을 찾을 수 없습니다.' }, { status: 404 });

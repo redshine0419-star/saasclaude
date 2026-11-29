@@ -1,13 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { isPlatformAdmin } from '@/lib/platform-admin';
 import { prisma } from '@/lib/prisma';
 
 type Params = Promise<{ id: string }>;
 
-async function isPlatformAdmin(email: string) {
-  const m = await prisma.membership.findFirst({ where: { user: { email }, role: 'platform_admin' } });
-  return !!m;
-}
 
 // PATCH /api/platform/diagnosis/[id] — 상태 변경 + 결과 메모
 export async function PATCH(req: NextRequest, { params }: { params: Params }) {

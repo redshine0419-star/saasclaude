@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { isPlatformAdmin } from '@/lib/platform-admin';
 import { prisma } from '@/lib/prisma';
 
-async function isPlatformAdmin(email: string) {
-  const m = await prisma.membership.findFirst({ where: { user: { email }, role: 'platform_admin' } });
-  return !!m;
-}
 
 // GET /api/platform/settings — 전체 키값 조회
 export async function GET() {

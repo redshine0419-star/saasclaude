@@ -1,15 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { isPlatformAdmin } from '@/lib/platform-admin';
 import { prisma } from '@/lib/prisma';
 import { isReservedSlug } from '@/lib/tenant';
 
 async function checkPlatformAdmin() {
   const session = await auth();
   if (!session?.user?.email) return null;
-  const m = await prisma.membership.findFirst({
-    where: { user: { email: session.user.email }, role: 'platform_admin' },
-  });
-  return m ? session.user.email : null;
+  // 플랫폼 화면과 같은 기준: 환경변수 운영자 목록 또는 platform_admin 역할
+  return (await isPlatformAdmin(session.user.email)) ? session.user.email : null;
 }
 
 
