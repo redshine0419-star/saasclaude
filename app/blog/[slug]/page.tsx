@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FdHeader } from '@/components/fd/FdHeader';
 import { FdFooter } from '@/components/fd/FdFooter';
-import { Markdown, BlogCta } from '@/components/blog/Markdown';
+import { Markdown, BlogBottomCta } from '@/components/blog/Markdown';
+import { partnerSlotsLeft } from '@/lib/partners';
 import { BlogCard, blogDate } from '@/components/blog/BlogCard';
 import { categoryLabel, excerpt } from '@/lib/blog';
 import { parseMarkdown, readingMinutes, tableOfContents } from '@/lib/blog/markdown';
@@ -84,7 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
           <div style={{ marginTop: 8 }}>
             <Markdown blocks={blocks} />
           </div>
-          <BlogCta />
+          <BlogBottomCta partnerLeft={await partnerSlotsLeft()} />
         </article>
 
         {related.length > 0 && (

@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { FdHeader } from '@/components/fd/FdHeader';
 import { FdFooter } from '@/components/fd/FdFooter';
 import { BlogCard } from '@/components/blog/BlogCard';
-import { BlogCta } from '@/components/blog/Markdown';
+import { BlogBottomCta } from '@/components/blog/Markdown';
+import { partnerSlotsLeft } from '@/lib/partners';
 import { BLOG_CATEGORIES, isCategory, categoryLabel } from '@/lib/blog';
 import { listPublishedPosts, BLOG_BASE_URL } from '@/lib/blog/queries';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -94,7 +95,7 @@ export default async function BlogListPage({ searchParams }: Props) {
             </nav>
           )}
 
-          <BlogCta />
+          <BlogBottomCta partnerLeft={await partnerSlotsLeft()} />
         </div>
       </main>
       <FdFooter />
