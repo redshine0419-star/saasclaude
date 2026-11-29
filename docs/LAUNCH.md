@@ -79,7 +79,8 @@
 | `VAPID_SUBJECT` | 선택 | 푸시 서버에 알리는 연락처, 예: `mailto:theclhelp@gmail.com` (없으면 이 주소) |
 | `GA4_MEASUREMENT_ID` | 선택 | 더클 GA4 측정 ID는 코드에 기본값(`G-LNFYKK06L6`)으로 들어 있어 넣지 않아도 된다. 다른 GA4 스트림으로 바꿀 때만 `G-`로 시작하는 측정 ID를 넣고 다시 배포. GA4 › 관리 › 데이터 스트림 › 웹 › 향상된 측정에서 "브라우저 기록 이벤트 기반 페이지 변경"은 끈다(페이지 조회는 코드가 직접 보낸다) |
 | `OPERATOR_NOTIFY_EMAIL` | ○ | 넣지 않으면 `lib/mail/operator.ts`의 `OPERATOR_EMAIL`로 보낸다. 다른 주소로 바꿀 때만(쉼표 구분). 도메인 인증 전에는 Resend 가입 메일만 가능 |
-| `MAIL_FROM` | ○ | 보내는 주소. growweb.me 도메인 인증 후 `더클 <noreply@growweb.me>` 등. 없으면 `onboarding@resend.dev` |
+| `MAIL_FROM` | ○ | 보내는 주소. growweb.me 도메인 인증 후 `더클 <noreply@growweb.me>` 등. 없으면 `onboarding@resend.dev` — 이때는 Resend 가입 메일로만 보낼 수 있어 신청자 결과 메일·원장 알림 메일이 막힌다 |
+| `MAIL_REPLY_TO` | 선택 | 받은 사람이 답장하면 갈 주소. 없으면 운영 연락처(개인정보처리방침의 이메일) |
 
 **완료 조건**: Pro 플랜, 필수 환경변수 모두 입력, 운영자 계정으로 `https://growweb.me/platform` 로그인 성공.
 
