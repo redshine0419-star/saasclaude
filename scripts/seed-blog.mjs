@@ -48,6 +48,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v19', slug: 'homepage-blog-instagram', oldBodySha256: ['d44ae95b9ec5665393a6198720feb3cce2b3785e20f4822b12eed2273550d549', 'fb1d7afbcb0ffe0a144074a3fbd7ac56a918ae919be7f851c8b2c57e866e5ab3'] },
   // v20: class-capacity-waitlist를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v20', slug: 'class-capacity-waitlist', oldBodySha256: ['fe1f2cffc61e9e24275597aae80ba2dc8cb4eb0a8866f44c72b5a014c8b2e930'] },
+  // v21: attendance-makeup-class를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
+  { marker: 'seed:blog-drafts:v21', slug: 'attendance-makeup-class', oldBodySha256: ['c362b9ceab8c9db4c49820a6893e587529c9391d1574fab5ef2edaca7b8384eb'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
