@@ -35,6 +35,18 @@ const inputStyle: React.CSSProperties = {
 
 const emptyMetric = (): Metric => ({ label: '', value: '', unit: '' });
 
+/** 입력 예시 — 칸마다 흐리게 보이고, '예시로 채우기'로 한 번에 넣을 수 있다. 숫자는 반드시 실제 실적으로 바꿔야 한다 */
+const EXAMPLE = {
+  termLabel: '2026학년도 고입 결과',
+  metrics: [
+    { label: '○○고 합격', value: '12', unit: '명' },
+    { label: '내신 수학 평균 상승', value: '15', unit: '점' },
+    { label: '내신 1등급', value: '8', unit: '명' },
+  ] as Metric[],
+  basisText: '2025.3~2026.2 수강생 기준, 학원 자체 집계 (중복 합격은 1명으로 계산)',
+};
+const ex = (i: number) => EXAMPLE.metrics[i % EXAMPLE.metrics.length];
+
 export function ResultStatsClient({ slug, stats: initialStats }: Props) {
   const [stats, setStats] = useState<ResultStat[]>(initialStats);
   const [editId, setEditId] = useState<string | 'new' | null>(null);
@@ -44,6 +56,16 @@ export function ResultStatsClient({ slug, stats: initialStats }: Props) {
   const [published, setPublished] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  const [showExample, setShowExample] = useState(false);
+
+  function fillExample() {
+    const filled = termLabel.trim() || basisText.trim() || metrics.some((m) => m.label.trim() || m.value.trim());
+    if (filled && !window.confirm('지금 입력한 내용을 예시로 바꿀까요?')) return;
+    setTermLabel(EXAMPLE.termLabel);
+    setMetrics(EXAMPLE.metrics.map((m) => ({ ...m })));
+    setBasisText(EXAMPLE.basisText);
+    setPublished(false);
+  }
 
   function openNew() {
     setEditId('new');
@@ -141,7 +163,7 @@ export function ResultStatsClient({ slug, stats: initialStats }: Props) {
           </button>
         </div>
         <div style={{ fontSize: 13, color: '#5A6270', padding: '10px 14px', background: '#FBF1CF', borderRadius: 8 }}>
-          근거 출처를 반드시 입력해야 공개할 수 있습니다. (SPEC §8 규칙)
+          근거 출처를 반드시 입력해야 공개할 수 있습니다.
         </div>
         {stats.length === 0 && (
           <div style={{ padding: 40, textAlign: 'center', color: '#9AA3AF', fontSize: 14 }}>
@@ -195,9 +217,25 @@ export function ResultStatsClient({ slug, stats: initialStats }: Props) {
             <button onClick={closePanel} style={{ background: 'none', border: 'none', fontSize: 18, cursor: 'pointer', color: '#9AA3AF' }}>×</button>
           </div>
 
+          <div style={{ borderRadius: 10, border: '1px solid #E2DDD2', overflow: 'hidden' }}>
+            <button type="button" onClick={() => setShowExample((v) => !v)} aria-expanded={showExample} style={{ width: '100%', display: 'flex', justifyContent: 'space-between', padding: '10px 12px', border: 'none', background: '#FAF9F6', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer', color: '#1B2430' }}>
+              <span>예시 보기 · 예시로 채우기</span><span aria-hidden="true" style={{ color: '#8A93A0' }}>{showExample ? '▲' : '▼'}</span>
+            </button>
+            {showExample && (
+              <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 8, fontSize: 13, lineHeight: 1.6 }}>
+                <div><b>기간</b> {EXAMPLE.termLabel}</div>
+                <div><b>지표</b> {EXAMPLE.metrics.map((m) => `${m.label} ${m.value}${m.unit}`).join(' · ')}</div>
+                <div><b>근거</b> {EXAMPLE.basisText}</div>
+                <div style={{ color: '#8A3A1C' }}>예시 숫자는 꼭 우리 학원의 실제 실적으로 바꿔 주세요. 근거 없는 숫자를 공개하면 거짓·과장 광고가 될 수 있습니다.</div>
+                <button type="button" onClick={fillExample} style={{ alignSelf: 'flex-start', height: 34, padding: '0 12px', borderRadius: 8, border: 'none', background: '#1E5645', color: '#FFFFFF', font: 'inherit', fontSize: 13, fontWeight: 700, cursor: 'pointer' }}>예시로 채우기</button>
+              </div>
+            )}
+          </div>
+
           <div>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>기간 레이블 *</label>
-            <input type="text" value={termLabel} onChange={(e) => setTermLabel(e.target.value)} placeholder="예: 2024년 수능" style={inputStyle} />
+            <input type="text" value={termLabel} onChange={(e) => setTermLabel(e.target.value)} placeholder={`예: ${EXAMPLE.termLabel}`} style={inputStyle} />
+            <div style={{ fontSize: 12, color: '#8A93A0', marginTop: 4 }}>어느 해·어떤 시험의 실적인지 적어 주세요.</div>
           </div>
 
           <div>
@@ -205,11 +243,12 @@ export function ResultStatsClient({ slug, stats: initialStats }: Props) {
               <label style={{ fontSize: 13, fontWeight: 600 }}>지표</label>
               <button type="button" onClick={() => setMetrics((p) => [...p, emptyMetric()])} style={{ fontSize: 12, color: '#1E5645', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}>+ 추가</button>
             </div>
+            <div style={{ display: 'flex', gap: 6, marginBottom: 4, fontSize: 11.5, color: '#8A93A0' }}><span style={{ flex: 2 }}>항목명</span><span style={{ flex: 1 }}>값</span><span style={{ flex: 1 }}>단위</span>{metrics.length > 1 && <span style={{ width: 22 }} />}</div>
             {metrics.map((m, i) => (
               <div key={i} style={{ display: 'flex', gap: 6, marginBottom: 6 }}>
-                <input type="text" value={m.label} onChange={(e) => updateMetric(i, 'label', e.target.value)} placeholder="항목명" style={{ ...inputStyle, flex: 2 }} />
-                <input type="text" value={m.value} onChange={(e) => updateMetric(i, 'value', e.target.value)} placeholder="값" style={{ ...inputStyle, flex: 1 }} />
-                <input type="text" value={m.unit} onChange={(e) => updateMetric(i, 'unit', e.target.value)} placeholder="단위" style={{ ...inputStyle, flex: 1 }} />
+                <input type="text" value={m.label} onChange={(e) => updateMetric(i, 'label', e.target.value)} placeholder={`예: ${ex(i).label}`} aria-label="항목명" style={{ ...inputStyle, flex: 2 }} />
+                <input type="text" value={m.value} onChange={(e) => updateMetric(i, 'value', e.target.value)} placeholder={ex(i).value} aria-label="값" style={{ ...inputStyle, flex: 1 }} />
+                <input type="text" value={m.unit} onChange={(e) => updateMetric(i, 'unit', e.target.value)} placeholder={ex(i).unit} aria-label="단위" style={{ ...inputStyle, flex: 1 }} />
                 {metrics.length > 1 && (
                   <button type="button" onClick={() => setMetrics((p) => p.filter((_, idx) => idx !== i))} style={{ background: 'none', border: 'none', color: '#B91C1C', cursor: 'pointer', fontSize: 16, padding: '0 4px' }}>×</button>
                 )}
@@ -219,7 +258,8 @@ export function ResultStatsClient({ slug, stats: initialStats }: Props) {
 
           <div>
             <label style={{ display: 'block', fontSize: 13, fontWeight: 600, marginBottom: 6 }}>근거 출처 (공개 시 필수) *</label>
-            <input type="text" value={basisText} onChange={(e) => setBasisText(e.target.value)} placeholder="예: 학원 내부 집계 자료 (2024.11 기준)" style={inputStyle} />
+            <input type="text" value={basisText} onChange={(e) => setBasisText(e.target.value)} placeholder={`예: ${EXAMPLE.basisText}`} style={inputStyle} />
+            <div style={{ fontSize: 12, color: '#8A93A0', marginTop: 4 }}>집계 기간, 대상(수강생 기준), 집계 방법을 적으면 홈페이지에 실적과 함께 보입니다. 비어 있으면 공개되지 않습니다.</div>
           </div>
 
           <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, cursor: 'pointer' }}>
