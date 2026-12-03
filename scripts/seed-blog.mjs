@@ -52,6 +52,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v21', slug: 'attendance-makeup-class', oldBodySha256: ['c362b9ceab8c9db4c49820a6893e587529c9391d1574fab5ef2edaca7b8384eb'] },
   // v22: staff-account-management를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v22', slug: 'staff-account-management', oldBodySha256: ['35f4f9f1d319ac5e39ea97c65d0fdb6ad51668b3c86ca297d7fc9ce42d659a7d'] },
+  // v23: vacation-special-class를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
+  { marker: 'seed:blog-drafts:v23', slug: 'vacation-special-class', oldBodySha256: ['cf8e9c2bb46b99c5ff9c6ffb6970c1ae4266ffc3d54f9d060d90a61f8d03f0a6'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
