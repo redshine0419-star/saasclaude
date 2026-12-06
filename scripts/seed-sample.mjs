@@ -504,6 +504,31 @@ async function seedDemoDirector() {
   await prisma.platformSetting.create({ data: { key: DEMO_DIRECTOR.marker, value: NOW.toISOString() } });
 }
 
+// 레벨테스트 문제 10개 + 시험지 1개만 넣는다 (운영자 요청, 2026-12). 학원 과목·대상 학년을 보고 고른다.
+// 이미 만든 문제·시험지는 건드리지 않고 새로 더한다. 표시가 있으면 다시 넣지 않는다.
+const LEVEL_TESTS = [{ slug: 'test01', marker: 'seed:leveltest:test01:v1' }];
+
+async function seedLevelTest({ slug, marker }) {
+  const tenant = await prisma.tenant.findUnique({ where: { slug } });
+  if (!tenant) return console.log(`[seed-sample] ${slug} 학원 없음 — 레벨테스트 건너뜀`);
+  if (await prisma.platformSetting.findUnique({ where: { key: marker } })) return;
+  const T = tenant.id;
+  const subjects = tenant.subjects || '수학';
+  const grades = tenant.targetGrades || '';
+  const english = /영어/.test(subjects) && !/수학/.test(subjects);
+  const kids = english && /초|유|세/.test(grades) && !/중|고/.test(grades);
+  const S = english ? '영어' : '수학';
+  const C = kids ? kidsContent() : middleContent(S, english);
+  const ids = [];
+  for (const q of C.questions) {
+    const row = await prisma.question.create({ data: { tenantId: T, subject: S, grade: C.questionGrade, points: q.points ?? (q.difficulty >= 4 ? 3 : 2), choices: q.choices ?? undefined, explanation: q.explanation ?? null, type: q.type, unit: q.unit, difficulty: q.difficulty, body: q.body, answers: q.answers } });
+    ids.push(row);
+  }
+  await prisma.test.create({ data: { tenantId: T, ...C.test, items: { create: ids.map((q, i) => ({ questionId: q.id, sortOrder: i, points: q.points })) } } });
+  await prisma.platformSetting.create({ data: { key: marker, value: new Date().toISOString() } });
+  console.log(`[seed-sample] ${slug} 레벨테스트 문제 ${ids.length}개·시험지 1개 추가 (${S} ${C.questionGrade})`);
+}
+
 async function main() {
   for (const t of TARGETS) {
     try {
@@ -523,6 +548,13 @@ async function main() {
     await seedDemoDirector();
   } catch (e) {
     console.error('[seed-sample] 데모 원장 소개 실패 (빌드는 계속):', e instanceof Error ? e.message : e);
+  }
+  for (const l of LEVEL_TESTS) {
+    try {
+      await seedLevelTest(l);
+    } catch (e) {
+      console.error(`[seed-sample] ${l.slug} 레벨테스트 실패 (빌드는 계속):`, e instanceof Error ? e.message : e);
+    }
   }
   for (const r of RESOURCES) {
     try {
