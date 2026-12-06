@@ -1,0 +1,66 @@
+# 더클 DB 백업 — 매일 KST 02:00. 암호화(age)해서 Cloudflare R2에 30일 보관한다. 설정·복구: docs/BACKUP.md
+name: 백업 · DB (매일)
+
+on:
+  schedule:
+    - cron: '0 17 * * *' # UTC 17:00 = KST 02:00
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-db
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
+      BACKUP_HEARTBEAT_SECRET: ${{ secrets.BACKUP_HEARTBEAT_SECRET }}
+      BACKUP_HEARTBEAT_URL: ${{ vars.BACKUP_HEARTBEAT_URL }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 설정 확인
+        run: |
+          source scripts/backup/r2.sh
+          require_env BACKUP_DATABASE_URL BACKUP_AGE_RECIPIENT BACKUP_HEARTBEAT_SECRET R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
+
+      - name: 도구 설치 (pg_dump 18, age)
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-18 age
+          pg_dump --version
+
+      - name: 내려받기 · 확인 · 암호화 · 올리기
+        run: |
+          source scripts/backup/r2.sh
+          umask 077
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          KEY="db/$(date -u +%Y/%m/%d)/thecle-db-${STAMP}.dump.age"
+          pg_dump "$BACKUP_DATABASE_URL" --format=custom --no-owner --no-privileges --file=db.dump
+          # 백업이 제대로 읽히는지 확인: 목차를 읽고, 핵심 표가 들어 있는지 본다
+          pg_restore --list db.dump > toc.txt
+          for t in tenants leads students questions; do
+            grep -q "TABLE DATA public ${t} " toc.txt || { echo "::error::백업에 ${t} 표가 없습니다"; exit 1; }
+          done
+          echo "표 $(grep -c 'TABLE DATA' toc.txt)개"
+          age -r "$BACKUP_AGE_RECIPIENT" -o db.dump.age db.dump
+          shred -u db.dump toc.txt
+          SIZE="$(stat -c %s db.dump.age)"
+          r2_put db.dump.age "$KEY"
+          shred -u db.dump.age
+          echo "올림: ${KEY} (${SIZE} bytes)"
+          r2_prune db/
+          heartbeat db "$SIZE" "$KEY"

@@ -5,6 +5,7 @@ import { PlatformSide } from '@/components/platform/PlatformSide';
 import { SettingsClient } from './SettingsClient';
 import { MailTestCard } from './MailTestCard';
 import { OperatorPushCard } from './OperatorPushCard';
+import { BackupStatusCard } from './BackupStatusCard';
 import { endpointHash } from '@/lib/push/endpoint-hash';
 import { Ga4StatusCard } from './Ga4StatusCard';
 import { pushPublicKey } from '@/lib/push';
@@ -61,6 +62,7 @@ export default async function PlatformSettingsPage() {
           </div>
         </div>
 
+        <BackupStatusCard />
         <Ga4StatusCard />
         <MailTestCard />
         <OperatorPushCard
