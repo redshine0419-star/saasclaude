@@ -54,6 +54,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v22', slug: 'staff-account-management', oldBodySha256: ['35f4f9f1d319ac5e39ea97c65d0fdb6ad51668b3c86ca297d7fc9ce42d659a7d'] },
   // v23: vacation-special-class를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v23', slug: 'vacation-special-class', oldBodySha256: ['cf8e9c2bb46b99c5ff9c6ffb6970c1ae4266ffc3d54f9d060d90a61f8d03f0a6'] },
+  // v24: kakao-channel-academy-guide를 운영자가 준 원고로 교체 (아직 숨김 초안일 때만)
+  { marker: 'seed:blog-drafts:v24', slug: 'kakao-channel-academy-guide', oldBodySha256: ['5f944a79127e09c7d2e6cf8cda1ae41e4fd8ea18d07958ca903602776d57e05e'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
