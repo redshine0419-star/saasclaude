@@ -1264,14 +1264,16 @@ model PushDevice {
   lastUsedAt DateTime?
   tenantId   String
   email      String // 구독한 관리자 계정
-  endpoint   String    @unique
+  endpoint   String
   p256dh     String
   auth       String
   label      String? // 기기 이름(브라우저 정보에서 추정)
 
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
+  @@unique([tenantId, endpoint])
   @@index([tenantId])
+  @@index([endpoint])
   @@map("push_devices")
 }
 

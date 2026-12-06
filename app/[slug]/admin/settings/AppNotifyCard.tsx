@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { endpointHash } from '@/lib/push/endpoint-hash';
+import { rememberPush } from '@/lib/push/remember';
 
-export type PushDeviceRow = { id: string; label: string | null; email: string; createdAt: string; lastUsedAt: string | null };
+export type PushDeviceRow = { id: string; label: string | null; email: string; createdAt: string; lastUsedAt: string | null; hash: string };
 type Props = {
   slug: string;
   isOwner: boolean;
@@ -33,6 +35,7 @@ export function AppNotifyCard({ slug, isOwner, myEmail, vapidKey, devices, pushR
   const [support, setSupport] = useState<'checking' | 'ok' | 'ios-install' | 'no'>('checking');
   const [standalone, setStandalone] = useState(false);
   const [thisEndpoint, setThisEndpoint] = useState<string | null>(null);
+  const [thisHash, setThisHash] = useState<string | null>(null);
   const [installEvt, setInstallEvt] = useState<BIPEvent | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -55,7 +58,17 @@ export function AppNotifyCard({ slug, isOwner, myEmail, vapidKey, devices, pushR
     return () => window.removeEventListener('beforeinstallprompt', onPrompt);
   }, []);
 
-  const subscribedHere = !!thisEndpoint;
+  useEffect(() => {
+    if (!thisEndpoint) return;
+    rememberPush(thisEndpoint, vapidKey);
+    let alive = true;
+    endpointHash(thisEndpoint).then((h) => alive && setThisHash(h)).catch(() => {});
+    return () => { alive = false; };
+  }, [thisEndpoint, vapidKey]);
+
+  // 브라우저에 구독이 있어도 이 학원 기기 목록에 없으면 '꺼짐'이다 (다른 학원·운영 알림용 구독일 수 있다)
+  const myDevice = thisHash ? devices.find((d) => d.hash === thisHash) : undefined;
+  const subscribedHere = !!myDevice;
 
   async function turnOn() {
     if (!vapidKey) return;
@@ -69,6 +82,7 @@ export function AppNotifyCard({ slug, isOwner, myEmail, vapidKey, devices, pushR
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error ?? '알림을 켜지 못했습니다.');
       setThisEndpoint(sub.endpoint);
+      setThisHash(await endpointHash(sub.endpoint));
       setMsg('이 기기에서 알림을 받습니다. "테스트 알림 보내기"로 확인해 보세요.');
       router.refresh();
     } catch (e) {
@@ -81,13 +95,8 @@ export function AppNotifyCard({ slug, isOwner, myEmail, vapidKey, devices, pushR
   async function turnOff() {
     setBusy(true); setErr(''); setMsg('');
     try {
-      const reg = await navigator.serviceWorker.ready;
-      const sub = await reg.pushManager.getSubscription();
-      if (sub) {
-        await fetch(`/api/${slug}/admin/push`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
-        await sub.unsubscribe();
-      }
-      setThisEndpoint(null);
+      // 이 학원 목록에서만 뺀다. 브라우저 구독은 다른 학원·운영 알림이 같이 쓰므로 해지하지 않는다
+      if (myDevice) await fetch(`/api/${slug}/admin/push`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: myDevice.id }) });
       setMsg('이 기기의 알림을 껐습니다.');
       router.refresh();
     } catch {

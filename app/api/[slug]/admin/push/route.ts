@@ -6,7 +6,7 @@ import { deviceLabel, pushConfigured } from '@/lib/push';
 type Params = Promise<{ slug: string }>;
 type Sub = { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
 
-// POST — 이 기기에서 알림 받기 (원장·직원). 같은 기기면 덮어쓴다
+// POST — 이 기기에서 알림 받기 (원장·직원). 같은 학원·같은 기기면 덮어쓴다. 다른 학원에 켜 둔 같은 기기는 그대로 둔다
 export async function POST(req: NextRequest, { params }: { params: Params }) {
   const { slug } = await params;
   const a = await studentAccess(slug);
@@ -23,9 +23,9 @@ export async function POST(req: NextRequest, { params }: { params: Params }) {
   }
   const label = deviceLabel(req.headers.get('user-agent') ?? '');
   await prisma.pushDevice.upsert({
-    where: { endpoint },
+    where: { tenantId_endpoint: { tenantId: a.tenantId, endpoint } },
     create: { tenantId: a.tenantId, email: a.email, endpoint, p256dh, auth, label },
-    update: { tenantId: a.tenantId, email: a.email, p256dh, auth, label },
+    update: { email: a.email, p256dh, auth, label },
   });
   return NextResponse.json({ ok: true });
 }

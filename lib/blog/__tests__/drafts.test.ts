@@ -22,13 +22,16 @@ describe('블로그 초안', () => {
     expect(blocks.some((b) => b.t === 'h2')).toBe(true);
   });
 
-  it('2026-11-16 추가 글 — FAQ가 있고 카톡 표현이 없다', () => {
+  // 더클은 카톡을 보내지 않는다 — '더클에서는' 문단이 카톡 발송을 약속하지 않는지 본다 (본문의 광고 규정 설명은 괜찮다)
+  it('2026-11-16 추가 글 — FAQ가 있고 더클 소개에 카톡 표현이 없다', () => {
     const added = ['naver-place-guide', 'level-test-result-guide', 'tuition-refund-rules', 'parent-sms-examples', 'homepage-blog-instagram', 'monthly-parent-report',
       'academy-review-result-ads', 'class-capacity-waitlist', 'attendance-makeup-class', 'staff-account-management', 'vacation-special-class'];
     for (const slug of added) {
       const d = drafts.find((x) => x.slug === slug);
       expect(d, slug).toBeTruthy();
-      expect(`${d!.title}${d!.summary}${d!.body}`).not.toMatch(/카톡|카카오|알림톡/);
+      const ours = d!.body.split('## 더클에서는')[1]?.split(/\n## /)[0] ?? '';
+      expect(ours, slug).not.toBe('');
+      expect(`${d!.title}${d!.summary}${ours}`, slug).not.toMatch(/카톡|카카오|알림톡/);
       expect(extractFaq(parseMarkdown(d!.body)).length, slug).toBeGreaterThanOrEqual(3);
     }
   });

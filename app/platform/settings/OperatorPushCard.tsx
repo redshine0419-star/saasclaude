@@ -2,8 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { endpointHash } from '@/lib/push/endpoint-hash';
+import { rememberPush } from '@/lib/push/remember';
 
-type Device = { id: string; email: string; label: string | null; lastUsedAt: string | null; createdAt: string };
+type Device = { id: string; email: string; label: string | null; lastUsedAt: string | null; createdAt: string; hash: string };
 type Props = { vapidKey: string | null; devices: Device[] };
 
 const btn: React.CSSProperties = { height: 38, padding: '0 14px', borderRadius: 8, border: '1px solid #D5D0C6', background: '#FFFFFF', color: '#1B2430', font: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' };
@@ -20,7 +22,8 @@ function keyToBytes(base64: string): Uint8Array {
 export function OperatorPushCard({ vapidKey, devices }: Props) {
   const router = useRouter();
   const [support, setSupport] = useState<'checking' | 'ok' | 'ios-install' | 'no'>('checking');
-  const [here, setHere] = useState<string | null>(null);
+  const [endpoint, setEndpoint] = useState<string | null>(null);
+  const [hash, setHash] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
@@ -30,8 +33,20 @@ export function OperatorPushCard({ vapidKey, devices }: Props) {
     const inApp = window.matchMedia('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true;
     const can = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     setSupport(can ? 'ok' : ios && !inApp ? 'ios-install' : 'no');
-    if (can) navigator.serviceWorker.ready.then((r) => r.pushManager.getSubscription()).then((s) => setHere(s?.endpoint ?? null)).catch(() => {});
+    if (can) navigator.serviceWorker.ready.then((r) => r.pushManager.getSubscription()).then((s) => setEndpoint(s?.endpoint ?? null)).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!endpoint) return;
+    rememberPush(endpoint, vapidKey);
+    let alive = true;
+    endpointHash(endpoint).then((h) => alive && setHash(h)).catch(() => {});
+    return () => { alive = false; };
+  }, [endpoint, vapidKey]);
+
+  // 브라우저 구독이 있어도 운영 알림 목록에 없으면 '꺼짐' (학원 알림용 구독일 수 있다)
+  const mine = hash ? devices.find((d) => d.hash === hash) : undefined;
+  const here = !!mine;
 
   async function on() {
     if (!vapidKey) return;
@@ -43,7 +58,8 @@ export function OperatorPushCard({ vapidKey, devices }: Props) {
       const res = await fetch('/api/platform/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subscription: sub.toJSON() }) });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error ?? '알림을 켜지 못했습니다.');
-      setHere(sub.endpoint);
+      setEndpoint(sub.endpoint);
+      setHash(await endpointHash(sub.endpoint));
       setMsg('이 기기에서 운영 알림을 받습니다.');
       router.refresh();
     } catch (e) {
@@ -56,13 +72,9 @@ export function OperatorPushCard({ vapidKey, devices }: Props) {
     try {
       if (id) {
         await fetch('/api/platform/push', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
-      } else {
-        const sub = await (await navigator.serviceWorker.ready).pushManager.getSubscription();
-        if (sub) {
-          await fetch('/api/platform/push', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
-          await sub.unsubscribe();
-        }
-        setHere(null);
+      } else if (mine) {
+        // 운영 알림 목록에서만 뺀다. 브라우저 구독은 학원 알림이 같이 쓰므로 해지하지 않는다
+        await fetch('/api/platform/push', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: mine.id }) });
       }
       router.refresh();
     } catch { setErr('끄지 못했습니다.'); } finally { setBusy(false); }

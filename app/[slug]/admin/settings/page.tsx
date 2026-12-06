@@ -1,5 +1,6 @@
 import { notFound, redirect } from 'next/navigation';
 import { AppNotifyCard } from './AppNotifyCard';
+import { endpointHash } from '@/lib/push/endpoint-hash';
 import { AccessLogCard } from './AccessLogCard';
 import { kakaoEnabled } from '@/lib/messaging/kakao-enabled';
 import { pushPublicKey } from '@/lib/push';
@@ -97,7 +98,7 @@ export default async function AdminSettingsPage({
           isOwner={membership.role === 'owner'}
           myEmail={session.user.email}
           vapidKey={pushPublicKey()}
-          devices={pushDevices.map((d) => ({ id: d.id, label: d.label, email: d.email, createdAt: d.createdAt.toISOString(), lastUsedAt: d.lastUsedAt?.toISOString() ?? null }))}
+          devices={await Promise.all(pushDevices.map(async (d) => ({ id: d.id, label: d.label, email: d.email, createdAt: d.createdAt.toISOString(), lastUsedAt: d.lastUsedAt?.toISOString() ?? null, hash: await endpointHash(d.endpoint) })))}
           pushReplacesKakao={tenant.pushReplacesKakao}
           kakaoOn={kakaoEnabled()}
         />
