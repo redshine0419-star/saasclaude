@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { MathText } from '@/components/level-test/MathText';
+import { BulkImport } from './BulkImport';
 
 export type QuestionRow = {
   id: string;
@@ -73,6 +74,8 @@ export function QuestionsClient({ slug, initial, defaultSubject }: { slug: strin
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [bulkMsg, setBulkMsg] = useState('');
 
   const units = useMemo(() => [...new Set(rows.map((r) => r.unit).filter(Boolean) as string[])].sort(), [rows]);
   const filtered = rows.filter((r) =>
@@ -146,10 +149,30 @@ export function QuestionsClient({ slug, initial, defaultSubject }: { slug: strin
             <h1 style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>문제은행</h1>
             <div style={{ fontSize: 14, color: '#5A6270', marginTop: 4 }}>레벨테스트에 쓸 문항을 모아 둡니다. 수식은 $x^2$ 처럼 $로 감싸 입력하세요.</div>
           </div>
-          <button type="button" onClick={() => { setDraft(emptyDraft(defaultSubject)); setMsg(null); }} style={{ height: 40, padding: '0 16px', border: 'none', borderRadius: 8, background: '#1E5645', color: '#FFFFFF', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
-            + 새 문항
-          </button>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+            <button type="button" onClick={() => { setBulkOpen(true); setDraft(null); setMsg(null); }} style={{ height: 40, padding: '0 16px', border: '1px solid #1E5645', borderRadius: 8, background: '#FFFFFF', color: '#1E5645', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              여러 문항 한꺼번에
+            </button>
+            <button type="button" onClick={() => { setDraft(emptyDraft(defaultSubject)); setBulkOpen(false); setMsg(null); }} style={{ height: 40, padding: '0 16px', border: 'none', borderRadius: 8, background: '#1E5645', color: '#FFFFFF', font: 'inherit', fontSize: 14, fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              + 새 문항
+            </button>
+          </div>
         </div>
+
+        {bulkOpen && (
+          <BulkImport
+            slug={slug}
+            defaultSubject={defaultSubject}
+            onClose={() => setBulkOpen(false)}
+            onSaved={(saved) => {
+              const added: QuestionRow[] = saved.map((q) => ({ ...(q as unknown as QuestionRow), choices: Array.isArray(q.choices) ? (q.choices as string[]) : null, archived: false, usedInTests: 0, responses: 0 }));
+              setRows((prev) => [...added, ...prev]);
+              setBulkOpen(false);
+              setBulkMsg(`${added.length}문항을 등록했습니다. 문항을 누르면 고치거나 그림을 넣을 수 있습니다.`);
+            }}
+          />
+        )}
+        {bulkMsg && !bulkOpen && <div role="status" style={{ padding: '10px 14px', borderRadius: 8, background: '#E4EEE9', color: '#1E5645', fontSize: 14, fontWeight: 600 }}>{bulkMsg}</div>}
 
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="본문·단원 검색" style={{ ...input, width: 200 }} />
@@ -169,7 +192,7 @@ export function QuestionsClient({ slug, initial, defaultSubject }: { slug: strin
 
         {filtered.length === 0 ? (
           <div style={{ ...card, textAlign: 'center', color: '#9AA3AF', padding: 40 }}>
-            {rows.length === 0 ? '아직 문항이 없습니다. "+ 새 문항"으로 첫 문항을 만들어 보세요.' : '조건에 맞는 문항이 없습니다.'}
+            {rows.length === 0 ? '아직 문항이 없습니다. "+ 새 문항"으로 하나씩 만들거나, "여러 문항 한꺼번에"로 시험지 글·엑셀을 한 번에 넣어 보세요.' : '조건에 맞는 문항이 없습니다.'}
           </div>
         ) : (
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
