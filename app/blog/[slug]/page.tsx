@@ -7,7 +7,8 @@ import { Markdown, BlogBottomCta } from '@/components/blog/Markdown';
 import { partnerSlotsLeft } from '@/lib/partners';
 import { BlogCard, blogDate } from '@/components/blog/BlogCard';
 import { categoryLabel, excerpt } from '@/lib/blog';
-import { parseMarkdown, readingMinutes, tableOfContents } from '@/lib/blog/markdown';
+import { parseMarkdown, readingMinutes } from '@/lib/blog/markdown';
+import { BlogToc } from '@/components/blog/BlogToc';
 import { getPublishedPost, relatedPosts, BLOG_BASE_URL } from '@/lib/blog/queries';
 import { blogPostGraph } from '@/lib/blog/jsonld';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -45,7 +46,6 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
   const blocks = parseMarkdown(post.body);
   const partnerLeft = await partnerSlotsLeft();
-  const toc = tableOfContents(blocks);
   const related = await relatedPosts(post);
 
   // 구조화 데이터 — 글 내용에서 자동 생성 (lib/blog/jsonld.ts)
@@ -75,14 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={post.coverImage} alt="" style={{ width: '100%', aspectRatio: '1200 / 630', objectFit: 'cover', borderRadius: 16, border: '1px solid #E3E7EE', marginTop: 6 }} />
           )}
-          {toc.length >= 3 && (
-            <nav aria-label="목차" style={{ marginTop: 6, padding: '16px 20px', background: '#F7F8FA', border: '1px solid #E3E7EE', borderRadius: 14 }}>
-              <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>목차</div>
-              <ol style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 4, fontSize: 15, lineHeight: 1.55 }}>
-                {toc.map((t) => <li key={t.id}><a href={`#${t.id}`} style={{ color: '#23345C', textDecoration: 'none' }}>{t.text}</a></li>)}
-              </ol>
-            </nav>
-          )}
+          <BlogToc blocks={blocks} />
           <div style={{ marginTop: 8 }}>
             <Markdown blocks={blocks} partnerLeft={partnerLeft} />
           </div>

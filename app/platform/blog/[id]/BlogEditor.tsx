@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { BLOG_CATEGORIES, BLOG_SLUG_RE, UNCHECKED_MARK } from '@/lib/blog';
 import { parseMarkdown, readingMinutes } from '@/lib/blog/markdown';
 import { Markdown } from '@/components/blog/Markdown';
+import { BlogToc } from '@/components/blog/BlogToc';
 import { blogPostGraph } from '@/lib/blog/jsonld';
 import { extractFaq } from '@/lib/blog/markdown';
 
@@ -262,6 +263,7 @@ export function BlogEditor({ post }: { post: EditorPost | null }) {
           <div style={{ fontSize: 12, color: '#8A93A0', fontWeight: 600 }}>미리보기</div>
           <h1 style={{ margin: 0, fontSize: 28, lineHeight: 1.35, color: '#14213D', fontWeight: 700, wordBreak: 'keep-all' }}>{f.title || '제목'}</h1>
           {f.summary && <p style={{ margin: 0, fontSize: 16, color: '#4A5568', lineHeight: 1.7 }}>{f.summary}</p>}
+          {f.body.trim() && <BlogToc blocks={blocks} />}
           {f.body.trim() ? <Markdown blocks={blocks} /> : <div style={{ color: '#8A93A0', fontSize: 14 }}>본문을 쓰면 여기에 보입니다.</div>}
           <details style={{ marginTop: 12, borderTop: '1px solid #EEEAE2', paddingTop: 12 }}>
             <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 700, color: '#3A4556' }}>
