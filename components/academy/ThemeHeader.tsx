@@ -1,6 +1,7 @@
 import SiteHeader from './SiteHeader';
 import SiteHeaderResult from './SiteHeaderResult';
 import SiteHeaderBright from './SiteHeaderBright';
+import { navHiddenFor } from '@/lib/academy-nav';
 
 interface Props {
   theme: string;
@@ -16,12 +17,14 @@ interface Props {
   hasResources?: boolean;
 }
 
-export default function ThemeHeader({ theme, name, slug, activePage, phone, kakaoChannelUrl, address, hours, accentColor, hasResources }: Props) {
+/** 원장이 섹션을 모두 끈 메뉴는 숨긴다 (lib/academy-nav.ts) */
+export default async function ThemeHeader({ theme, name, slug, activePage, phone, kakaoChannelUrl, address, hours, accentColor, hasResources }: Props) {
+  const hiddenNav = await navHiddenFor(slug);
   if (theme === 'result') {
-    return <SiteHeaderResult name={name} slug={slug} phone={phone} kakaoChannelUrl={kakaoChannelUrl} accentColor={accentColor ?? null} hasResources={hasResources} activePage={activePage} />;
+    return <SiteHeaderResult name={name} slug={slug} phone={phone} kakaoChannelUrl={kakaoChannelUrl} accentColor={accentColor ?? null} hasResources={hasResources} hiddenNav={hiddenNav} activePage={activePage} />;
   }
   if (theme === 'bright') {
-    return <SiteHeaderBright name={name} slug={slug} phone={phone} kakaoChannelUrl={kakaoChannelUrl} hasResources={hasResources} activePage={activePage} />;
+    return <SiteHeaderBright name={name} slug={slug} phone={phone} kakaoChannelUrl={kakaoChannelUrl} hasResources={hasResources} hiddenNav={hiddenNav} activePage={activePage} />;
   }
   return (
     <SiteHeader
@@ -33,6 +36,7 @@ export default function ThemeHeader({ theme, name, slug, activePage, phone, kaka
       address={address ?? null}
       hours={hours ?? null}
       hasResources={hasResources}
+      hiddenNav={hiddenNav}
     />
   );
 }

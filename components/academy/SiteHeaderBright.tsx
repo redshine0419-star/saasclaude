@@ -8,6 +8,8 @@ type Props = {
   phone: string | null;
   kakaoChannelUrl: string | null;
   hasResources?: boolean;
+  /** 원장이 섹션을 모두 꺼서 숨길 메뉴 (lib/academy-nav.ts) */
+  hiddenNav?: string[];
   activePage?: string;
 };
 
@@ -30,8 +32,8 @@ function navItems(hasResources?: boolean) {
 /** 홈 안의 섹션은 홈 주소#섹션 (다른 페이지에서도 동작), 자료실은 페이지 */
 const hrefOf = (slug: string, key: string) => (key === 'resources' ? `/${slug}/resources` : `/${slug}#${key}`);
 
-export default function SiteHeaderBright({ name, slug, phone, kakaoChannelUrl, hasResources, activePage }: Props) {
-  const items = navItems(hasResources);
+export default function SiteHeaderBright({ name, slug, phone, kakaoChannelUrl, hasResources, hiddenNav, activePage }: Props) {
+  const items = navItems(hasResources).filter((i) => !hiddenNav?.includes(i.key));
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (

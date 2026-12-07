@@ -2,9 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getAcademyPageData } from '@/lib/academy-data';
 import { prisma } from '@/lib/prisma';
-import SiteHeader from '@/components/academy/SiteHeader';
-import SiteHeaderResult from '@/components/academy/SiteHeaderResult';
-import SiteHeaderBright from '@/components/academy/SiteHeaderBright';
+import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
 
 // Theme A sections
@@ -240,32 +238,18 @@ export default async function AcademyPage({
           </Link>
         </div>
       )}
-      {theme === 'result' ? (
-        <SiteHeaderResult
-          name={data.tenant.name} hasResources={data.tenant.hasResources}
-          slug={slug}
-          phone={data.tenant.phone}
-          kakaoChannelUrl={data.tenant.kakaoChannelUrl}
-          accentColor={data.tenant.accentColor}
-        />
-      ) : theme === 'bright' ? (
-        <SiteHeaderBright
-          name={data.tenant.name} hasResources={data.tenant.hasResources}
-          slug={slug}
-          phone={data.tenant.phone}
-          kakaoChannelUrl={data.tenant.kakaoChannelUrl}
-        />
-      ) : (
-        <SiteHeader
-          name={data.tenant.name} hasResources={data.tenant.hasResources}
-          slug={slug}
-          activePage="home"
-          phone={data.tenant.phone}
-          kakaoChannelUrl={data.tenant.kakaoChannelUrl}
-          address={data.tenant.address}
-          hours={data.tenant.hours}
-        />
-      )}
+      <ThemeHeader
+        theme={theme}
+        name={data.tenant.name}
+        hasResources={data.tenant.hasResources}
+        slug={slug}
+        activePage="home"
+        phone={data.tenant.phone}
+        kakaoChannelUrl={data.tenant.kakaoChannelUrl}
+        address={data.tenant.address}
+        hours={data.tenant.hours}
+        accentColor={data.tenant.accentColor}
+      />
       <main>
         {displayOrder.map(renderSection)}
       </main>

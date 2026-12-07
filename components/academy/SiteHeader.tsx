@@ -11,6 +11,8 @@ type Props = {
   address: string | null;
   hours: string | null;
   hasResources?: boolean;
+  /** 원장이 섹션을 모두 꺼서 숨길 메뉴 (lib/academy-nav.ts) */
+  hiddenNav?: string[];
 };
 
 const NAV_ITEMS = [
@@ -28,9 +30,9 @@ function navItems(hasResources?: boolean) {
   return hasResources ? [...NAV_ITEMS.slice(0, -1), { key: 'resources', label: '자료실' }, last] : NAV_ITEMS;
 }
 
-export default function SiteHeader({ name, slug, activePage, phone, kakaoChannelUrl, address, hours, hasResources }: Props) {
+export default function SiteHeader({ name, slug, activePage, phone, kakaoChannelUrl, address, hours, hasResources, hiddenNav }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const items = navItems(hasResources);
+  const items = navItems(hasResources).filter((i) => !hiddenNav?.includes(i.key));
 
   const navHref = (key: string) => `/${slug}/${key}`;
   const homeHref = `/${slug}`;

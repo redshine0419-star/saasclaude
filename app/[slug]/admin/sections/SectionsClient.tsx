@@ -178,7 +178,7 @@ export function SectionsClient({ slug, theme: initTheme, sections: initSections,
         <section style={{ padding: 24, background: '#FFFFFF', borderRadius: 12, display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ fontSize: 15, fontWeight: 700 }}>섹션 순서 및 표시</div>
           <div style={{ fontSize: 13, color: '#5A6270' }}>
-            켜진 섹션만 홈페이지에 나타납니다. 내용이 비어 있는 섹션은 켜 두어도 자동으로 숨겨집니다.
+            켜진 섹션만 홈페이지에 나타납니다. 내용이 비어 있는 섹션은 켜 두어도 자동으로 숨겨집니다. 위쪽 메뉴에 해당하는 섹션(예: 오시는 길, 소식)을 모두 끄면 그 메뉴도 함께 숨겨집니다.
             메인 히어로, 교습비(법정 공개 사항), 상담 신청 폼은 항상 표시됩니다.
           </div>
           {sections.map((s, i) => {

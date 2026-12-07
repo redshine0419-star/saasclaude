@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAcademyPageData, getPostData } from '@/lib/academy-data';
-import SiteHeader from '@/components/academy/SiteHeader';
+import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
 import { PostJsonLd } from '@/components/academy/JsonLd';
 
@@ -38,7 +38,9 @@ export default async function NewsDetailPage({
   return (
     <>
       <PostJsonLd tenant={tenant} post={post} />
-      <SiteHeader
+      <ThemeHeader
+        theme={tenant.theme ?? 'warm'}
+        accentColor={tenant.accentColor}
         name={tenant.name} hasResources={tenant.hasResources}
         slug={slug}
         activePage="news"
