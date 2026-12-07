@@ -70,6 +70,7 @@ const ADDITIONS = [
   { marker: 'seed:blog-drafts:add-2026-11-16', slugs: ['naver-place-guide', 'level-test-result-guide', 'tuition-refund-rules', 'parent-sms-examples', 'homepage-blog-instagram', 'monthly-parent-report'] },
   { marker: 'seed:blog-drafts:add-2026-11-25', slugs: ['academy-review-result-ads', 'class-capacity-waitlist', 'attendance-makeup-class', 'staff-account-management', 'vacation-special-class'] },
   { marker: 'seed:blog-drafts:add-2026-12-01', slugs: ['kakao-channel-academy-guide'] },
+  { marker: 'seed:blog-drafts:add-2026-12-07', slugs: ['academy-homepage-make-guide', 'academy-homepage-mobile', 'academy-homepage-search', 'academy-homepage-main-copy', 'academy-homepage-photos'] },
 ];
 
 async function applyAdditions() {
