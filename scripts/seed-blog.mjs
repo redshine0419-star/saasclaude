@@ -60,6 +60,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v25', slug: 'academy-homepage-make-guide', oldBodySha256: ['605bfab77cff9f569eacaccf34f0ffe8c3cb099d597ffc8cf9ac47145a29f0a4'] },
   // v26: academy-homepage-make-guide 원고를 블로그 문체로 다듬음 (v25 전·후 어느 원고든, 숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v26', slug: 'academy-homepage-make-guide', oldBodySha256: ['9782efe4ad4f290bdc02359d380fb3d3fe09a85e2a5757d72cad3789ab85b6ea', '605bfab77cff9f569eacaccf34f0ffe8c3cb099d597ffc8cf9ac47145a29f0a4'] },
+  // v27: academy-homepage-mobile를 운영자가 준 원고로 교체 (블로그 문체로 정리, 숨김 초안일 때만)
+  { marker: 'seed:blog-drafts:v27', slug: 'academy-homepage-mobile', oldBodySha256: ['9874e92f417474ef4fdeb34ffa5e146e63e8f585c02d4a60db3f31e5f41d4d72'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
