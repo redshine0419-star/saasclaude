@@ -45,23 +45,24 @@ export default async function ConsultPage({
             <div className="flex flex-col gap-[14px]">
               <p className="text-[15px] font-bold text-accent m-0">상담 신청</p>
               <h1 className="font-serif text-[32px] md:text-[46px] leading-snug m-0">
-                레벨테스트는 무료,<br />결과는 원장이<br />직접 설명합니다
+                상담을 신청해 주세요<br />아이에게 맞는 수업을<br />함께 찾겠습니다
               </h1>
             </div>
 
             <div className="flex flex-col gap-0">
+              {/* 학원마다 다른 약속(무료·연락 시점·시험 시간·상담하는 사람)은 넣지 않는다 — CLAUDE.md 4 */}
               {[
-                { n: '1', title: '신청', desc: '신청 내용이 원장님께 바로 전달됩니다', filled: true },
-                { n: '2', title: '원장 연락', desc: '영업일 기준 하루 안에 전화드립니다', filled: false },
-                { n: '3', title: '레벨테스트 (40분)', desc: '날짜와 시간은 상담 전화에서 함께 정합니다', filled: false },
+                { n: '1', title: '신청', desc: '신청 내용이 학원에 바로 전달됩니다', filled: true },
+                { n: '2', title: '학원 연락', desc: '신청 내용을 확인한 뒤 전화로 연락드립니다', filled: false },
+                { n: '3', title: '레벨테스트', desc: '필요하면 레벨테스트로 지금 실력을 확인합니다', filled: false },
                 { n: '4', title: '결과 상담·반 추천', desc: '등록은 충분히 생각해보고 정하셔도 됩니다', filled: false },
               ].map((step, i) => (
                 <div key={step.n} className={['flex gap-4', i < 3 ? 'pb-6' : ''].join(' ')}>
                   <div
                     className="w-9 h-9 flex-shrink-0 rounded-full flex items-center justify-center font-bold text-[15px]"
                     style={step.filled
-                      ? { background: '#1E5645', color: '#FFFFFF' }
-                      : { background: '#FFFFFF', border: '2px solid #1E5645', color: '#1E5645', boxSizing: 'border-box' }}
+                      ? { background: 'var(--accent)', color: 'var(--on-accent)' }
+                      : { background: '#FFFFFF', border: '2px solid var(--accent)', color: 'var(--accent)', boxSizing: 'border-box' }}
                   >
                     {step.n}
                   </div>
