@@ -111,6 +111,7 @@ export default async function AdminInfoPage({
             transitInfo: tenant.transitInfo,
             parkingInfo: tenant.parkingInfo,
             naverSiteVerification: tenant.naverSiteVerification,
+            seoTitle: tenant.seoTitle,
           }}
           naverPlaceMirror={(tenant.naverPlaceMirror as { phone?: string; hours?: string; address?: string } | null)
             ? {

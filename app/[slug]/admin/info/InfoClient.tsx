@@ -5,6 +5,7 @@ import { PhotoPicker } from '@/components/admin/PhotoPicker';
 import { formatKstDateTime } from '@/lib/format-date';
 import { AiDraftPanel } from '@/components/admin/AiDraftPanel';
 import { RefundExamples } from '@/components/admin/RefundExamples';
+import { autoSeoTitle, SEO_TITLE_MAX } from '@/lib/seo/academy-title';
 
 interface TenantInfo {
   name: string;
@@ -21,6 +22,7 @@ interface TenantInfo {
   transitInfo: string | null;
   parkingInfo: string | null;
   naverSiteVerification: string | null;
+  seoTitle: string | null;
 }
 
 interface DirectorInfo {
@@ -99,6 +101,8 @@ const LABEL = { fontSize: 13, fontWeight: 600, color: '#5A6270' };
 
 export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: initialMirror, director: initialDirector, fees: initialFees, feeChangeLogs, principles: initialPrinciples, facilities: initialFacilities, refundPolicyText: initialRefundPolicyText, shuttleStops: initialShuttleStops, aiDraftEnabled }: Props) {
   const [info, setInfo] = useState(initialTenant);
+  // 검색 결과 제목 자동값 — 학원 이름·주소·과목을 고치면 바로 따라 바뀐다
+  const autoTitle = autoSeoTitle({ name: info.name || '학원 이름', address: info.address, subjects: info.subjects });
   const [mirror, setMirror] = useState<NaverPlaceMirror>(
     initialMirror ?? { phone: '', hours: '', address: '' }
   );
@@ -448,6 +452,18 @@ export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: init
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <label style={LABEL}>카카오 채널 URL</label>
               <input id="field-kakao" type="url" value={info.kakaoChannelUrl ?? ''} onChange={(e) => setI('kakaoChannelUrl', e.target.value)} placeholder="https://pf.kakao.com/_xxxxx" style={INPUT} />
+            </div>
+            <div id="field-seo-title" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              <label style={LABEL} htmlFor="seo-title">검색 결과 제목</label>
+              <input id="seo-title" type="text" value={info.seoTitle ?? ''} maxLength={SEO_TITLE_MAX} onChange={(e) => setI('seoTitle', e.target.value)} placeholder={autoTitle} style={INPUT} />
+              <div style={{ fontSize: 12, color: '#9AA3AF', lineHeight: 1.6 }}>
+                네이버·구글 검색 결과에 보이는 제목입니다. 비워 두면 주소의 동네 이름과 과목으로 자동으로 만듭니다 (흐린 글씨). 직접 쓸 때는 학원 이름을 넣고 {SEO_TITLE_MAX}자 이내로, &lsquo;1위·최고·보장&rsquo; 같은 표현은 쓸 수 없습니다. ({(info.seoTitle ?? '').length}/{SEO_TITLE_MAX})
+              </div>
+              <div aria-label="검색 결과 미리보기" style={{ padding: '10px 12px', borderRadius: 8, border: '1px solid #E2DDD2', background: '#FAF9F6' }}>
+                <div style={{ fontSize: 11, color: '#5A6270' }}>growweb.me › {slug}</div>
+                <div style={{ fontSize: 16, color: '#1A0DAB', lineHeight: 1.4, wordBreak: 'keep-all' }}>{info.seoTitle?.trim() || autoTitle}</div>
+                <div style={{ fontSize: 12, color: '#3E4652', lineHeight: 1.5 }}>{[info.name, info.subjects, info.targetGrades, info.address].filter(Boolean).join(' · ')}</div>
+              </div>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               <label style={LABEL}>네이버 서치어드바이저 인증 코드</label>

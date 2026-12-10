@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getAcademyPageData } from '@/lib/academy-data';
 import { prisma } from '@/lib/prisma';
 import JsonLd from '@/components/academy/JsonLd';
+import { academySeoTitle } from '@/lib/seo/academy-title';
 
 export async function generateMetadata({
   params,
@@ -34,7 +35,8 @@ export async function generateMetadata({
   const ogImage = `${baseUrl}/api/${slug}/og-image`;
 
   return {
-    title: tenant.name,
+    // 검색 결과 제목: 원장이 쓴 제목 또는 동네 + 과목 + 학원 이름. 공유 미리보기(og)는 공식 학원명 그대로
+    title: academySeoTitle(tenant),
     description,
     openGraph: {
       title: tenant.name,

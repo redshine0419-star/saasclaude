@@ -4,12 +4,13 @@ import { prisma } from '@/lib/prisma';
 import { getAcademyPageData } from '@/lib/academy-data';
 import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
+import { academyPageTitle } from '@/lib/seo/academy-title';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getAcademyPageData(slug);
   if (!data) return {};
-  return { title: `소식 — ${data.tenant.name}` };
+  return { title: academyPageTitle('소식', data.tenant) };
 }
 
 const CATEGORY_LABELS: Record<string, string> = {

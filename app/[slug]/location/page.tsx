@@ -4,12 +4,13 @@ import { getAcademyPageData } from '@/lib/academy-data';
 import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
 import { CopyAddressButton } from '@/components/academy/CopyAddressButton';
+import { academyPageTitle } from '@/lib/seo/academy-title';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getAcademyPageData(slug);
   if (!data) return {};
-  return { title: `오시는 길 — ${data.tenant.name}` };
+  return { title: academyPageTitle('오시는 길', data.tenant) };
 }
 
 export default async function LocationPage({

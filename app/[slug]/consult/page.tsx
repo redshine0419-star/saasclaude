@@ -5,12 +5,13 @@ import { getAcademyPageData } from '@/lib/academy-data';
 import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
 import ConsultForm from '@/components/academy/ConsultForm';
+import { academyPageTitle } from '@/lib/seo/academy-title';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getAcademyPageData(slug);
   if (!data) return {};
-  return { title: `상담 신청 — ${data.tenant.name}` };
+  return { title: academyPageTitle('상담 신청', data.tenant) };
 }
 
 export default async function ConsultPage({
@@ -50,9 +51,9 @@ export default async function ConsultPage({
 
             <div className="flex flex-col gap-0">
               {[
-                { n: '1', title: '신청', desc: '카카오톡으로 접수 확인 메시지가 갑니다', filled: true },
+                { n: '1', title: '신청', desc: '신청 내용이 원장님께 바로 전달됩니다', filled: true },
                 { n: '2', title: '원장 연락', desc: '영업일 기준 하루 안에 전화드립니다', filled: false },
-                { n: '3', title: '레벨테스트 (40분)', desc: '전날 카카오톡으로 시간을 다시 알려드립니다', filled: false },
+                { n: '3', title: '레벨테스트 (40분)', desc: '날짜와 시간은 상담 전화에서 함께 정합니다', filled: false },
                 { n: '4', title: '결과 상담·반 추천', desc: '등록은 충분히 생각해보고 정하셔도 됩니다', filled: false },
               ].map((step, i) => (
                 <div key={step.n} className={['flex gap-4', i < 3 ? 'pb-6' : ''].join(' ')}>

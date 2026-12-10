@@ -6,13 +6,14 @@ import { getAcademyPageData, dbSlugOf } from '@/lib/academy-data';
 import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
 import { asFiles } from '@/lib/resources';
+import { academyPageTitle } from '@/lib/seo/academy-title';
 
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const data = await getAcademyPageData(slug);
-  return data ? { title: `자료실 — ${data.tenant.name}` } : {};
+  return data ? { title: academyPageTitle('자료실', data.tenant) } : {};
 }
 
 const fmt = (d: Date) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);

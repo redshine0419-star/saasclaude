@@ -26,6 +26,8 @@ export type AcademyTenant = {
   sectionCopy: SectionCopy;
   ga4MeasurementId: string | null;
   naverSiteVerification: string | null;
+  /** 검색 결과 제목 (비우면 자동) */
+  seoTitle?: string | null;
 };
 
 export type AcademyDirector = {
@@ -532,6 +534,7 @@ async function loadAcademyFromDb(slug: string): Promise<AcademyPageData | null> 
         sectionCopy: readSectionCopy(tenant.sectionCopy),
         ga4MeasurementId: tenant.ga4MeasurementId,
         naverSiteVerification: tenant.naverSiteVerification,
+        seoTitle: tenant.seoTitle,
       },
       sections: enabledSections,
       director: tenant.directorProfile

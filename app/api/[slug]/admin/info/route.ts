@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { getAdminMembership } from '@/lib/admin-auth';
+import { checkSeoTitle } from '@/lib/seo/academy-title';
 
 type Params = Promise<{ slug: string }>;
 
@@ -23,6 +24,14 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
 
   const updates: Array<Promise<unknown>> = [];
 
+  // 검색 결과 제목: 학원 이름 포함·40자·과장 표현 금지를 서버에서 검사한다 (비우면 자동)
+  let seoTitle: string | null | undefined;
+  if (body.info && 'seoTitle' in body.info) {
+    const c = checkSeoTitle(body.info.seoTitle, (typeof body.info.name === 'string' && body.info.name.trim()) || tenant.name);
+    if (!c.ok) return NextResponse.json({ error: c.error }, { status: 400 });
+    seoTitle = c.value;
+  }
+
   if (body.info) {
     updates.push(
       prisma.tenant.update({
@@ -42,6 +51,7 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
           transitInfo: body.info.transitInfo ?? undefined,
           parkingInfo: body.info.parkingInfo ?? undefined,
           naverSiteVerification: body.info.naverSiteVerification ?? undefined,
+          ...(seoTitle !== undefined && { seoTitle }),
         },
       }),
     );

@@ -66,6 +66,7 @@ model Tenant {
   studentRegToken       String?  @unique // 학부모용 학생 등록 링크 토큰 — 재발급하면 예전 링크는 막힌다
   ga4MeasurementId      String?
   naverSiteVerification String? // 네이버 서치어드바이저 인증 코드
+  seoTitle              String? // 검색 결과 제목 — 비우면 동네 + 과목 + 학원 이름으로 자동 (lib/seo/academy-title.ts)
   naverPlaceMirror      Json? // { phone, hours, address } — 플레이스 불일치 비교용
 
   // 셀프 개설

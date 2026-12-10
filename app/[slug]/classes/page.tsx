@@ -3,12 +3,13 @@ import { notFound } from 'next/navigation';
 import { getAcademyPageData } from '@/lib/academy-data';
 import ThemeHeader from '@/components/academy/ThemeHeader';
 import SiteFooter from '@/components/academy/SiteFooter';
+import { academyPageTitle } from '@/lib/seo/academy-title';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const data = await getAcademyPageData(slug);
   if (!data) return {};
-  return { title: `수업 안내 — ${data.tenant.name}` };
+  return { title: academyPageTitle('수업 안내', data.tenant) };
 }
 
 const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
