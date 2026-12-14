@@ -9,6 +9,7 @@ import { BlogCard, blogDate } from '@/components/blog/BlogCard';
 import { categoryLabel, excerpt } from '@/lib/blog';
 import { parseMarkdown, readingMinutes } from '@/lib/blog/markdown';
 import { BlogToc } from '@/components/blog/BlogToc';
+import { ViewBeacon } from '@/components/blog/ViewBeacon';
 import { getPublishedPost, relatedPosts, BLOG_BASE_URL } from '@/lib/blog/queries';
 import { blogPostGraph } from '@/lib/blog/jsonld';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -76,6 +77,7 @@ export default async function BlogPostPage({ params }: Props) {
             <img src={post.coverImage} alt="" style={{ width: '100%', aspectRatio: '1200 / 630', objectFit: 'cover', borderRadius: 16, border: '1px solid #E3E7EE', marginTop: 6 }} />
           )}
           <BlogToc blocks={blocks} />
+          <ViewBeacon slug={post.slug} />
           <div style={{ marginTop: 8 }}>
             <Markdown blocks={blocks} partnerLeft={partnerLeft} />
           </div>

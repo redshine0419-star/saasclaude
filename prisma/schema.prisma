@@ -1314,9 +1314,22 @@ model BlogPost {
   publishedAt DateTime?
   pinned      Boolean   @default(false)
   authorEmail String
+  views       BlogPostView[]
 
   @@index([status, publishedAt])
   @@map("blog_posts")
+}
+
+/// 블로그 글 날짜별 조회수 (KST 날짜). 사람 브라우저가 하루 한 번 보내는 신호만 센다 — 로봇·운영자 제외
+model BlogPostView {
+  postId String
+  day    DateTime @db.Date
+  count  Int      @default(0)
+
+  post BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([postId, day])
+  @@map("blog_post_views")
 }
 
 /// 원장·직원 알림함 (관리자 화면 🔔) — 앱 알림과 함께 쌓인다. 카톡 대신 이 둘로 알린다.

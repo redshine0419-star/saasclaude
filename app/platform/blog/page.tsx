@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { PlatformSide } from '@/components/platform/PlatformSide';
 import { categoryLabel } from '@/lib/blog';
+import { blogViewStats } from '@/lib/blog/views';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,10 +10,15 @@ const fmt = (d: Date) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seou
 
 export default async function PlatformBlogPage() {
   const now = new Date();
-  const posts = await prisma.blogPost.findMany({
-    orderBy: [{ pinned: 'desc' }, { publishedAt: { sort: 'desc', nulls: 'first' } }, { createdAt: 'desc' }],
-    select: { id: true, slug: true, title: true, category: true, status: true, publishedAt: true, pinned: true, updatedAt: true },
-  });
+  const [posts, views] = await Promise.all([
+    prisma.blogPost.findMany({
+      orderBy: [{ pinned: 'desc' }, { publishedAt: { sort: 'desc', nulls: 'first' } }, { createdAt: 'desc' }],
+      select: { id: true, slug: true, title: true, category: true, status: true, publishedAt: true, pinned: true, updatedAt: true },
+    }),
+    blogViewStats(now).catch(() => new Map<string, { total: number; week: number }>()),
+  ]);
+  const totalViews = [...views.values()].reduce((a, v) => a + v.total, 0);
+  const weekViews = [...views.values()].reduce((a, v) => a + v.week, 0);
 
   const badge = (p: (typeof posts)[number]) => {
     if (p.status !== 'published') return { text: '숨김', bg: '#EEF0F3', fg: '#5A6270' };
@@ -29,6 +35,10 @@ export default async function PlatformBlogPage() {
             <h1 style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>블로그</h1>
             <div style={{ fontSize: 14, color: '#5A6270', marginTop: 4 }}>
               growweb.me/blog 에 올라가는 원장님 대상 글입니다. 운영자만 쓸 수 있고, &ldquo;공개&rdquo;로 저장한 글만 보입니다.
+            </div>
+            <div style={{ fontSize: 13, color: '#3E4652', marginTop: 6 }}>
+              조회수 전체 <b>{totalViews.toLocaleString('ko-KR')}</b> · 최근 7일 <b>{weekViews.toLocaleString('ko-KR')}</b>
+              <span style={{ color: '#8A93A0' }}> — 같은 브라우저는 하루 한 번, 검색 로봇·운영자 조회는 빼고 셉니다 (2026-12-14부터)</span>
             </div>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -51,6 +61,10 @@ export default async function PlatformBlogPage() {
                   <span style={{ fontSize: 12, color: '#5A6270', flexShrink: 0 }}>{categoryLabel(p.category)}</span>
                   <span style={{ fontSize: 12, color: '#8A93A0', flexShrink: 0, fontFamily: 'monospace' }}>/blog/{p.slug}</span>
                   <span style={{ fontSize: 12, color: '#8A93A0', flexShrink: 0 }}>{p.publishedAt ? fmt(p.publishedAt) : `수정 ${fmt(p.updatedAt)}`}</span>
+                  <span title="전체 조회수 · 최근 7일" style={{ fontSize: 12, color: '#3E4652', flexShrink: 0, minWidth: 92, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>
+                    조회 <b>{(views.get(p.id)?.total ?? 0).toLocaleString('ko-KR')}</b>
+                    <span style={{ color: '#8A93A0' }}> · 7일 {(views.get(p.id)?.week ?? 0).toLocaleString('ko-KR')}</span>
+                  </span>
                 </Link>
               );
             })
