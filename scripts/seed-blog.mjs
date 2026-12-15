@@ -83,6 +83,7 @@ const ADDITIONS = [
   { marker: 'seed:blog-drafts:add-2026-11-25', slugs: ['academy-review-result-ads', 'class-capacity-waitlist', 'attendance-makeup-class', 'staff-account-management', 'vacation-special-class'] },
   { marker: 'seed:blog-drafts:add-2026-12-01', slugs: ['kakao-channel-academy-guide'] },
   { marker: 'seed:blog-drafts:add-2026-12-07', slugs: ['academy-homepage-make-guide', 'academy-homepage-mobile', 'academy-homepage-search', 'academy-homepage-main-copy', 'academy-homepage-photos'] },
+  { marker: 'seed:blog-drafts:add-2026-12-15', slugs: ['gyoseupso-startup-guide', 'gyoseupso-vs-academy', 'new-academy-first-3-months', 'spring-enrollment-checklist', 'parent-briefing-session'] },
 ];
 
 async function applyAdditions() {
