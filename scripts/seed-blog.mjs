@@ -73,6 +73,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v32', slug: 'gyoseupso-vs-academy', oldBodySha256: ['00fb25f879ca842c6de272d30e518136626257af7e2314a13a12fe2d7111b4f2'] },
   // v33: gyoseupso-startup-guide를 운영자가 준 원고로 교체 (블로그 문체, 숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v33', slug: 'gyoseupso-startup-guide', oldBodySha256: ['735950041e7db600a94cf8034e407d4c4fe05f4c467a6e498b80ea48926c9ab8'] },
+  // v34: 교습소 창업 글 사실 검토 — 처리 기한 8일 근거(교육지원청 안내), 면세사업자 등록(소득세법 제168조), 교습자 자격 표현 바로잡음
+  { marker: 'seed:blog-drafts:v34', slug: 'gyoseupso-startup-guide', oldBodySha256: ['c74fc376f454aaeb4a8199d30644206f9d81fcb36d16d7f5620dfb27c909188b'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
