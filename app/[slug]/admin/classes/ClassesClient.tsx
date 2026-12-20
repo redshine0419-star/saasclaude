@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AiDraftPanel } from '@/components/admin/AiDraftPanel';
 import { PhotoPicker } from '@/components/admin/PhotoPicker';
+import { hiddenClassReason } from '@/lib/classes/visibility';
 
 interface ClassItem {
   id: string;
@@ -267,6 +268,7 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
               {classes.map((cls) => {
                 const isFull = (cls.seatsLeft ?? 1) <= 0;
                 const isSelected = cls.id === selectedId;
+                const hidden = hiddenClassReason(cls);
                 return (
                   <tr
                     key={cls.id}
@@ -277,7 +279,10 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
                       cursor: 'pointer',
                     }}
                   >
-                    <td style={{ padding: '14px 16px', fontWeight: 600, minWidth: 96, wordBreak: 'keep-all' }}>{cls.name}</td>
+                    <td style={{ padding: '14px 16px', fontWeight: 600, minWidth: 96, wordBreak: 'keep-all' }}>
+                      {cls.name}
+                      {hidden && <div title={hidden} style={{ marginTop: 4, display: 'inline-block', padding: '1px 6px', borderRadius: 4, background: '#EEF0F3', color: '#5A6270', fontSize: 11, fontWeight: 700 }}>홈페이지에 안 보임</div>}
+                    </td>
                     <td style={{ padding: '14px 16px' }}>
                       {cls.days.join('·') || '–'} {cls.startTime ?? ''}{cls.endTime ? `~${cls.endTime}` : ''}
                     </td>
@@ -565,6 +570,11 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
             )}
           </div>
 
+          {selected && hiddenClassReason(selected) && (
+            <div role="note" style={{ marginTop: 'auto', padding: '10px 12px', borderRadius: 8, background: '#F4F2EE', fontSize: 13, color: '#3E4652', lineHeight: 1.6 }}>
+              이 반은 아직 <b>홈페이지에 보이지 않습니다.</b> {hiddenClassReason(selected)}.
+            </div>
+          )}
           {Object.keys(form).length > 0 && !saving && (
             <div style={{ marginTop: 'auto', fontSize: 13, color: '#8A5A00', fontWeight: 600 }}>● 저장하지 않은 변경이 있습니다</div>
           )}

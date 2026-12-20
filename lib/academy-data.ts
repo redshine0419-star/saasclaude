@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { isPublicClass } from '@/lib/classes/visibility';
 
 export type AcademyTenant = {
   slug: string;
@@ -546,7 +547,8 @@ async function loadAcademyFromDb(slug: string): Promise<AcademyPageData | null> 
       facilities: tenant.facilities.map((f: { id: string; label: string; photo: string | null }) => ({
         id: f.id, label: f.label, photo: f.photo,
       })),
-      classes: tenant.classes.map((c: {
+      // 막 추가한 빈 반('새 반' 등)은 학부모 화면에 내보내지 않는다 (lib/classes/visibility.ts)
+      classes: tenant.classes.filter(isPublicClass).map((c: {
         id: string; name: string; gradeBand: string | null; days: string[]; startTime: string | null;
         endTime: string | null; textbook: string | null; description: string | null;
         seatsLeft: number | null; capacity: number | null; waitlistCount: number; sortOrder: number; photo: string | null;

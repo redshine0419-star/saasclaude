@@ -1,5 +1,6 @@
 import { isSamplePhoto } from '@/lib/sample-photos';
 import { prisma } from '@/lib/prisma';
+import { isPublicClass } from '@/lib/classes/visibility';
 
 export type ChecklistItem = {
   key: string;
@@ -27,7 +28,8 @@ export async function getSetupChecklist(tenant: {
   const tenantId = tenant.id;
   const [director, classes, fees, refund, slots, recipients, staff, stats, posts] = await Promise.all([
     prisma.directorProfile.findUnique({ where: { tenantId }, select: { headline: true } }),
-    prisma.classItem.count({ where: { tenantId } }),
+    // 홈페이지에 실제로 보이는 반만 센다 (막 추가한 '새 반'은 빼고)
+    prisma.classItem.findMany({ where: { tenantId }, select: { name: true, days: true, startTime: true, gradeBand: true, description: true } }).then((rows) => rows.filter(isPublicClass).length),
     prisma.fee.count({ where: { tenantId } }),
     prisma.refundPolicyText.findUnique({ where: { tenantId }, select: { body: true } }),
     prisma.levelTestSlot.count({ where: { tenantId, active: true } }),
