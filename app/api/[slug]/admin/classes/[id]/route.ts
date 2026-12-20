@@ -49,3 +49,30 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
 
   return NextResponse.json({ class: cls });
 }
+
+/**
+ * DELETE — 반 지우기 (원장·직원). 그 반의 학생은 '반 없음'으로, 그 반에 묶인 교습비 항목은 반 연결만 풀린다(교습비 자체는 남는다).
+ * 다른 반·수업 내용에는 영향이 없다.
+ */
+export async function DELETE(_req: NextRequest, { params }: { params: Params }) {
+  const { slug, id } = await params;
+
+  const session = await auth();
+  if (!session?.user?.email) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  const tenant = await prisma.tenant.findUnique({ where: { slug, status: 'active' } });
+  if (!tenant) return NextResponse.json({ error: '학원을 찾을 수 없습니다.' }, { status: 404 });
+
+  const membership = await getAdminMembership(tenant.id, session.user.email);
+  if (!membership) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+
+  const existing = await prisma.classItem.findFirst({ where: { id, tenantId: tenant.id }, select: { id: true } });
+  if (!existing) return NextResponse.json({ error: '반을 찾을 수 없습니다.' }, { status: 404 });
+
+  await prisma.$transaction([
+    prisma.student.updateMany({ where: { tenantId: tenant.id, classId: id }, data: { classId: null } }),
+    prisma.fee.updateMany({ where: { tenantId: tenant.id, classId: id }, data: { classId: null } }),
+    prisma.classItem.delete({ where: { id } }),
+  ]);
+  return NextResponse.json({ ok: true });
+}

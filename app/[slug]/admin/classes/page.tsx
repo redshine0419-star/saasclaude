@@ -26,6 +26,7 @@ export default async function AdminClassesPage({
     prisma.classItem.findMany({
       where: { tenantId: tenant.id },
       orderBy: { sortOrder: 'asc' },
+      include: { _count: { select: { students: true } } },
     }),
     prisma.levelTestSlot.findMany({
       where: { tenantId: tenant.id, active: true },
@@ -46,6 +47,7 @@ export default async function AdminClassesPage({
     textbook: c.textbook,
     description: c.description,
     photo: c.photo,
+    studentCount: c._count.students,
   }));
 
   const serializedSlots = levelTestSlots.map((s) => ({

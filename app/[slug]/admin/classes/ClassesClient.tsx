@@ -17,6 +17,8 @@ interface ClassItem {
   textbook: string | null;
   description: string | null;
   photo: string | null;
+  /** 이 반에 배정된 학생 수 (지울 때 안내용) */
+  studentCount?: number;
 }
 
 interface LevelTestSlot {
@@ -144,6 +146,29 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
       setClasses((prev) => [...prev, data.class]);
       setSelectedId(data.class.id);
       setForm({});
+    }
+  }
+
+  async function deleteClass() {
+    if (!selected) return;
+    const students = selected.studentCount ?? 0;
+    const warn = students > 0 ? `\n이 반의 학생 ${students}명은 '반 없음'으로 바뀝니다 (학생 기록은 남습니다).` : '';
+    if (!window.confirm(`'${selected.name}' 반을 지울까요? 홈페이지에서도 바로 사라집니다.${warn}\n다른 반에는 영향이 없습니다.`)) return;
+    setSaving(true);
+    try {
+      const res = await fetch(`/api/${slug}/admin/classes/${selected.id}`, { method: 'DELETE' }).catch(() => null);
+      if (!res?.ok) {
+        const d = await res?.json().catch(() => ({}));
+        setSaveMsg({ ok: false, text: d?.error ?? '지우지 못했습니다. 다시 시도해 주세요.', id: selected.id });
+        return;
+      }
+      const rest = classes.filter((c) => c.id !== selected.id);
+      setClasses(rest);
+      setSelectedId(rest[0]?.id ?? null);
+      setForm({});
+      setSaveMsg(null);
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -550,6 +575,14 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
             style={{ marginTop: Object.keys(form).length > 0 ? 0 : 'auto', height: 48, border: 'none', borderRadius: 10, background: saving ? '#6E8F82' : '#1E5645', color: '#FFFFFF', font: 'inherit', fontSize: 15, fontWeight: 700, cursor: saving ? 'wait' : 'pointer' }}
           >
             {saving ? '저장 중…' : saveMsg?.ok && saveMsg.id === selectedId && Object.keys(form).length === 0 ? '✓ 저장했습니다' : '저장 (홈페이지에 바로 반영)'}
+          </button>
+          <button
+            type="button"
+            onClick={deleteClass}
+            disabled={saving}
+            style={{ height: 40, border: '1px solid #F3C4C4', borderRadius: 10, background: '#FFFFFF', color: '#B42318', font: 'inherit', fontSize: 14, fontWeight: 600, cursor: saving ? 'wait' : 'pointer' }}
+          >
+            이 반 지우기
           </button>
           {saveMsg && saveMsg.id === selectedId && (
             <div role="status" style={{ padding: '10px 12px', borderRadius: 8, fontSize: 14, fontWeight: 600, background: saveMsg.ok ? '#E4EEE9' : '#FDECEA', color: saveMsg.ok ? '#1E5645' : '#B42318' }}>
