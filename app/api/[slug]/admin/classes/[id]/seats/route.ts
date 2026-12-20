@@ -20,14 +20,21 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
   const existing = await prisma.classItem.findFirst({ where: { id, tenantId: tenant.id } });
   if (!existing) return NextResponse.json({ error: '반을 찾을 수 없습니다.' }, { status: 404 });
 
+  // { value } = 잔여석을 그 숫자로 (칸에 직접 입력), { delta: ±1 } = 한 칸씩 (±버튼)
   const body = await req.json().catch(() => null);
-  const delta = Number(body?.delta ?? 0);
-  if (![-1, 1].includes(delta)) {
-    return NextResponse.json({ error: 'delta는 -1 또는 1이어야 합니다.' }, { status: 400 });
+  let next: number;
+  if (body && body.value !== undefined) {
+    const v = Number(body.value);
+    if (!Number.isInteger(v) || v < 0 || v > 999) return NextResponse.json({ error: '잔여석은 0~999 사이 숫자로 넣어 주세요.' }, { status: 400 });
+    next = v;
+  } else {
+    const delta = Number(body?.delta ?? 0);
+    if (![-1, 1].includes(delta)) return NextResponse.json({ error: '잘못된 요청입니다.' }, { status: 400 });
+    next = Math.max(0, (existing.seatsLeft ?? 0) + delta);
   }
-
-  const current = existing.seatsLeft ?? 0;
-  const next = Math.max(0, current + delta);
+  if (existing.capacity !== null && next > existing.capacity) {
+    return NextResponse.json({ error: `잔여석은 정원(${existing.capacity}명)보다 많을 수 없습니다.` }, { status: 400 });
+  }
 
   const cls = await prisma.classItem.update({
     where: { id },

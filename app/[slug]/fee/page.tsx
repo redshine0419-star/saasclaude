@@ -5,6 +5,7 @@ import ThemeHeader from '@/components/academy/ThemeHeader';
 import { RefundNotice } from '@/components/academy/RefundNotice';
 import SiteFooter from '@/components/academy/SiteFooter';
 import { academyPageTitle } from '@/lib/seo/academy-title';
+import { extraCostAmountText, extraCostNoteText } from '@/lib/extra-costs';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -101,9 +102,9 @@ export default async function FeePage({
                     <div key={ec.id} className="flex justify-between items-start text-[15px]">
                       <div>
                         <span className="font-medium">{ec.label}</span>
-                        {ec.note && <div className="text-[13px] text-body mt-0.5">{ec.note}</div>}
+                        {extraCostNoteText(ec) && <div className="text-[13px] text-body mt-0.5">{extraCostNoteText(ec)}</div>}
                       </div>
-                      <span className="font-bold ml-4 flex-shrink-0">{formatKRW(ec.amount)}</span>
+                      <span className="font-bold ml-4 flex-shrink-0">{extraCostAmountText(ec, formatKRW)}</span>
                     </div>
                   ))}
                 </div>

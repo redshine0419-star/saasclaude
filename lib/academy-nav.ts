@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { DEFAULT_SECTION_ORDER, isThemeKey, type ThemeKey } from '@/lib/sections';
+import { isPublicClass } from '@/lib/classes/visibility';
 
 /**
  * 학원 홈페이지 위쪽 메뉴 ↔ 홈페이지 섹션 연결 (2026-12).
@@ -9,6 +10,8 @@ import { DEFAULT_SECTION_ORDER, isThemeKey, type ThemeKey } from '@/lib/sections
  * - 테마에 원래 없는 섹션, 기본으로 꺼진 선택 섹션(OPTIONAL_SECTIONS)은 따지지 않는다 — 원장이 끈 것이 아니므로.
  * - 켜짐/꺼짐은 홈페이지 구성 화면·홈 화면과 같은 기준으로 본다: 설정 줄이 하나라도 있으면 줄이 없는 섹션은 꺼진 것
  *   (테마를 바꾼 학원은 새 테마 섹션 줄이 없을 수 있다). 설정 줄이 아예 없으면 모두 켜진 것(기본값).
+ * - 섹션이 켜져 있어도 보여 줄 내용이 없으면(원장 소개·후기·소식·반이 하나도 없음) 메뉴를 숨긴다 —
+ *   홈 화면이 빈 섹션을 숨기는 기준(app/[slug]/page.tsx)과 같게 (2026-12).
  */
 export const NAV_SECTIONS: Record<ThemeKey, Record<string, string[]>> = {
   // A: 메뉴가 따로 페이지 — 그 페이지 내용에 해당하는 섹션
@@ -48,12 +51,68 @@ export function hiddenNavKeys(theme: ThemeKey, rows: { sectionKey: string; enabl
     .map(([nav]) => nav);
 }
 
+/** 메뉴가 가리키는 내용이 있는지 — 공개되는 것만 센다 */
+export type NavContent = {
+  director: boolean;
+  principles: number;
+  facilities: number;
+  classes: number;
+  reviews: number;
+  resultStats: number;
+  posts: number;
+  staff: number;
+};
+
+/** 내용이 없어 갈 곳이 빈 메뉴 */
+export function emptyNavKeys(theme: ThemeKey, c: NavContent): string[] {
+  const empty: Record<ThemeKey, Record<string, boolean>> = {
+    warm: {
+      about: !c.director && c.principles === 0 && c.facilities === 0,
+      classes: c.classes === 0,
+      reviews: c.reviews === 0 && c.resultStats === 0,
+      news: c.posts === 0,
+    },
+    result: { results: c.resultStats === 0, teachers: c.staff === 0, curriculum: c.classes === 0 },
+    bright: { classes: c.classes === 0, gallery: c.posts === 0 },
+  };
+  return Object.entries(empty[theme]).filter(([, v]) => v).map(([k]) => k);
+}
+
 /** 한 요청 안에서 여러 번 불려도 한 번만 읽는다. 학원이 없거나 DB 오류면 아무 메뉴도 숨기지 않는다 */
 export const navHiddenFor = cache(async (slug: string): Promise<string[]> => {
   try {
-    const t = await prisma.tenant.findUnique({ where: { slug }, select: { theme: true, sections: { select: { sectionKey: true, enabled: true } } } });
+    const t = await prisma.tenant.findUnique({
+      where: { slug },
+      select: {
+        theme: true,
+        sections: { select: { sectionKey: true, enabled: true } },
+        directorProfile: { select: { headline: true, philosophy: true, career: true, education: true, photo: true } },
+        classes: { select: { name: true, days: true, startTime: true, gradeBand: true, description: true } },
+        _count: {
+          select: {
+            teachingPrinciples: true,
+            facilities: true,
+            staffProfiles: true,
+            reviews: { where: { visible: true, consentConfirmed: true } },
+            resultStats: { where: { published: true } },
+            posts: { where: { status: 'published' } },
+          },
+        },
+      },
+    });
     if (!t || !isThemeKey(t.theme)) return [];
-    return hiddenNavKeys(t.theme, t.sections);
+    const d = t.directorProfile;
+    const content: NavContent = {
+      director: !!d && [d.headline, d.philosophy, d.career, d.education, d.photo].some((v) => !!v?.trim()),
+      principles: t._count.teachingPrinciples,
+      facilities: t._count.facilities,
+      classes: t.classes.filter(isPublicClass).length,
+      reviews: t._count.reviews,
+      resultStats: t._count.resultStats,
+      posts: t._count.posts,
+      staff: t._count.staffProfiles,
+    };
+    return [...new Set([...hiddenNavKeys(t.theme, t.sections), ...emptyNavKeys(t.theme, content)])];
   } catch {
     return [];
   }

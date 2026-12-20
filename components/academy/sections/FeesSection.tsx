@@ -2,6 +2,7 @@ import type { AcademyFee, AcademyTenant } from '@/lib/academy-data';
 import { TitleLines } from '@/components/academy/TitleLines';
 import { SECTION_COPY_SPEC } from '@/lib/section-copy';
 import { RefundNotice } from '@/components/academy/RefundNotice';
+import { extraCostAmountText, extraCostNoteText } from '@/lib/extra-costs';
 
 type Props = {
   title?: string;
@@ -66,10 +67,10 @@ export default function FeesSection({ fees, extraCosts, refundPolicyText = null,
                 <tr key={ec.id} className="border-t border-line">
                   <td className="px-4 md:px-5 py-3.5 text-body">
                     {ec.label}
-                    {ec.note && <span className="block md:hidden text-[12px] text-muted mt-0.5">{ec.note}</span>}
+                    {extraCostNoteText(ec) && <span className="block md:hidden text-[12px] text-muted mt-0.5">{extraCostNoteText(ec)}</span>}
                   </td>
-                  <td className="px-4 md:px-5 py-3.5 text-muted hidden md:table-cell">{ec.note ?? ''}</td>
-                  <td className="px-4 md:px-5 py-3.5 text-body">{formatAmount(ec.amount)}</td>
+                  <td className="px-4 md:px-5 py-3.5 text-muted hidden md:table-cell">{extraCostNoteText(ec) ?? ''}</td>
+                  <td className="px-4 md:px-5 py-3.5 text-body">{extraCostAmountText(ec, formatAmount)}</td>
                   <td className="px-4 md:px-5 py-3.5 hidden lg:table-cell" />
                 </tr>
               ))}

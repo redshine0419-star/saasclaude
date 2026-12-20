@@ -3,6 +3,7 @@ import { auth } from '@/auth';
 import { prisma } from '@/lib/prisma';
 import { getAdminMembership } from '@/lib/admin-auth';
 import { checkSeoTitle } from '@/lib/seo/academy-title';
+import { parseExtraCosts } from '@/lib/extra-costs';
 
 type Params = Promise<{ slug: string }>;
 
@@ -98,6 +99,10 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
       }),
     );
 
+    // 화면에서 지운 교습비 행은 DB에서도 지운다 (예전엔 남아 있었다)
+    const keepIds = (body.fees as { id?: string }[]).map((f) => f.id).filter((id): id is string => !!id && !id.startsWith('new-'));
+    updates.push(prisma.fee.deleteMany({ where: { tenantId: tenant.id, id: { notIn: keepIds } } }));
+
     for (const fee of body.fees as { id: string; label?: string; amount: number }[]) {
       if (!fee.id || typeof fee.amount !== 'number') continue;
       if (fee.id.startsWith('new-')) {
@@ -114,6 +119,20 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
           }),
         );
       }
+    }
+  }
+
+  // 기타경비(교재비 등) — 목록 전체를 받아 맞춘다: 없는 행 삭제, 새 행 추가, 있는 행 수정
+  if (body.extraCosts !== undefined) {
+    const ec = parseExtraCosts(body.extraCosts);
+    if (!ec.ok) return NextResponse.json({ error: ec.error }, { status: 400 });
+    const prev = await prisma.extraCost.findMany({ where: { tenantId: tenant.id }, select: { id: true } });
+    const keep = new Set(ec.value.map((x) => x.id).filter(Boolean));
+    updates.push(prisma.extraCost.deleteMany({ where: { tenantId: tenant.id, id: { in: prev.map((p) => p.id).filter((id) => !keep.has(id)) } } }));
+    for (const x of ec.value) {
+      const data = { label: x.label, amount: x.amount, note: x.note };
+      if (x.id && prev.some((p) => p.id === x.id)) updates.push(prisma.extraCost.updateMany({ where: { id: x.id, tenantId: tenant.id }, data }));
+      else updates.push(prisma.extraCost.create({ data: { ...data, tenantId: tenant.id } }));
     }
   }
 

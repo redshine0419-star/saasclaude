@@ -39,6 +39,14 @@ interface FeeRow {
   amount: number;
 }
 
+/** 기타경비 — amount 0이면 금액 대신 비고(예: 실비)가 보인다 */
+interface ExtraRow {
+  id: string;
+  label: string;
+  amount: number;
+  note: string | null;
+}
+
 interface FeeChangeLog {
   id: string;
   createdAt: string;
@@ -80,6 +88,7 @@ interface Props {
   naverPlaceMirror: NaverPlaceMirror | null;
   director: DirectorInfo | null;
   fees: FeeRow[];
+  extraCosts: ExtraRow[];
   feeChangeLogs: FeeChangeLog[];
   principles: PrincipleRow[];
   facilities: FacilityRow[];
@@ -99,7 +108,7 @@ const TEXTAREA = {
 };
 const LABEL = { fontSize: 13, fontWeight: 600, color: '#5A6270' };
 
-export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: initialMirror, director: initialDirector, fees: initialFees, feeChangeLogs, principles: initialPrinciples, facilities: initialFacilities, refundPolicyText: initialRefundPolicyText, shuttleStops: initialShuttleStops, aiDraftEnabled }: Props) {
+export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: initialMirror, director: initialDirector, fees: initialFees, extraCosts: initialExtraCosts, feeChangeLogs, principles: initialPrinciples, facilities: initialFacilities, refundPolicyText: initialRefundPolicyText, shuttleStops: initialShuttleStops, aiDraftEnabled }: Props) {
   const [info, setInfo] = useState(initialTenant);
   // 검색 결과 제목 자동값 — 학원 이름·주소·과목을 고치면 바로 따라 바뀐다
   const autoTitle = autoSeoTitle({ name: info.name || '학원 이름', address: info.address, subjects: info.subjects });
@@ -112,13 +121,14 @@ export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: init
   );
   const [directorPhotoUploading, setDirectorPhotoUploading] = useState(false);
   const [fees, setFees] = useState(initialFees);
+  const [extras, setExtras] = useState<ExtraRow[]>(initialExtraCosts);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState('');
   // 기본 정보·원장 소개·교습비는 한 번에 저장한다 — 마지막으로 저장한 내용과 다르면 아래 저장 줄을 띄운다
-  const snap = (i: unknown, d: unknown, f: unknown) => JSON.stringify([i, d, f]);
-  const [savedSnap, setSavedSnap] = useState(() => snap(initialTenant, initialDirector ?? { headline: null, career: null, philosophy: null, education: null, photo: null }, initialFees));
-  const dirty = snap(info, director, fees) !== savedSnap;
+  const snap = (i: unknown, d: unknown, f: unknown, x: unknown = []) => JSON.stringify([i, d, f, x]);
+  const [savedSnap, setSavedSnap] = useState(() => snap(initialTenant, initialDirector ?? { headline: null, career: null, philosophy: null, education: null, photo: null }, initialFees, initialExtraCosts));
+  const dirty = snap(info, director, fees, extras) !== savedSnap;
   useEffect(() => {
     if (!dirty) return;
     const warn = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ''; };
@@ -174,10 +184,10 @@ export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: init
       const res = await fetch(`/api/${slug}/admin/info`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ info, director, fees: fees.map((f) => ({ id: f.id, amount: f.amount, label: f.label })) }),
+        body: JSON.stringify({ info, director, fees: fees.map((f) => ({ id: f.id, amount: f.amount, label: f.label })), extraCosts: extras.map((x) => ({ id: x.id.startsWith('new-') ? '' : x.id, label: x.label, amount: x.amount, note: x.note })) }),
       });
       if (res.ok) {
-        setSavedSnap(snap(info, director, fees));
+        setSavedSnap(snap(info, director, fees, extras));
         setSaved(true);
         setTimeout(() => setSaved(false), 2500);
       } else {
@@ -600,6 +610,37 @@ export function InfoClient({ slug, tenant: initialTenant, naverPlaceMirror: init
               ))}
             </tbody>
           </table>
+
+          {/* 기타경비 — 교재비·차량비 등. 금액이 정해지지 않으면 비워 두고 비고에 '실비' */}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
+            <div style={{ fontSize: 15, fontWeight: 700 }}>기타경비</div>
+            <button type="button" onClick={() => setExtras((p) => [...p, { id: `new-${Date.now()}`, label: '교재비', amount: 0, note: '실비' }])} style={{ height: 32, padding: '0 10px', border: '1px solid #D5D0C6', borderRadius: 8, background: '#FFFFFF', font: 'inherit', fontSize: 13, cursor: 'pointer' }}>
+              항목 추가
+            </button>
+          </div>
+          {extras.length === 0 ? (
+            <div style={{ fontSize: 13, color: '#9AA3AF' }}>교재비·차량비처럼 교습비 외에 받는 비용이 있으면 추가하세요.</div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {extras.map((x, i) => (
+                <div key={x.id} style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 28px', gap: 6, alignItems: 'center' }}>
+                  <input type="text" value={x.label} onChange={(e) => setExtras((p) => p.map((r, j) => (j === i ? { ...r, label: e.target.value } : r)))} placeholder="교재비" aria-label="기타경비 항목" style={{ height: 36, padding: '0 8px', border: '1px solid #D5D0C6', borderRadius: 6, font: 'inherit', fontSize: 14, minWidth: 0 }} />
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    value={x.amount > 0 ? x.amount.toLocaleString() : ''}
+                    onChange={(e) => { const n = Number(e.target.value.replace(/[^0-9]/g, '')); setExtras((p) => p.map((r, j) => (j === i ? { ...r, amount: n } : r))); }}
+                    placeholder="금액 (없으면 비움)"
+                    aria-label={`${x.label} 금액`}
+                    style={{ height: 36, padding: '0 8px', border: '1px solid #D5D0C6', borderRadius: 6, font: 'inherit', fontSize: 14, minWidth: 0 }}
+                  />
+                  <input type="text" value={x.note ?? ''} onChange={(e) => setExtras((p) => p.map((r, j) => (j === i ? { ...r, note: e.target.value || null } : r)))} placeholder="비고 (예: 실비)" aria-label={`${x.label} 비고`} style={{ height: 36, padding: '0 8px', border: '1px solid #D5D0C6', borderRadius: 6, font: 'inherit', fontSize: 14, minWidth: 0 }} />
+                  <button type="button" onClick={() => setExtras((p) => p.filter((_, j) => j !== i))} aria-label={`${x.label} 지우기`} style={{ width: 28, height: 28, border: 'none', borderRadius: 6, background: '#F3E3DC', color: '#8A3A1C', font: 'inherit', fontSize: 16, cursor: 'pointer' }}>×</button>
+                </div>
+              ))}
+              <div style={{ fontSize: 12, color: '#9AA3AF', lineHeight: 1.6 }}>금액을 비워 두면 홈페이지에 비고(예: &lsquo;실비&rsquo;)가 금액 자리에 보입니다. 비고도 없으면 &lsquo;실비&rsquo;로 보입니다.</div>
+            </div>
+          )}
 
           <div style={{ padding: 14, borderRadius: 10, background: '#FBF1CF', fontSize: 13, lineHeight: 1.7, color: '#3E3510' }}>
             교육지원청에 신고한 금액과 같아야 합니다. 금액을 바꾸면 변경 신고 여부를 한 번 더 확인하는 창이 뜹니다.

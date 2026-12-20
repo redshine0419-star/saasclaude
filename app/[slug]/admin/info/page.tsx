@@ -22,7 +22,7 @@ export default async function AdminInfoPage({
   const membership = await getAdminMembership(tenant.id, session.user.email!);
   if (!membership) redirect('/auth/signin');
 
-  const [director, fees, feeChangeLogs, principles, facilities, refundPolicyText, shuttleStops] = await Promise.all([
+  const [director, fees, feeChangeLogs, principles, facilities, refundPolicyText, shuttleStops, extraCosts] = await Promise.all([
     prisma.directorProfile.findUnique({ where: { tenantId: tenant.id } }),
     prisma.fee.findMany({ where: { tenantId: tenant.id }, orderBy: { id: 'asc' } }),
     prisma.feeChangeLog.findMany({
@@ -34,6 +34,7 @@ export default async function AdminInfoPage({
     prisma.facility.findMany({ where: { tenantId: tenant.id }, orderBy: { sortOrder: 'asc' } }),
     prisma.refundPolicyText.findUnique({ where: { tenantId: tenant.id } }),
     prisma.shuttleStop.findMany({ where: { tenantId: tenant.id }, orderBy: { sortOrder: 'asc' } }),
+    prisma.extraCost.findMany({ where: { tenantId: tenant.id }, orderBy: { id: 'asc' } }),
   ]);
 
   return (
@@ -126,6 +127,7 @@ export default async function AdminInfoPage({
               : null
           }
           fees={fees.map((f) => ({ id: f.id, label: f.label, amount: f.amount }))}
+          extraCosts={extraCosts.map((x) => ({ id: x.id, label: x.label, amount: x.amount, note: x.note }))}
           feeChangeLogs={feeChangeLogs.map((l) => ({ id: l.id, createdAt: l.createdAt.toISOString(), actorEmail: l.actorEmail }))}
           principles={principles.map((p) => ({ id: p.id, number: p.number, title: p.title, description: p.description, sortOrder: p.sortOrder }))}
           facilities={facilities.map((f) => ({ id: f.id, label: f.label, photo: f.photo, sortOrder: f.sortOrder }))}

@@ -62,6 +62,9 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
   const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string; id?: string } | null>(null);
   const [slotMsg, setSlotMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [seatsLoading, setSeatsLoading] = useState<string | null>(null);
+  const [seatsMsg, setSeatsMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // 저장에 실패하면 칸을 저장된 값으로 되돌리려고 key를 바꾼다
+  const [seatsNonce, setSeatsNonce] = useState(0);
   const [showAddSlot, setShowAddSlot] = useState(false);
   const [newSlot, setNewSlot] = useState({ weekday: 0, time: '' });
 
@@ -71,32 +74,38 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
     return (form[key] as ClassItem[K]) ?? (selected?.[key] as ClassItem[K]);
   }
 
-  async function adjustSeats(classId: string, delta: number) {
+  // 잔여석 저장 — 실패하면 이유를 보여 주고 칸을 저장된 값으로 되돌린다 (예전엔 직접 입력한 값이 조용히 버려졌다)
+  async function saveSeats(classId: string, body: { delta: number } | { value: number }) {
     setSeatsLoading(classId);
+    setSeatsMsg(null);
     try {
       const res = await fetch(`/api/${slug}/admin/classes/${classId}/seats`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ delta }),
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setClasses((prev) =>
-          prev.map((c) => (c.id === classId ? { ...c, seatsLeft: data.seatsLeft } : c)),
-        );
+        body: JSON.stringify(body),
+      }).catch(() => null);
+      const data = await res?.json().catch(() => ({}));
+      if (res?.ok) {
+        setClasses((prev) => prev.map((c) => (c.id === classId ? { ...c, seatsLeft: data.seatsLeft } : c)));
+        setSeatsMsg({ ok: true, text: `잔여석 ${data.seatsLeft}석으로 저장했습니다. 홈페이지에 바로 반영됩니다.` });
+      } else {
+        setSeatsMsg({ ok: false, text: data?.error ?? '잔여석을 저장하지 못했습니다. 다시 시도해 주세요.' });
+        setSeatsNonce((n) => n + 1);
       }
     } finally {
       setSeatsLoading(null);
     }
   }
 
+  function adjustSeats(classId: string, delta: number) {
+    return saveSeats(classId, { delta });
+  }
+
   async function setSeatsAbsolute(classId: string, value: number) {
     const cls = classes.find((c) => c.id === classId);
-    if (!cls) return;
-    const current = cls.seatsLeft ?? 0;
-    const delta = value - current;
-    if (delta === 0) return;
-    await adjustSeats(classId, delta);
+    if (!cls || !Number.isFinite(value)) return;
+    if (cls.seatsLeft !== null && value === cls.seatsLeft) return;
+    await saveSeats(classId, { value: Math.max(0, Math.round(value)) });
   }
 
   async function saveClass() {
@@ -310,8 +319,10 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
                             min={0}
                             max={999}
                             disabled={seatsLoading === cls.id}
-                            defaultValue={cls.seatsLeft ?? 0}
-                            key={`${cls.id}-${cls.seatsLeft}`}
+                            defaultValue={cls.seatsLeft ?? ''}
+                            placeholder="–"
+                            aria-label={`${cls.name} 잔여석`}
+                            key={`${cls.id}-${cls.seatsLeft}-${seatsNonce}`}
                             onBlur={(e) => setSeatsAbsolute(cls.id, Number(e.target.value))}
                             onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
                             onClick={(e) => e.stopPropagation()}
@@ -334,6 +345,7 @@ export function ClassesClient({ slug, classes: initialClasses, levelTestSlots: i
               })}
             </tbody>
           </table>
+          {seatsMsg && <div role="status" style={{ padding: '10px 16px', fontSize: 13, fontWeight: 600, color: seatsMsg.ok ? '#1E5645' : '#B42318' }}>{seatsMsg.ok ? '✓ ' : ''}{seatsMsg.text}</div>}
         </div>
 
         {/* Level test slots */}
