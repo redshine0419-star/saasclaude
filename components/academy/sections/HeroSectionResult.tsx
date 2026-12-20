@@ -42,7 +42,7 @@ export default function HeroSectionResult({ tenant, resultStat }: Props) {
               {tenant.heroSubtitle || def.subtitle}
             </p>
             <div className="flex gap-[11px] flex-wrap mt-8">
-              <a href="#consult" className="acad-btn h-[52px] px-[22px] text-[15px]">무료 레벨테스트 신청</a>
+              <a href="#consult" className="acad-btn h-[52px] px-[22px] text-[15px]">레벨테스트 신청</a>
               {resultStat && (
                 <a href="#results" className="inline-flex items-center h-[52px] px-[22px] rounded-[7px] border border-white/30 text-on-dark text-[15px] font-extrabold no-underline hover:bg-white/5">
                   학교별 결과 보기

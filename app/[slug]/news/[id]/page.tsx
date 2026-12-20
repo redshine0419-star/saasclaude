@@ -106,7 +106,7 @@ export default async function NewsDetailPage({
               href={`/${slug}/consult`}
               className="h-[52px] px-7 rounded-[12px] bg-white text-accent font-bold text-[16px] flex items-center no-underline hover:opacity-90 transition-opacity flex-shrink-0"
             >
-              무료 신청
+              상담 신청
             </a>
           </div>
 

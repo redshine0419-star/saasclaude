@@ -37,7 +37,7 @@ export default function HeroSectionBright({ tenant, classes }: Props) {
             {tenant.heroSubtitle || def.subtitle}
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#consult" className="acad-btn h-[54px] px-[25px] text-[16px]">무료 체험 수업 신청 ↗</a>
+            <a href="#consult" className="acad-btn h-[54px] px-[25px] text-[16px]">체험 수업 신청 ↗</a>
             {tenant.kakaoChannelUrl && (
               <a href={tenant.kakaoChannelUrl} className="inline-flex items-center h-[54px] px-[25px] rounded-full bg-ink text-white text-[16px] font-extrabold no-underline">카카오톡 상담</a>
             )}

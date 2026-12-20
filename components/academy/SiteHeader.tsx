@@ -76,10 +76,10 @@ export default function SiteHeader({ name, slug, activePage, phone, kakaoChannel
               </a>
             )}
             <a
-              href={`/${slug}/consult`}
+              href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="flex items-center h-[46px] px-[19px] rounded-[11px] bg-accent text-on-accent text-[14px] font-bold hover:-translate-y-0.5 transition-transform no-underline whitespace-nowrap"
             >
-              무료 레벨테스트 신청
+              레벨테스트 신청
             </a>
           </div>
 
@@ -159,11 +159,11 @@ export default function SiteHeader({ name, slug, activePage, phone, kakaoChannel
               )}
             </div>
             <a
-              href={`/${slug}/consult`}
+              href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               onClick={() => setMenuOpen(false)}
               className="h-[56px] rounded-[12px] bg-accent text-on-accent no-underline text-[17px] font-bold flex items-center justify-center"
             >
-              무료 레벨테스트 신청
+              레벨테스트 신청
             </a>
           </div>
         </div>

@@ -38,7 +38,7 @@ export default function HeroSection({ tenant, directorPhoto, levelTestSlots }: P
               href={`/${tenant.slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="inline-flex items-center h-12 px-6 rounded-[11px] bg-accent text-on-accent font-bold text-[15px] no-underline transition-transform hover:-translate-y-0.5"
             >
-              무료 레벨테스트 신청 →
+              레벨테스트 신청 →
             </a>
             {tenant.kakaoChannelUrl && (
               <a

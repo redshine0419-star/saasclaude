@@ -75,9 +75,9 @@ export default function MobileBar({ slug, phone, kakaoChannelUrl }: Props) {
           </a>
         )}
 
-        {/* 무료 레벨테스트 신청 */}
+        {/* 레벨테스트 신청 */}
         <a
-          href={`/${slug}/consult`}
+          href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
           style={{
             flex: 1,
             height: 52,
@@ -92,7 +92,7 @@ export default function MobileBar({ slug, phone, kakaoChannelUrl }: Props) {
             textDecoration: 'none',
           }}
         >
-          무료 레벨테스트 신청
+          레벨테스트 신청
         </a>
       </div>
     </>

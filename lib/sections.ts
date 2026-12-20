@@ -27,15 +27,15 @@ export function themeSections(theme: ThemeKey): string[] {
 const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   warm: {
     director: '원장 소개', principles: '수업 원칙', classes: '수업 안내', timetable: '주간 시간표', fees: '교습비',
-    reviews: '성과·후기', news: '학원 소식', faq: '자주 묻는 질문', consult_form: '무료 레벨 테스트', location: '오시는 길',
+    reviews: '성과·후기', news: '학원 소식', faq: '자주 묻는 질문', consult_form: '레벨 테스트', location: '오시는 길',
   },
   result: {
     results_stats: 'PROVEN RESULTS', exam_system: 'EXAM STRATEGY', curriculum: 'CURRICULUM', score_cases: 'STUDENT STORIES',
-    teachers: 'OUR TEACHERS', director: 'DIRECTOR', fees: 'TUITION GUIDE', faq: 'FAQ', consult_form: 'FREE LEVEL TEST', location: 'LOCATION',
+    teachers: 'OUR TEACHERS', director: 'DIRECTOR', fees: 'TUITION GUIDE', faq: 'FAQ', consult_form: 'LEVEL TEST', location: 'LOCATION',
   },
   bright: {
     day_flow: 'A HAPPY DAY', director: "DIRECTOR'S NOTE", classes: 'OUR CLASSES', gallery: 'CLASS GALLERY', safety: 'SAFE & CARE', reviews: "PARENTS' VOICE",
-    fees: 'TUITION', faq: 'FAQ', consult_form: 'FREE TRIAL CLASS', location: 'COME VISIT',
+    fees: 'TUITION', faq: 'FAQ', consult_form: 'TRIAL CLASS', location: 'COME VISIT',
   },
 };
 export function sectionEyebrow(theme: ThemeKey, key: string): string | undefined {

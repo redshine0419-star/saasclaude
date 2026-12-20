@@ -136,14 +136,14 @@ export default async function AboutPage({
         <section className="px-5 md:px-20 py-16">
           <div className="rounded-[24px] bg-accent text-on-accent p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="text-[15px] opacity-80 mb-2">레벨테스트는 무료입니다</p>
+              <p className="text-[15px] opacity-80 mb-2">레벨테스트로 지금 실력을 확인해 보세요</p>
               <h2 className="font-serif text-[28px] md:text-[36px] m-0">지금 바로 레벨테스트 예약하기</h2>
             </div>
             <a
-              href={`/${slug}/consult`}
+              href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="flex-shrink-0 h-[56px] px-8 rounded-[12px] bg-white text-accent font-bold text-[17px] flex items-center no-underline hover:opacity-90 transition-opacity"
             >
-              무료 신청하기
+              레벨테스트 신청하기
             </a>
           </div>
         </section>

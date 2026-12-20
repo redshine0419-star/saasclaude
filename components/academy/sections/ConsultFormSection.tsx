@@ -17,7 +17,7 @@ type Props = {
   slots: LevelTestSlot[];
 };
 
-export default function ConsultFormSection({ tenant, slots, eyebrow = '무료 레벨 테스트', title = SECTION_COPY_SPEC.consult_form.title }: Props) {
+export default function ConsultFormSection({ tenant, slots, eyebrow = '레벨 테스트', title = SECTION_COPY_SPEC.consult_form.title }: Props) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [grade, setGrade] = useState('');
@@ -65,7 +65,7 @@ export default function ConsultFormSection({ tenant, slots, eyebrow = '무료 �
           <p className="acad-eyebrow">{eyebrow}</p>
           <h2 className="acad-h2 mb-3.5"><TitleLines text={title} /></h2>
           <p className="acad-consult-lead m-0 text-[14px] md:text-[15px] leading-[1.8] text-body">
-            무료 레벨 테스트와 상담을 통해 우리 아이에게 맞는 반을 찾아드립니다.
+            레벨 테스트와 상담을 통해 우리 아이에게 맞는 반을 찾아드립니다.
           </p>
           {(tenant.address || tenant.phone || tenant.hours) && (
             <p className="acad-consult-lead m-0 mt-4 text-[14px] leading-[1.8] text-body">
@@ -154,7 +154,7 @@ export default function ConsultFormSection({ tenant, slots, eyebrow = '무료 �
                 disabled={!agreed || loading}
                 className="acad-btn sm:col-span-2 w-full h-[52px] text-[15px] border-0 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               >
-                {loading ? '신청 중...' : '무료 레벨 테스트 신청'}
+                {loading ? '신청 중...' : '레벨 테스트 신청'}
               </button>
             </form>
           )}

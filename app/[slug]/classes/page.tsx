@@ -173,7 +173,7 @@ export default async function ClassesPage({
           <section className="px-5 md:px-20 pb-12">
             <div className="bg-white rounded-[16px] p-8 md:p-10">
               <h2 className="font-serif text-[22px] md:text-[28px] m-0 mb-4">레벨테스트 가능 시간</h2>
-              <p className="text-[15px] text-body mb-6">아래 시간 중 편하신 때 예약하시면 무료로 진행해드립니다.</p>
+              <p className="text-[15px] text-body mb-6">아래 시간 중 편하신 때로 예약하실 수 있습니다.</p>
               <div className="flex flex-wrap gap-3 mb-8">
                 {levelTestSlots.map((slot) => (
                   <div
@@ -201,14 +201,14 @@ export default async function ClassesPage({
         <section className="px-5 md:px-20 py-16">
           <div className="rounded-[24px] bg-accent text-on-accent p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="text-[15px] opacity-80 mb-2">레벨테스트는 무료입니다</p>
+              <p className="text-[15px] opacity-80 mb-2">레벨테스트로 지금 실력을 확인해 보세요</p>
               <h2 className="font-serif text-[28px] md:text-[36px] m-0">우리 아이에게 맞는 반을 찾아드립니다</h2>
             </div>
             <a
-              href={`/${slug}/consult`}
+              href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="flex-shrink-0 h-[56px] px-8 rounded-[12px] bg-white text-accent font-bold text-[17px] flex items-center no-underline hover:opacity-90 transition-opacity"
             >
-              무료 신청하기
+              레벨테스트 신청하기
             </a>
           </div>
         </section>
