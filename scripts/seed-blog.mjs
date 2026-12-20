@@ -75,6 +75,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v33', slug: 'gyoseupso-startup-guide', oldBodySha256: ['735950041e7db600a94cf8034e407d4c4fe05f4c467a6e498b80ea48926c9ab8'] },
   // v34: 교습소 창업 글 사실 검토 — 처리 기한 8일 근거(교육지원청 안내), 면세사업자 등록(소득세법 제168조), 교습자 자격 표현 바로잡음
   { marker: 'seed:blog-drafts:v34', slug: 'gyoseupso-startup-guide', oldBodySha256: ['c74fc376f454aaeb4a8199d30644206f9d81fcb36d16d7f5620dfb27c909188b'] },
+  // v35: 교습소와 학원 차이 글 사실 검토 — 개인과외 인원·장소·대학생 면제, 학원 정의 '같은 시간', 폐소 신고, 범죄 경력 조회
+  { marker: 'seed:blog-drafts:v35', slug: 'gyoseupso-vs-academy', oldBodySha256: ['6ddd2634e997df2a16d95db37d157ee29c5ad578736eb56597e504b783e0ef35'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
