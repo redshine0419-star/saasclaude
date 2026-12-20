@@ -71,6 +71,8 @@ const UPDATES = [
   // v31·v32: 교습소 글 【확인 필요】 항목을 교육지원청·법제처 자료로 확인해 고침 (숨김 초안일 때만)
   { marker: 'seed:blog-drafts:v31', slug: 'gyoseupso-startup-guide', oldBodySha256: ['0740d60a5b759adcae44837d56b3a3b893fba300e3df0e7cd0a67d2d4cfdc71c'] },
   { marker: 'seed:blog-drafts:v32', slug: 'gyoseupso-vs-academy', oldBodySha256: ['00fb25f879ca842c6de272d30e518136626257af7e2314a13a12fe2d7111b4f2'] },
+  // v33: gyoseupso-startup-guide를 운영자가 준 원고로 교체 (블로그 문체, 숨김 초안일 때만)
+  { marker: 'seed:blog-drafts:v33', slug: 'gyoseupso-startup-guide', oldBodySha256: ['735950041e7db600a94cf8034e407d4c4fe05f4c467a6e498b80ea48926c9ab8'] },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
