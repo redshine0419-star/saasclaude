@@ -529,7 +529,23 @@ async function seedLevelTest({ slug, marker }) {
   console.log(`[seed-sample] ${slug} 레벨테스트 문제 ${ids.length}개·시험지 1개 추가 (${S} ${C.questionGrade})`);
 }
 
+// 요금 변경(2026-12-20): 플랫폼 설정에 예전 금액이 들어 있어도 새 금액으로 한 번만 맞춘다. 그 뒤 운영자가 바꾼 값은 건드리지 않는다
+async function seedPriceChange() {
+  const marker = 'seed:price:2026-12-20';
+  if (await prisma.platformSetting.findUnique({ where: { key: marker } })) return;
+  for (const [key, value] of [['price_tier_standard', '12000'], ['price_tier_plus', '30000']]) {
+    await prisma.platformSetting.upsert({ where: { key }, update: { value }, create: { key, value } });
+  }
+  await prisma.platformSetting.create({ data: { key: marker, value: new Date().toISOString() } });
+  console.log('[seed-sample] 요금 설정: 스탠다드 12,000원 · 플러스 30,000원');
+}
+
 async function main() {
+  try {
+    await seedPriceChange();
+  } catch (e) {
+    console.error('[seed-sample] 요금 설정 실패 (빌드는 계속):', e instanceof Error ? e.message : e);
+  }
   for (const t of TARGETS) {
     try {
       await seedAcademy(t);

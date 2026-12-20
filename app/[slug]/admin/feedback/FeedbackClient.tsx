@@ -82,7 +82,7 @@ export function FeedbackClient({ slug, readOnly, eventOpen, eventMonths, rows }:
           <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', padding: 12, borderRadius: 10, background: '#FFF7E0', fontSize: 14, lineHeight: 1.6, cursor: 'pointer' }}>
             <input type="checkbox" checked={asEvent} onChange={(e) => setAsEvent(e.target.checked)} style={{ width: 18, height: 18, marginTop: 2, flexShrink: 0 }} />
             <span>
-              이 의견으로 <b>&lsquo;개선 제안 {eventMonths}개월 무료&rsquo; 이벤트</b>도 신청합니다 (학원당 1회, {FEEDBACK_MIN}자 이상)
+              이 의견으로 <b>&lsquo;개선 제안 {eventMonths}개월 무료&rsquo; 이벤트</b>도 신청합니다 (여러 번 참여 가능, {FEEDBACK_MIN}자 이상)
               {asEvent && !eventLenOk && <span style={{ display: 'block', color: '#8A3A1C', fontSize: 13 }}>{FEEDBACK_MIN}자 이상 적어 주세요 ({content.trim().length}자)</span>}
             </span>
           </label>

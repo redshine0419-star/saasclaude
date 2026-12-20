@@ -11,9 +11,9 @@ describe('plan tier', () => {
     expect(tierFor(500).key).toBe('plus');
   });
   it('금액: 무료 구간 없음, 설정 없으면 기본값(3만·5만), 설정 있으면 그 값', () => {
-    expect(tierPrice('standard', {})).toBe(30000);
-    expect(tierPrice('plus', {})).toBe(50000);
-    expect(tierPrice('standard', { price_tier_standard: '' })).toBe(30000);
+    expect(tierPrice('standard', {})).toBe(12000);
+    expect(tierPrice('plus', {})).toBe(30000);
+    expect(tierPrice('standard', { price_tier_standard: '' })).toBe(12000);
     expect(tierPrice('standard', { price_tier_standard: '29000' })).toBe(29000);
     expect(formatWon(29000)).toBe('월 29,000원');
     expect(formatWon(null)).toBe('금액 미정');

@@ -158,7 +158,7 @@ export default async function PricingPage() {
           <div style={{ textAlign: 'center' }}>
             <span style={{ padding: '6px 14px', borderRadius: 6, background: '#FFF3CC', color: '#5C4300', fontSize: 14, fontWeight: 700 }}>이벤트</span>
             <h2 style={{ margin: '14px 0 0', fontSize: 28, fontWeight: 700 }}>무료 기간을 더 늘려 드립니다</h2>
-            <p style={{ margin: '8px 0 0', fontSize: 15, color: '#4A5568', lineHeight: 1.7 }}>더클을 함께 만들어 주시는 원장님께 드리는 혜택입니다. 이벤트마다 학원당 한 번 받을 수 있습니다.</p>
+            <p style={{ margin: '8px 0 0', fontSize: 15, color: '#4A5568', lineHeight: 1.7 }}>더클을 함께 만들어 주시는 원장님께 드리는 혜택입니다. 이벤트는 여러 번 참여할 수 있습니다.</p>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 16 }}>
             {[

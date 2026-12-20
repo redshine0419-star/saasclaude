@@ -2,7 +2,7 @@
  * 무료 기간 이벤트 (2026-11-17)
  *  - feedback: 더클을 써 보고 개선 제안을 보내면 1개월 무료
  *  - blog: 블로그에 더클 소개 글을 공개로 올리면 3개월 무료
- * 학원당 이벤트마다 한 번. 운영자가 확인(승인)하면 무료 종료일을 늦추고, 유료 결제 중이면 다음 결제일을 늦춘다.
+ * 여러 번 참여할 수 있다(2026-12-20, 이전엔 학원당 한 번). 확인 중인 신청은 이벤트마다 하나씩만. 운영자가 확인(승인)하면 무료 종료일을 늦추고, 유료 결제 중이면 다음 결제일을 늦춘다.
  * 블로그 글은 대가(무료 이용)를 받고 쓰는 글이라 그 사실을 글에 밝혀야 한다
  * (표시·광고의 공정화에 관한 법률 — 추천·보증 등에 관한 표시·광고 심사지침). 신청할 때 서버에서 확인을 받는다.
  */
@@ -51,11 +51,10 @@ export function parseClaimInput(raw: unknown): { ok: true; data: ClaimInput } | 
   return { ok: true, data: { kind: 'blog', url: u.toString().slice(0, 500), disclosure: true } };
 }
 
-/** 이미 받았거나 확인 중인 신청이 있으면 새로 낼 수 없다 (반려된 것만 다시 낼 수 있다) */
+/** 여러 번 참여할 수 있다. 다만 같은 이벤트에 확인 중인 신청이 있으면 결과가 나온 뒤에 다시 낸다 */
 export function canSubmit(existing: { kind: string; status: string }[], kind: EventKind): { ok: true } | { ok: false; error: string } {
   const mine = existing.filter((c) => c.kind === kind);
-  if (mine.some((c) => c.status === 'approved')) return { ok: false, error: '이 이벤트는 이미 혜택을 받으셨습니다.' };
-  if (mine.some((c) => c.status === 'pending')) return { ok: false, error: '확인 중인 신청이 있습니다. 결과를 기다려 주세요.' };
+  if (mine.some((c) => c.status === 'pending')) return { ok: false, error: '확인 중인 신청이 있습니다. 결과가 나온 뒤 다시 신청해 주세요.' };
   return { ok: true };
 }
 

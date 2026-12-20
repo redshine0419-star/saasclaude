@@ -22,7 +22,8 @@ export default async function FeedbackPage({ params }: Props) {
     prisma.eventClaim.findMany({ where: { tenantId: tenant.id, kind: 'feedback' }, select: { status: true } }),
   ]);
   // 개선 제안 이벤트를 아직 받지 않았고(반려만 있거나 없음) 확인 중인 것도 없으면 이벤트로도 신청할 수 있다
-  const eventOpen = membership.role === 'owner' && !eventClaims.some((c) => c.status === 'approved' || c.status === 'pending');
+  // 이벤트는 여러 번 참여할 수 있다 — 확인 중인 개선 제안 신청이 있을 때만 숨긴다
+  const eventOpen = membership.role === 'owner' && !eventClaims.some((c) => c.status === 'pending');
 
   return (
     <div style={{ display: 'flex', flex: 1, minHeight: '100vh', background: '#F4F2EE', color: '#1B2430', fontFamily: "'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif" }}>

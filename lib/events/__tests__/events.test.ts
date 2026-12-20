@@ -27,9 +27,10 @@ describe('이벤트 신청 검사', () => {
   });
 });
 
-describe('한 번만', () => {
-  it('승인됐거나 확인 중이면 다시 낼 수 없고, 반려만 있으면 낼 수 있다', () => {
-    expect(canSubmit([{ kind: 'blog', status: 'approved' }], 'blog').ok).toBe(false);
+describe('여러 번 참여', () => {
+  it('받은 적이 있어도 다시 낼 수 있고, 확인 중인 신청이 있을 때만 기다린다', () => {
+    expect(canSubmit([{ kind: 'blog', status: 'approved' }], 'blog').ok).toBe(true);
+    expect(canSubmit([{ kind: 'blog', status: 'approved' }, { kind: 'blog', status: 'approved' }], 'blog').ok).toBe(true);
     expect(canSubmit([{ kind: 'blog', status: 'pending' }], 'blog').ok).toBe(false);
     expect(canSubmit([{ kind: 'blog', status: 'rejected' }], 'blog').ok).toBe(true);
     expect(canSubmit([{ kind: 'blog', status: 'approved' }], 'feedback').ok).toBe(true);

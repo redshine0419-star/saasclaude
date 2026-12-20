@@ -41,9 +41,7 @@ export async function approveClaim(claimId: string, reviewer: string, now = new 
   });
   if (!claim) return { ok: false as const, error: '신청을 찾을 수 없습니다.' };
   if (claim.status !== 'pending') return { ok: false as const, error: '이미 처리한 신청입니다.' };
-  // 같은 이벤트를 이미 받은 학원이면 승인하지 않는다
-  const already = await prisma.eventClaim.findFirst({ where: { tenantId: claim.tenantId, kind: claim.kind, status: 'approved' }, select: { id: true } });
-  if (already) return { ok: false as const, error: '이 학원은 이 이벤트 혜택을 이미 받았습니다.' };
+  // 같은 이벤트도 여러 번 받을 수 있다 (2026-12-20). 같은 내용을 다시 낸 신청인지는 운영자가 확인한다
 
   const t = claim.tenant;
   const sub = t.subscription;

@@ -30,7 +30,8 @@ function EventBlock({ kind, slug, claims, canApply }: { kind: EventKind; slug: s
   const router = useRouter();
   const ev = EVENTS[kind];
   const latest = claims.find((c) => c.kind === kind);
-  const done = claims.some((c) => c.kind === kind && (c.status === 'approved' || c.status === 'pending'));
+  // 여러 번 참여할 수 있다 — 확인 중인 신청이 있을 때만 새로 받지 않는다
+  const done = claims.some((c) => c.kind === kind && c.status === 'pending');
   const [open, setOpen] = useState(false);
   const [content, setContent] = useState('');
   const [url, setUrl] = useState('');
@@ -71,7 +72,7 @@ function EventBlock({ kind, slug, claims, canApply }: { kind: EventKind; slug: s
       {latest && <StatusLine c={latest} />}
 
       {!done && canApply && !open && (
-        <button type="button" style={{ ...BTN, alignSelf: 'flex-start' }} onClick={() => setOpen(true)}>{latest ? '다시 신청하기' : '신청하기'}</button>
+        <button type="button" style={{ ...BTN, alignSelf: 'flex-start' }} onClick={() => setOpen(true)}>{latest?.status === 'approved' ? '한 번 더 신청하기' : latest ? '다시 신청하기' : '신청하기'}</button>
       )}
 
       {!done && canApply && open && (
@@ -121,7 +122,7 @@ export function EventsCard({ slug, isOwner, isDemo, claims }: Props) {
       <div>
         <h2 id="ev-h" style={{ margin: 0, fontSize: 18, fontWeight: 700 }}>🎁 무료 기간 늘리기 이벤트</h2>
         <div style={{ fontSize: 13, color: '#5A6270', marginTop: 4, lineHeight: 1.7 }}>
-          이벤트마다 학원당 한 번 받을 수 있습니다. 운영자가 확인한 뒤 무료 종료일을 늘려 드리고, 이미 결제 중이면 다음 결제일을 그만큼 늦춥니다.
+          이벤트는 여러 번 참여할 수 있습니다. 새 개선 제안이나 새 블로그 글로 신청할 때마다 운영자가 확인한 뒤 무료 종료일을 늘려 드리고, 이미 결제 중이면 다음 결제일을 그만큼 늦춥니다.
         </div>
       </div>
       {!isOwner && <div style={{ fontSize: 13, color: '#8A93A8' }}>원장님 계정에서 신청할 수 있습니다.</div>}
