@@ -35,7 +35,7 @@ export default function HeroSection({ tenant, directorPhoto, levelTestSlots }: P
 
           <div className="flex flex-wrap gap-2.5">
             <a
-              href={`/${tenant.slug}/consult`}
+              href={`/${tenant.slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="inline-flex items-center h-12 px-6 rounded-[11px] bg-accent text-on-accent font-bold text-[15px] no-underline transition-transform hover:-translate-y-0.5"
             >
               무료 레벨테스트 신청 →

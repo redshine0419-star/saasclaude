@@ -6,10 +6,10 @@ import { ConsentList } from '@/components/legal/ConsentList';
 import { consultConsents, requiredAgreed } from '@/lib/legal/consents';
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { LevelTestSlot } from '@/lib/academy-data';
+import { CONSULT_GRADES } from '@/lib/consult-grades';
 
 const WEEKDAY_LABELS = ['일', '월', '화', '수', '목', '금', '토'];
 const CONSULT_TYPES = ['레벨테스트 예약', '전화 상담', '방문 상담'];
-const GRADES = ['중1', '중2', '중3', '고1', '고2'];
 
 function slotLabel(s: LevelTestSlot) {
   const wd = s.weekday !== null ? WEEKDAY_LABELS[s.weekday] ?? '' : '';
@@ -33,8 +33,9 @@ export default function ConsultForm({ slug, slots, academyName = '학원' }: { s
     : '';
 
   const typeParam = searchParams.get('type');
+  // 주소에 상담 종류가 없으면(교습비·하단 바 등에서 온 일반 문의) '전화 상담'으로 시작한다. 레벨테스트 링크는 type을 넘긴다
   const [consultType, setConsultType] = useState(
-    typeParam && CONSULT_TYPES.includes(typeParam) ? typeParam : CONSULT_TYPES[0]
+    typeParam && CONSULT_TYPES.includes(typeParam) ? typeParam : '전화 상담'
   );
   const [selectedSlot, setSelectedSlot] = useState<string | null>(slots[0]?.id ?? null);
   const [customTime, setCustomTime] = useState(false);
@@ -132,7 +133,7 @@ export default function ConsultForm({ slug, slots, academyName = '학원' }: { s
             className="h-[52px] px-3 rounded-[10px] border border-input-line text-[16px] bg-bg focus:outline-none focus:border-accent"
           >
             <option value="">학년 선택</option>
-            {GRADES.map((g) => <option key={g} value={g}>{g}</option>)}
+            {CONSULT_GRADES.map((g) => <option key={g} value={g}>{g}</option>)}
           </select>
         </div>
         <div className="flex flex-col gap-2">

@@ -8,6 +8,7 @@ import { weekdayLabel } from '@/lib/weekday';
 import type { AcademyTenant, LevelTestSlot } from '@/lib/academy-data';
 import { TitleLines } from '@/components/academy/TitleLines';
 import { SECTION_COPY_SPEC } from '@/lib/section-copy';
+import { CONSULT_GRADES } from '@/lib/consult-grades';
 
 type Props = {
   title?: string;
@@ -87,7 +88,7 @@ export default function ConsultFormSection({ tenant, slots, eyebrow = '무료 �
             <form onSubmit={handleSubmit} className="acad-form acad-card p-[18px] md:p-[30px] grid grid-cols-1 sm:grid-cols-2 gap-[17px] text-ink">
               <div className="contents">
                 <label className="flex flex-col gap-[7px] min-w-0">
-                  <span className="text-[14px] font-semibold text-ink">학생 이름 <span className="text-warn-ink">*</span></span>
+                  <span className="text-[14px] font-semibold text-ink">학부모 성함 <span className="text-warn-ink">*</span></span>
                   <input
                     type="text"
                     required
@@ -118,7 +119,7 @@ export default function ConsultFormSection({ tenant, slots, eyebrow = '무료 �
                   className="w-full min-w-0 px-3.5 py-[13px] rounded-[10px] border border-line bg-bg text-ink text-[15px] outline-none focus:border-accent transition-colors"
                 >
                   <option value="">선택 (선택사항)</option>
-                  {['중1', '중2', '중3', '고1', '고2', '고3'].map((g) => (
+                  {CONSULT_GRADES.map((g) => (
                     <option key={g} value={g}>{g}</option>
                   ))}
                 </select>

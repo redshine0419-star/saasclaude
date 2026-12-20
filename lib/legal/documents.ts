@@ -5,6 +5,7 @@
  */
 
 import { kakaoEnabled } from '@/lib/messaging/kakao-enabled';
+import { neonRegionLabel, vercelRegionLabel } from '@/lib/legal/regions';
 
 export const TERMS_VERSION = '2026-11-04';
 export const PRIVACY_VERSION = '2026-11-04';
@@ -107,7 +108,8 @@ export const TERMS: LegalSection[] = [
 export const OVERSEAS_TRANSFERS = [
   {
     name: 'Vercel Inc.',
-    country: '미국 (서비스 서버 지역: [Vercel 배포 지역])',
+    // 이전 국가는 실제 서버 지역 (운영 설정에서 읽음, lib/legal/regions.ts). 회사 소재지는 미국
+    country: `${vercelRegionLabel()} — 서비스 서버 지역 (회사 소재지: 미국)`,
     contact: 'privacy@vercel.com',
     items: '서비스 이용 중 전송·저장되는 모든 정보(회원·학원·상담·학생부 정보, 올린 사진·파일, 접속 기록)',
     purpose: '웹 서비스 호스팅, 사진·파일 저장(Vercel Blob)',
@@ -115,7 +117,7 @@ export const OVERSEAS_TRANSFERS = [
   },
   {
     name: 'Neon Inc.',
-    country: '미국 (데이터베이스 지역: [Neon 프로젝트 리전])',
+    country: `${neonRegionLabel()} — 데이터베이스 지역 (회사 소재지: 미국)`,
     contact: 'privacy@neon.tech',
     items: '데이터베이스에 저장되는 모든 정보(회원·학원·상담·학생부·결제 기록)',
     purpose: '데이터베이스 운영·백업',
@@ -188,7 +190,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       '운영자는 정보주체의 동의, 법률의 특별한 규정 등 개인정보 보호법 제17·18조에 해당하는 경우를 빼고는 개인정보를 제3자에게 제공하지 않습니다.',
       '· 카드 정기결제를 등록할 때 별도 동의를 받아 아래와 같이 제공합니다.',
-      '  - 제공받는 자: [결제대행사] / 목적: 정기결제 처리, 결제 확인·취소, 부정 결제 방지 / 항목: 카드 정보(결제대행사 화면에서 직접 입력), 학원명, 원장 이메일, 결제 금액 / 보유 기간: 전자상거래법 등 관계 법령에 따른 기간(대금 결제 기록 5년)',
+      '  - 제공받는 자: 결제대행사(정기결제를 연동할 때 업체명을 이 방침에 밝힙니다) / 목적: 정기결제 처리, 결제 확인·취소, 부정 결제 방지 / 항목: 카드 정보(결제대행사 화면에서 직접 입력), 학원명, 원장 이메일, 결제 금액 / 보유 기간: 전자상거래법 등 관계 법령에 따른 기간(대금 결제 기록 5년)',
       '  - 동의를 거부할 수 있으나, 거부하면 카드 정기결제를 이용할 수 없습니다.',
     ],
   },
@@ -202,8 +204,8 @@ export const PRIVACY: LegalSection[] = [
       '· Resend, Inc. — 이메일 발송',
       '· Anthropic, PBC — AI 글 초안 작성 (원장이 이 기능을 쓸 때만)',
       ...(kakaoEnabled() ? ['· (주)알리고 — 카카오 알림톡·문자 발송'] : []),
-      '· [결제대행사] — 카드 정기결제 (연동 후)',
-      '[TODO(확인 필요): 위탁사 법인명·업무 범위 확정]',
+      // 결제대행사는 정기결제를 연동할 때 업체명과 함께 추가한다 (아직 위탁하지 않음)
+      '[TODO(확인 필요): 위탁사 법인명·업무 범위 확정, 결제대행사 연동 시 추가]',
     ],
   },
   {
@@ -220,7 +222,7 @@ export const PRIVACY: LegalSection[] = [
       '  · 국외 이전을 원하지 않으면 개인정보 보호책임자에게 알리거나 회원 탈퇴로 거부할 수 있습니다.',
       '  · 호스팅·데이터베이스·로그인(Vercel, Neon, Google 로그인)은 서비스 제공에 꼭 필요해 거부하면 서비스를 이용할 수 없습니다.',
       '  · AI 글 초안(Anthropic)은 원장이 그 기능을 쓸 때만 이전되며, 쓰지 않으면 이전되지 않습니다. 방문 통계(Google Analytics)는 브라우저에서 쿠키를 거부하면 수집되지 않습니다.',
-      'TODO(확인 필요): 각 회사의 서버 소재 국가(리전)와 개인정보 문의 연락처를 계약·설정 화면에서 확인해 확정',
+      // 서버 지역은 운영 설정에서 읽어 채운다(lib/legal/regions.ts). 업체를 바꾸면 연락처를 확인한다
     ],
   },
   {

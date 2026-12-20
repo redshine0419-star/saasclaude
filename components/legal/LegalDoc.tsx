@@ -1,5 +1,14 @@
 import type { LegalSection } from '@/lib/legal/documents';
 
+/**
+ * 운영자 메모 '[TODO(확인 필요): …]'는 코드(lib/legal/documents.ts)에 남겨 두고 공개 화면에는 보이지 않는다.
+ * 메모만 있는 줄은 빼고, 문장 끝에 붙은 메모는 지운다.
+ */
+export function publicLine(line: string): string {
+  if (/^\s*TODO\(/.test(line)) return '';
+  return line.replace(/\s*\[TODO[^\]]*\]/g, '').trimEnd();
+}
+
 /** 약관·처리방침 본문 — 서비스 사이트와 학원 홈페이지가 같이 쓴다 */
 export function LegalDoc({ title, version, intro, sections }: { title: string; version: string; intro?: string; sections: LegalSection[] }) {
   return (
@@ -10,8 +19,8 @@ export function LegalDoc({ title, version, intro, sections }: { title: string; v
       {sections.map((s) => (
         <section key={s.title} style={{ marginTop: 28 }}>
           <h2 style={{ margin: '0 0 8px', fontSize: 17, fontWeight: 700 }}>{s.title}</h2>
-          {s.body.map((line, i) => (
-            <p key={i} style={{ margin: '4px 0', color: line.startsWith('[TODO') ? '#B42318' : '#3E4652', fontSize: line.startsWith('[TODO') ? 13 : 15 }}>{line}</p>
+          {s.body.map(publicLine).filter(Boolean).map((line, i) => (
+            <p key={i} style={{ margin: '4px 0', color: '#3E4652', fontSize: 15 }}>{line}</p>
           ))}
         </section>
       ))}

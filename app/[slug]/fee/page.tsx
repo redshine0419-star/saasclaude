@@ -118,13 +118,13 @@ export default async function FeePage({
           <div className="rounded-[24px] bg-white p-10 md:p-16 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-line">
             <div>
               <p className="text-[15px] text-body mb-2">궁금한 점이 있으신가요?</p>
-              <h2 className="font-serif text-[28px] md:text-[34px] m-0">원장이 직접 설명드립니다</h2>
+              <h2 className="font-serif text-[28px] md:text-[34px] m-0">교습비와 수업을 자세히 안내해 드립니다</h2>
             </div>
             <a
               href={`/${slug}/consult`}
               className="flex-shrink-0 h-[56px] px-8 rounded-[12px] bg-accent text-on-accent font-bold text-[17px] flex items-center no-underline hover:opacity-90 transition-opacity"
             >
-              무료 상담 신청
+              상담 신청
             </a>
           </div>
         </section>

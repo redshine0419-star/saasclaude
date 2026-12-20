@@ -6,6 +6,9 @@ import { OPERATOR, PRIVACY, PRIVACY_VERSION } from '@/lib/legal/documents';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, breadcrumb, webPage } from '@/lib/seo/jsonld';
 
+// 국외 이전 표의 서버 지역을 실제 운영 설정(VERCEL_REGION·DB 주소)에서 읽으려고 요청 때 그린다
+export const dynamic = 'force-dynamic';
+
 export const metadata = { title: '개인정보처리방침 — 더클', alternates: { canonical: `${SITE_URL}/privacy` } };
 
 export default function PrivacyPage() {
