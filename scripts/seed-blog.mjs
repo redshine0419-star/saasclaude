@@ -79,6 +79,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v35', slug: 'gyoseupso-vs-academy', oldBodySha256: ['6ddd2634e997df2a16d95db37d157ee29c5ad578736eb56597e504b783e0ef35'] },
   // v36: 첫 3개월 글 사실 검토 — 할인·초과 징수, 알림 방식, 선행학습 근거
   { marker: 'seed:blog-drafts:v36', slug: 'new-academy-first-3-months', oldBodySha256: ['eb8fcf107d655312df776ca32fd10ddfea73ef266b96679a723ff1d0b87fb3cc'] },
+  // v37: 학원·교습소·공부방 차이 — 운영자 원고로 교체하고 공개 (publish: 바꾼 뒤 공개 상태로)
+  { marker: 'seed:blog-drafts:v37', slug: 'gyoseupso-vs-academy', oldBodySha256: ['1a122f5edb51323ed30d80d85068b0a8da1127687630799c0f6c35f6de9391bb'], publish: true },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
@@ -116,14 +118,19 @@ async function applyUpdates() {
   for (const u of UPDATES) {
     if (await prisma.platformSetting.findUnique({ where: { key: u.marker } })) continue;
     const d = BLOG_DRAFTS.find((x) => x.slug === u.slug);
-    const cur = await prisma.blogPost.findUnique({ where: { slug: u.slug }, select: { id: true, status: true, body: true } });
+    const cur = await prisma.blogPost.findUnique({ where: { slug: u.slug }, select: { id: true, status: true, body: true, publishedAt: true } });
     if (d && cur) {
       const curSha = sha(cur.body);
-      if (curSha === sha(d.body)) console.log(`[seed-blog] ${u.slug} 이미 새 원고`);
+      // publish: 새 원고가 들어간 글을 공개한다 (이미 공개된 글은 공개일을 그대로 둔다)
+      const pub = u.publish ? { status: 'published', publishedAt: cur.publishedAt ?? new Date() } : {};
+      if (curSha === sha(d.body)) {
+        if (u.publish && cur.status !== 'published') await prisma.blogPost.update({ where: { id: cur.id }, data: pub });
+        console.log(`[seed-blog] ${u.slug} 이미 새 원고${u.publish ? ' — 공개' : ''}`);
+      }
       // 이름 변경 마이그레이션(첫등원→더클)이 먼저 돌았어도 처음 원고로 알아보게 이전 이름으로 되돌려 비교한다
       else if ((cur.status === 'draft' || u.evenIfPublished) && (u.oldBodySha256.includes(curSha) || u.oldBodySha256.includes(sha(cur.body.replace(/더클로/g, '첫등원으로').replace(/더클/g, '첫등원'))))) {
-        await prisma.blogPost.update({ where: { id: cur.id }, data: { title: d.title, summary: d.summary, body: d.body, category: d.category } });
-        console.log(`[seed-blog] ${u.slug} 새 원고로 교체`);
+        await prisma.blogPost.update({ where: { id: cur.id }, data: { title: d.title, summary: d.summary, body: d.body, category: d.category, ...pub } });
+        console.log(`[seed-blog] ${u.slug} 새 원고로 교체${u.publish ? ' — 공개' : ''}`);
       } else console.log(`[seed-blog] ${u.slug} 운영자가 고쳤거나 공개한 글 — 교체하지 않음`);
     }
     await prisma.platformSetting.create({ data: { key: u.marker, value: new Date().toISOString() } });
