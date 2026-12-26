@@ -10,6 +10,8 @@ import { categoryLabel, excerpt } from '@/lib/blog';
 import { parseMarkdown, readingMinutes } from '@/lib/blog/markdown';
 import { BlogToc } from '@/components/blog/BlogToc';
 import { ViewBeacon } from '@/components/blog/ViewBeacon';
+import { CardNewsCarousel } from '@/components/blog/CardNewsCarousel';
+import { cardNewsFor } from '@/lib/blog/card-news';
 import { getPublishedPost, relatedPosts, BLOG_BASE_URL } from '@/lib/blog/queries';
 import { blogPostGraph } from '@/lib/blog/jsonld';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -28,6 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${post.seoTitle || post.title} — 더클 블로그`;
   const description = excerpt(post.summary, post.body, 150);
   const url = `${BLOG_BASE_URL}/blog/${post.slug}`;
+  // 커버가 없으면 카드뉴스 첫 장을 공유 미리보기로 쓴다
+  const card = !post.coverImage ? cardNewsFor(post.slug)?.images[0] : undefined;
   return {
     title,
     description,
@@ -36,8 +40,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article', url, title: post.seoTitle || post.title, description, siteName: '더클', locale: 'ko_KR',
       publishedTime: post.publishedAt?.toISOString(), modifiedTime: post.updatedAt.toISOString(),
       ...(post.coverImage && { images: [{ url: abs(post.coverImage), width: 1200, height: 630 }] }),
+      ...(card && { images: [{ url: abs(card.src), width: 1080, height: 1350, alt: card.alt }] }),
     },
-    twitter: { card: post.coverImage ? 'summary_large_image' : 'summary', title: post.seoTitle || post.title, description },
+    twitter: { card: post.coverImage || card ? 'summary_large_image' : 'summary', title: post.seoTitle || post.title, description },
   };
 }
 
@@ -48,6 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
   const blocks = parseMarkdown(post.body);
   const partnerLeft = await partnerSlotsLeft();
   const related = await relatedPosts(post);
+  const cards = cardNewsFor(post.slug);
 
   // 구조화 데이터 — 글 내용에서 자동 생성 (lib/blog/jsonld.ts)
   const graph = blogPostGraph(post);
@@ -72,7 +78,9 @@ export default async function BlogPostPage({ params }: Props) {
             <span aria-hidden="true">·</span>
             <span>더클</span>
           </div>
-          {post.coverImage && (
+          {/* 카드뉴스가 있으면 커버 대신 위에 보여 준다 */}
+          {cards && <CardNewsCarousel cards={cards} />}
+          {!cards && post.coverImage && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={post.coverImage} alt="" style={{ width: '100%', aspectRatio: '1200 / 630', objectFit: 'cover', borderRadius: 16, border: '1px solid #E3E7EE', marginTop: 6 }} />
           )}
