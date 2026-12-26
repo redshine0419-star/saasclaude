@@ -59,25 +59,31 @@ export default async function FeePage({
                 <thead>
                   <tr style={{ background: '#1B2430', color: '#FFFFFF' }}>
                     <th className="p-4 text-left font-semibold">수업</th>
-                    <th className="p-4 text-center font-semibold">주 횟수</th>
-                    <th className="p-4 text-center font-semibold">월 수업 시간</th>
-                    <th className="p-4 text-right font-semibold">교습비</th>
+                    {/* 휴대폰에서는 횟수·시간을 수업 칸 아래 줄로 합친다 (좁은 칸에서 글자가 끊기지 않게) */}
+                    <th className="p-4 text-center font-semibold whitespace-nowrap hidden md:table-cell">주 횟수</th>
+                    <th className="p-4 text-center font-semibold whitespace-nowrap hidden md:table-cell">월 수업 시간</th>
+                    <th className="p-4 text-right font-semibold whitespace-nowrap">교습비</th>
                   </tr>
                 </thead>
                 <tbody>
                   {fees.map((fee, i) => (
                     <tr key={fee.id} className={i % 2 === 0 ? '' : 'bg-bg'}>
                       <td className="p-4 border-t border-line">
-                        <div className="font-medium">{fee.label}</div>
-                        {fee.note && <div className="text-[13px] text-body mt-0.5">{fee.note}</div>}
+                        <div className="font-medium break-keep">{fee.label}</div>
+                        {(fee.sessionsPerWeek || fee.monthlyHours) && (
+                          <div className="md:hidden text-[13px] text-body mt-0.5">
+                            {[fee.sessionsPerWeek && `주 ${fee.sessionsPerWeek}회`, fee.monthlyHours && `월 ${fee.monthlyHours}시간`].filter(Boolean).join(' · ')}
+                          </div>
+                        )}
+                        {fee.note && <div className="text-[13px] text-body mt-0.5 break-keep">{fee.note}</div>}
                       </td>
-                      <td className="p-4 border-t border-line text-center text-body">
+                      <td className="p-4 border-t border-line text-center text-body whitespace-nowrap hidden md:table-cell">
                         {fee.sessionsPerWeek ? `주 ${fee.sessionsPerWeek}회` : '—'}
                       </td>
-                      <td className="p-4 border-t border-line text-center text-body">
+                      <td className="p-4 border-t border-line text-center text-body whitespace-nowrap hidden md:table-cell">
                         {fee.monthlyHours ? `월 ${fee.monthlyHours}시간` : '—'}
                       </td>
-                      <td className="p-4 border-t border-line text-right font-bold text-ink">
+                      <td className="p-4 border-t border-line text-right font-bold text-ink whitespace-nowrap align-top md:align-middle">
                         {formatKRW(fee.amount)}
                       </td>
                     </tr>
