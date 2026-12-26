@@ -3,9 +3,10 @@
  *
  *   BASE_URL=http://localhost:3000 node scripts/capture-samples.mjs
  *
- * - 데모 학원(demo-warm / demo-result / demo-bright)이 들어 있는 DB로 띄운 서버가 필요하다.
+ * - 데모 학원(demo-warm / demo-result / demo-bright / demo-note)이 들어 있는 DB로 띄운 서버가 필요하다.
  *   개발 서버(next dev)는 화면 구석에 개발 도구 표시가 찍히므로 next build → next start 를 권한다.
  * - Playwright 가 필요하다 (npm i -D playwright 또는 전역 설치).
+ * - ONLY=note-home,note-fee-m 처럼 주면 그 화면만 다시 찍는다
  * - 결과: public/samples/*.webp — 찍을 목록은 lib/sample-shots.json (메인 슬라이드도 같은 파일을 읽는다)
  */
 import { mkdir } from 'node:fs/promises';
@@ -28,7 +29,8 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePa
 const desktop = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 const mobile = await browser.newContext({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 
-for (const s of SAMPLE_SHOTS) {
+const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
+for (const s of SAMPLE_SHOTS.filter((x) => !ONLY || ONLY.has(x.id))) {
   const page = await (s.device === 'mobile' ? mobile : desktop).newPage();
   await page.goto(`${BASE}${s.path}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
