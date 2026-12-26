@@ -25,6 +25,7 @@ import TeachersSection from '@/components/academy/sections/TeachersSection';
 
 // Theme C sections
 import HeroSectionBright from '@/components/academy/sections/HeroSectionBright';
+import HeroSectionNote from '@/components/academy/sections/HeroSectionNote';
 import { sectionItems, sectionTitle } from '@/lib/section-copy';
 import DayFlowSection from '@/components/academy/sections/DayFlowSection';
 import GallerySection from '@/components/academy/sections/GallerySection';
@@ -57,7 +58,7 @@ export default async function AcademyPage({
     );
   }
 
-  const isDemoSlug = ['demo-warm', 'demo-result', 'demo-bright'].includes(slug);
+  const isDemoSlug = ['demo-warm', 'demo-result', 'demo-bright', 'demo-note'].includes(slug);
 
   const theme: ThemeKey = isThemeKey(data.tenant.theme) ? data.tenant.theme : 'warm';
   const allowed = DEFAULT_SECTION_ORDER[theme];
@@ -103,6 +104,16 @@ export default async function AcademyPage({
               key="hero"
               tenant={data!.tenant}
               classes={data!.classes}
+              levelTestSlots={data!.levelTestSlots}
+            />
+          );
+        }
+        if (theme === 'note') {
+          return (
+            <HeroSectionNote
+              key="hero"
+              tenant={data!.tenant}
+              directorPhoto={data!.director?.photo ?? null}
               levelTestSlots={data!.levelTestSlots}
             />
           );

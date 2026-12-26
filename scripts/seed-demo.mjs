@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inserts demo tenants (demo-warm, demo-result, demo-bright) and their
+ * Inserts demo tenants (demo-warm, demo-result, demo-bright, demo-note) and their
  * default sections if they don't already exist. Runs as part of the build
  * after prisma migrate deploy.
  */
@@ -53,6 +53,20 @@ const DEMOS = [
     hours: '평일 14:00~20:00 / 토 10:00~14:00',
     regNo: '제2024-서울마포-0003호',
     sections: ['hero', 'director', 'day_flow', 'classes', 'gallery', 'safety', 'reviews', 'consult_form'],
+  },
+  {
+    // 테마 D 오답 노트형 (2026-12). 수업·원장 정보가 비어 있으면 코드의 고정 샘플(DEMO_DATA_NOTE)을 보여 준다
+    slug: 'demo-note',
+    name: '바른수학학원',
+    theme: 'note',
+    accentColor: '#18223A',
+    subjects: '수학',
+    targetGrades: '중1~중3',
+    address: '서울시 노원구 상계로 123, 상계빌딩 3층',
+    phone: '02-1234-5678',
+    hours: '평일 14:00~22:00 / 토 10:00~18:00',
+    regNo: '제2024-서울노원-0004호',
+    sections: ['hero', 'director', 'classes', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
   },
 ];
 

@@ -114,6 +114,20 @@ body {
 [data-theme="result"] .acad-faq-item { border: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; }
 [data-theme="result"] .acad-faq-item button { padding-left: 4px; padding-right: 4px; }
 
+/* 테마 D — 섹션 위 굵은 줄(공책 칸), 교습비 표는 남색 머리줄 */
+[data-theme="note"] .acad-section .acad-h2 { padding-top: 14px; border-top: 2px solid var(--ink); }
+[data-theme="note"] .acad-form { border: 2px solid var(--ink); }
+[data-theme="note"] .acad-fee-amount { color: var(--ink); }
+
+.note-btn { box-shadow: 3px 3px 0 0 var(--surface), 4.5px 4.5px 0 0 var(--ink); transition: transform .2s, box-shadow .2s; }
+.note-btn:hover { transform: translate(-1px, -1px); }
+.note-art-pen { mix-blend-mode: multiply; }
+@media (prefers-reduced-motion: no-preference) {
+  .note-art-pen { animation: note-register 1.4s cubic-bezier(.23,1,.32,1) .3s both; }
+}
+@keyframes note-register { from { transform: translateX(8%); opacity: .3; } to { transform: none; opacity: 1; } }
+.note-art { overflow: hidden; }
+
 /* 교습비 — 테마 B는 연한 바탕 띠, 금액 파랑 */
 .acad-fees { background: var(--surface); }
 [data-theme="result"] .acad-fees { background: var(--subtle); }

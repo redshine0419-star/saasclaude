@@ -40,7 +40,7 @@ export default async function PricingPage() {
   const planPrices = { standard: tierPrice('standard', priceSettings), plus: tierPrice('plus', priceSettings) };
 
   const features = [
-    '학원 홈페이지 (3가지 테마 중 선택)',
+    '학원 홈페이지 (4가지 테마 중 선택)',
     '상담 신청 폼 + 레벨테스트 일정',
     '온라인 레벨테스트 (문제은행·자동 채점·서술형 첨삭)',
     '학부모 안내 문자 준비 (접수 확인·테스트 전날·상담 후)',

@@ -14,6 +14,7 @@ function themeBadge(theme: string) {
     warm: { label: '테마 A', bg: '#E4EEE9', color: '#1E5645' },
     result: { label: '테마 B', bg: '#E6EBF8', color: '#1D3FA8' },
     bright: { label: '테마 C', bg: '#DCFCE7', color: '#0F766E' },
+    note: { label: '테마 D', bg: '#EEF2FA', color: '#18223A' },
   };
   return map[theme] ?? { label: theme, bg: '#F0F1F3', color: '#3C4659' };
 }

@@ -6,12 +6,13 @@ import { ConsentList } from '@/components/legal/ConsentList';
 import { START_CONSENTS, requiredAgreed } from '@/lib/legal/consents';
 import { useRouter } from 'next/navigation';
 
-type ThemeKey = 'warm' | 'result' | 'bright';
+type ThemeKey = 'warm' | 'result' | 'bright' | 'note';
 
 const THEMES: { value: ThemeKey; label: string; desc: string; color: string; bg: string; demo: string }[] = [
   { value: 'warm', label: '원장 직강형', desc: '원장 얼굴과 철학이 앞에 나오는 차분한 디자인', color: '#1E5645', bg: '#E4EEE9', demo: '/demo-warm' },
   { value: 'result', label: '성과 중심형', desc: '성적 향상·입시 결과를 숫자로 보여주는 디자인', color: '#1D3FA8', bg: '#E6EBF8', demo: '/demo-result' },
   { value: 'bright', label: '밝은 친근형', desc: '유아·초등 대상, 사진과 하루 일과 중심', color: '#0F766E', bg: '#DCFCE7', demo: '/demo-bright' },
+  { value: 'note', label: '오답 노트형', desc: '큰 제목과 모눈 그래프, 내신 대비 중등 학원에 맞는 깔끔한 디자인', color: '#18223A', bg: '#EEF2FA', demo: '/demo-note' },
 ];
 
 // 동의 항목은 lib/legal/consents.ts (약관·개인정보는 회원가입 때 받았다)

@@ -445,13 +445,20 @@ export const DEMO_DATA_BRIGHT: AcademyPageData = {
   faqItems: [],
 };
 
+// ─── 테마 D 오답 노트형 데모 — 테마 A 데모 내용을 그대로 쓰고 테마만 바꾼다 ───
+export const DEMO_DATA_NOTE: AcademyPageData = {
+  ...DEMO_DATA,
+  tenant: { ...DEMO_DATA.tenant, slug: 'demo-note', name: '바른수학학원', theme: 'note', heroBadge: null },
+  sections: ['hero', 'director', 'classes', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
+};
+
 // ─── 요일 숫자 → 한글 ────────────────────────────────────────
 export { weekdayLabel } from './weekday';
 import { readSectionCopy, type SectionCopy } from './section-copy';
 
 // ─── DB 조회 ──────────────────────────────────────────────────
 // 데모 주소 → DB의 데모 학원 (관리자에서 고친 샘플 데이터). 'demo'는 demo-warm의 별칭
-const DEMO_DB_SLUG: Record<string, string> = { demo: 'demo-warm', 'demo-warm': 'demo-warm', 'demo-result': 'demo-result', 'demo-bright': 'demo-bright' };
+const DEMO_DB_SLUG: Record<string, string> = { demo: 'demo-warm', 'demo-warm': 'demo-warm', 'demo-result': 'demo-result', 'demo-bright': 'demo-bright', 'demo-note': 'demo-note' };
 
 /** DB에서 찾을 학원 주소 — 데모 별칭('demo')은 실제 데모 학원 주소로 바꾼다 */
 export function dbSlugOf(slug: string): string {
@@ -461,6 +468,7 @@ export function dbSlugOf(slug: string): string {
 function staticDemo(slug: string): AcademyPageData {
   if (slug === 'demo-result') return DEMO_DATA_RESULT;
   if (slug === 'demo-bright') return DEMO_DATA_BRIGHT;
+  if (slug === 'demo-note') return DEMO_DATA_NOTE;
   return { ...DEMO_DATA, tenant: { ...DEMO_DATA.tenant, slug } };
 }
 
@@ -626,6 +634,9 @@ export async function getPostData(slug: string, postId: string): Promise<Academy
   }
   if (slug === 'demo-bright') {
     return DEMO_DATA_BRIGHT.posts.find((p) => p.id === postId) ?? null;
+  }
+  if (slug === 'demo-note') {
+    return DEMO_DATA_NOTE.posts.find((p) => p.id === postId) ?? null;
   }
   return findPublishedPost(slug, postId);
 }

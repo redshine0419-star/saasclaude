@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, abs, breadcrumb, softwareApp, webPage } from '@/lib/seo/jsonld';
 
 const TITLE = '학원 홈페이지·상담 관리·레벨테스트 기능 — 더클';
-const DESC = '학원 홈페이지 3가지 테마, 상담 신청·레벨테스트 예약 관리, 온라인 레벨테스트 자동 채점, 학부모 안내 문자, 학생부·출결·리포트까지 더클의 학원 관리 기능을 소개합니다.';
+const DESC = '학원 홈페이지 4가지 테마, 상담 신청·레벨테스트 예약 관리, 온라인 레벨테스트 자동 채점, 학부모 안내 문자, 학생부·출결·리포트까지 더클의 학원 관리 기능을 소개합니다.';
 
 export const metadata = {
   title: TITLE,
@@ -38,7 +38,7 @@ export default function ServicePage() {
     {
       icon: '🏫',
       title: '학원 전용 홈페이지',
-      body: '3가지 테마 중 학원에 맞는 디자인 선택. 원장 소개, 반 안내, 교습비, 후기, 성적 사례, 갤러리, 자주 묻는 질문(FAQ) 섹션을 조합해서 구성합니다. FAQ는 AI·검색 엔진이 인용하기 좋은 형식으로 자동 처리됩니다.',
+      body: '4가지 테마 중 학원에 맞는 디자인 선택. 원장 소개, 반 안내, 교습비, 후기, 성적 사례, 갤러리, 자주 묻는 질문(FAQ) 섹션을 조합해서 구성합니다. FAQ는 AI·검색 엔진이 인용하기 좋은 형식으로 자동 처리됩니다.',
     },
     {
       icon: '📋',

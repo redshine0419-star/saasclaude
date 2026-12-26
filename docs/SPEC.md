@@ -95,7 +95,7 @@
 
 모든 테이블에 `id`, `created_at`, `updated_at`. 학원 소속 데이터는 `tenant_id` 필수.
 
-- **tenants**: plan_status(`beta`|`paid`|`ended`), beta_started_at, beta_ends_at, slug, name, theme(`warm`|`result`|`bright`), accent_color, custom_domain, reg_no(학원등록번호), subjects, target_grades, address, phone, hours, kakao_channel_url, naver_place_url, ga4_measurement_id, plan, status
+- **tenants**: plan_status(`beta`|`paid`|`ended`), beta_started_at, beta_ends_at, slug, name, theme(`warm`|`result`|`bright`|`note`), accent_color, custom_domain, reg_no(학원등록번호), subjects, target_grades, address, phone, hours, kakao_channel_url, naver_place_url, ga4_measurement_id, plan, status
 - **tenant_sections**: tenant_id, section_key, enabled, sort_order — 테마 기본값을 복사해 학원별로 조정
 - **memberships**: tenant_id, user_id, role
 - **notify_recipients**: tenant_id, name, phone — 새 상담 알림 받을 번호

@@ -7,14 +7,14 @@ import { partnerSlotsLeft } from '@/lib/partners';
 type Props = { params: Promise<{ id: string }> };
 
 const ALL_SECTIONS = [
-  { key: 'hero', label: '히어로', themes: ['warm', 'result', 'bright'] },
+  { key: 'hero', label: '히어로', themes: ['warm', 'result', 'bright', 'note'] },
   { key: 'quick_info', label: '빠른 안내 (주소·전화)', themes: ['warm'] },
-  { key: 'director', label: '원장 소개', themes: ['warm', 'result', 'bright'] },
+  { key: 'director', label: '원장 소개', themes: ['warm', 'result', 'bright', 'note'] },
   { key: 'principles', label: '수업 원칙', themes: ['warm'] },
-  { key: 'classes', label: '반·수업 정보', themes: ['warm', 'bright'] },
-  { key: 'timetable', label: '주간 시간표', themes: ['warm'] },
-  { key: 'fees', label: '교습비', themes: ['warm', 'result'] },
-  { key: 'reviews', label: '학부모 후기', themes: ['warm', 'bright'] },
+  { key: 'classes', label: '반·수업 정보', themes: ['warm', 'bright', 'note'] },
+  { key: 'timetable', label: '주간 시간표', themes: ['warm', 'note'] },
+  { key: 'fees', label: '교습비', themes: ['warm', 'result', 'note'] },
+  { key: 'reviews', label: '학부모 후기', themes: ['warm', 'bright', 'note'] },
   { key: 'news', label: '최신 소식', themes: ['warm'] },
   { key: 'results_stats', label: '성과 통계', themes: ['result'] },
   { key: 'exam_system', label: '시험 대비 시스템', themes: ['result'] },
@@ -24,8 +24,8 @@ const ALL_SECTIONS = [
   { key: 'day_flow', label: '하루 일과', themes: ['bright'] },
   { key: 'gallery', label: '갤러리', themes: ['bright'] },
   { key: 'safety', label: '안전·후기', themes: ['bright'] },
-  { key: 'location', label: '오시는 길', themes: ['warm'] },
-  { key: 'consult_form', label: '상담 신청 폼', themes: ['warm', 'result', 'bright'] },
+  { key: 'location', label: '오시는 길', themes: ['warm', 'note'] },
+  { key: 'consult_form', label: '상담 신청 폼', themes: ['warm', 'result', 'bright', 'note'] },
 ];
 
 export default async function AcademyEditPage({ params }: Props) {

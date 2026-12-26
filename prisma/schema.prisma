@@ -136,6 +136,7 @@ enum Theme {
   warm
   result
   bright
+  note
 }
 
 enum PlanStatus {

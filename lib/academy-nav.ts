@@ -37,6 +37,14 @@ export const NAV_SECTIONS: Record<ThemeKey, Record<string, string[]>> = {
     safe: ['safety'],
     location: ['location'],
   },
+  // D: A와 같은 머리말(메뉴가 따로 페이지)을 쓴다
+  note: {
+    about: ['director'],
+    classes: ['classes', 'timetable'],
+    reviews: ['reviews'],
+    news: ['news'],
+    location: ['location'],
+  },
 };
 
 export function hiddenNavKeys(theme: ThemeKey, rows: { sectionKey: string; enabled: boolean }[]): string[] {
@@ -74,6 +82,12 @@ export function emptyNavKeys(theme: ThemeKey, c: NavContent): string[] {
     },
     result: { results: c.resultStats === 0, teachers: c.staff === 0, curriculum: c.classes === 0 },
     bright: { classes: c.classes === 0, gallery: c.posts === 0 },
+    note: {
+      about: !c.director && c.principles === 0 && c.facilities === 0,
+      classes: c.classes === 0,
+      reviews: c.reviews === 0 && c.resultStats === 0,
+      news: c.posts === 0,
+    },
   };
   return Object.entries(empty[theme]).filter(([, v]) => v).map(([k]) => k);
 }

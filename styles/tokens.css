@@ -256,3 +256,54 @@
   --footer-muted: #b5c0c9;
   --section-shadow: 0 18px 55px rgba(31, 42, 55, 0.09);
 }
+
+/* ── 테마 D 오답 노트형 ── (2026-12 시안: 흰 모눈 바탕, 남색 글씨, 연필 파랑 강조, 펜 주홍 포인트) */
+[data-theme="note"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f3f6fb;
+  --ink: #18223a;
+  --body: #4b5570;
+  --muted: #5d6781;
+  --line: #dfe6f1;
+  --input-line: #b9c3d6;
+  --accent: #18223a;
+  --on-accent: #ffffff;
+  --accent-soft: #eef2fa;
+  --accent-ink: #2f4f9e;
+  --highlight: #e0532b;
+  --highlight-soft: #fdebe5;
+  --highlight-ink: #9c3214;
+  --label: #c2441f;
+  --pencil: #2f4f9e;
+  --pen: #e0532b;
+  --warn-bg: #fdebe5;
+  --warn-ink: #9c3214;
+  --dark: #18223a;
+  --dark-surface: #243150;
+  --on-dark: #ffffff;
+  --on-dark-muted: #c3cbdc;
+  --pastel-sky: #f3f6fb;
+  --pastel-pink: #f3f6fb;
+  --font-heading: var(--font-sans);
+  /* 명조를 쓰는 공용 자리(머리말 이름 등)도 고딕으로 */
+  --font-serif: var(--font-sans);
+  --h2-size: 40px;
+  --h2-size-m: 28px;
+  --h2-weight: 500;
+  --h2-ls: -0.035em;
+  --eyebrow-size: 14px;
+  --eyebrow-weight: 700;
+  --eyebrow-ls: 0;
+  --wrap-max: 1180px;
+  --gutter: 24px;
+  --gutter-m: 20px;
+  --sec-py: 96px;
+  --sec-py-m: 64px;
+  --card-radius: 6px;
+  --btn-radius: 4px;
+  --footer-bg: #18223a;
+  --footer-ink: #ffffff;
+  --footer-muted: #c3cbdc;
+  --section-shadow: 0 10px 30px rgba(24, 34, 58, 0.08);
+}

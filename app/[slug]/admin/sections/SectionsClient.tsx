@@ -21,6 +21,7 @@ const THEMES = [
   { value: 'warm', label: '테마 A — 원장 직강형', desc: '종이색 바탕, 명조 제목, 따뜻한 분위기', color: '#1E5645', bg: '#E4EEE9' },
   { value: 'result', label: '테마 B — 성과 중심형', desc: '남색·흰색, 합격 실적 강조', color: '#1D3FA8', bg: '#E6EBF8' },
   { value: 'bright', label: '테마 C — 밝은 친근형', desc: '흰 바탕 파스텔 카드, 아이 친화적', color: '#0F766E', bg: '#DCFCE7' },
+  { value: 'note', label: '테마 D — 오답 노트형', desc: '흰 모눈 바탕, 큰 고딕 제목, 연필 파랑·펜 주홍', color: '#18223A', bg: '#EEF2FA' },
 ];
 
 export function SectionsClient({ slug, theme: initTheme, sections: initSections, canEdit }: Props) {

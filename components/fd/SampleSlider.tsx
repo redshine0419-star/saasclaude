@@ -14,6 +14,7 @@ const DEMO_META: Record<string, { badge: string; name: string; academy: string; 
   'demo-warm': { badge: '테마 A', name: '원장 직강형', academy: '따뜻한수학학원', color: '#1E5645' },
   'demo-result': { badge: '테마 B', name: '성과 중심형', academy: '결과수학학원', color: '#1D3FA8' },
   'demo-bright': { badge: '테마 C', name: '밝은 친근형', academy: '해피영어학원', color: '#0F766E' },
+  'demo-note': { badge: '테마 D', name: '오답 노트형', academy: '바른수학학원', color: '#18223A' },
 };
 
 const shots = SHOTS as Shot[];

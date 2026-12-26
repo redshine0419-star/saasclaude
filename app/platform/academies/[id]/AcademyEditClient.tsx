@@ -77,6 +77,7 @@ const THEMES = [
   { value: 'warm', label: '테마 A', sub: '원장 직강형', color: '#1E5645', bg: '#E4EEE9' },
   { value: 'result', label: '테마 B', sub: '성과 중심형', color: '#1D3FA8', bg: '#E6EBF8' },
   { value: 'bright', label: '테마 C', sub: '밝은 친근형', color: '#0F766E', bg: '#DCFCE7' },
+  { value: 'note', label: '테마 D', sub: '오답 노트형', color: '#18223A', bg: '#EEF2FA' },
 ];
 
 export function AcademyEditClient(props: Props) {

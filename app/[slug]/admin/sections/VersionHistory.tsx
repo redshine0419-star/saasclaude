@@ -20,7 +20,7 @@ const REASON_LABEL: Record<string, string> = {
   restore: '되돌리기',
 };
 
-const THEME_LABEL: Record<string, string> = { warm: '원장 직강형', result: '성과 중심형', bright: '밝은 친근형' };
+const THEME_LABEL: Record<string, string> = { warm: '원장 직강형', result: '성과 중심형', bright: '밝은 친근형', note: '오답 노트형' };
 
 function formatKst(iso: string) {
   return new Intl.DateTimeFormat('ko-KR', {

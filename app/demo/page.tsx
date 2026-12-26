@@ -5,8 +5,8 @@ import { FdFooter } from '@/components/fd/FdFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, abs, breadcrumb, webPage } from '@/lib/seo/jsonld';
 
-const TITLE = '학원 홈페이지 디자인 예시 3가지 (테마 데모) — 더클';
-const DESC = '원장 직강형·성과 중심형·밝은 친근형, 3가지 학원 홈페이지 디자인 예시와 원장님 관리 화면을 데모로 직접 둘러보세요. 수학·영어 학원 예시가 있습니다.';
+const TITLE = '학원 홈페이지 디자인 예시 4가지 (테마 데모) — 더클';
+const DESC = '원장 직강형·성과 중심형·밝은 친근형·오답 노트형, 4가지 학원 홈페이지 디자인 예시와 원장님 관리 화면을 데모로 직접 둘러보세요. 수학·영어 학원 예시가 있습니다.';
 
 export const metadata = {
   title: TITLE,
@@ -55,6 +55,19 @@ const demos = [
     target: '유아·초등 학원 · 친근함 강조',
     sections: ['하루 일과', '연령별 반', '수업 사진', '안전·셔틀', '교습비', '후기'],
   },
+  {
+    slug: 'demo-note',
+    theme: 'note',
+    label: '테마 D',
+    sub: '오답 노트형',
+    name: '바른수학학원',
+    desc: '흰 모눈 바탕 · 큰 고딕 제목 · 학생 연필과 선생님 펜 그래프',
+    color: '#18223A',
+    bg: '#EEF2FA',
+    fontLabel: 'IBM Plex Sans KR (고딕)',
+    target: '중등 내신 학원 · 깔끔함 강조',
+    sections: ['원장 소개', '반 안내', '시간표', '교습비', '후기', '오시는 길'],
+  },
 ];
 
 const COMPARISON_ROWS = [
@@ -80,7 +93,7 @@ export default function DemoPage() {
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 48 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 640 }}>
             <h1 style={{ margin: 0, fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 700, letterSpacing: '-1px', lineHeight: 1.25 }}>
-              3가지 테마로<br />우리 학원에 맞게
+              4가지 테마로<br />우리 학원에 맞게
             </h1>
             <p style={{ margin: 0, fontSize: 17, lineHeight: 1.75, color: '#4A5568' }}>
               각 테마는 학원의 특성에 맞게 설계되었습니다.<br />

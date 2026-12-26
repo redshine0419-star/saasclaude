@@ -1,11 +1,13 @@
-export type ThemeKey = 'warm' | 'result' | 'bright';
+export type ThemeKey = 'warm' | 'result' | 'bright' | 'note';
 
-export const THEME_KEYS: ThemeKey[] = ['warm', 'result', 'bright'];
+export const THEME_KEYS: ThemeKey[] = ['warm', 'result', 'bright', 'note'];
 
 export const DEFAULT_SECTION_ORDER: Record<ThemeKey, string[]> = {
   warm: ['hero', 'quick_info', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
   result: ['hero', 'results_stats', 'exam_system', 'curriculum', 'score_cases', 'teachers', 'fees', 'faq', 'consult_form', 'location'],
   bright: ['hero', 'day_flow', 'classes', 'gallery', 'safety', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
+  // 테마 D 오답 노트형 (2026-12): 새 섹션 없이 기존 섹션을 쓴다
+  note: ['hero', 'director', 'classes', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
 };
 
 /**
@@ -16,6 +18,7 @@ export const OPTIONAL_SECTIONS: Record<ThemeKey, string[]> = {
   warm: [],
   result: ['director'],
   bright: ['director'],
+  note: [],
 };
 
 /** 이 테마에서 쓸 수 있는 섹션 전부 (기본 순서 + 선택 섹션) */
@@ -23,7 +26,7 @@ export function themeSections(theme: ThemeKey): string[] {
   return [...DEFAULT_SECTION_ORDER[theme], ...OPTIONAL_SECTIONS[theme]];
 }
 
-/** 섹션 머리 작은 라벨 — 테마마다 말투가 다르다 (A 한글, B·C 영문) */
+/** 섹션 머리 작은 라벨 — 테마마다 말투가 다르다 (A·D 한글, B·C 영문) */
 const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   warm: {
     director: '원장 소개', principles: '수업 원칙', classes: '수업 안내', timetable: '주간 시간표', fees: '교습비',
@@ -36,6 +39,10 @@ const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   bright: {
     day_flow: 'A HAPPY DAY', director: "DIRECTOR'S NOTE", classes: 'OUR CLASSES', gallery: 'CLASS GALLERY', safety: 'SAFE & CARE', reviews: "PARENTS' VOICE",
     fees: 'TUITION', faq: 'FAQ', consult_form: 'TRIAL CLASS', location: 'COME VISIT',
+  },
+  note: {
+    director: '가르치는 사람', classes: '반 안내', timetable: '시간표', fees: '교습비', reviews: '학부모 후기',
+    faq: '자주 묻는 질문', consult_form: '레벨테스트', location: '오시는 길',
   },
 };
 export function sectionEyebrow(theme: ThemeKey, key: string): string | undefined {

@@ -17,7 +17,7 @@ async function getAuthorizedTenant(slug: string) {
   return membership ? tenant : null;
 }
 
-const DEMO_SLUGS = new Set(['demo', 'demo-warm', 'demo-result', 'demo-bright']);
+const DEMO_SLUGS = new Set(['demo', 'demo-warm', 'demo-result', 'demo-bright', 'demo-note']);
 const VALID_CATEGORIES = new Set(['notice', 'recruit', 'exam', 'gallery']);
 const VALID_STATUSES = new Set(['draft', 'published', 'scheduled']);
 

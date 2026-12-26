@@ -71,7 +71,7 @@ export default async function MarketingHome() {
 
   // 첫 화면 카드 — 더클이 하는 일 5가지
   const heroDoes = [
-    { icon: '🏫', title: '학원 홈페이지 제작 및 관리 시스템', desc: '3가지 테마로 바로 공개, 휴대폰에서 직접 수정' },
+    { icon: '🏫', title: '학원 홈페이지 제작 및 관리 시스템', desc: '4가지 테마로 바로 공개, 휴대폰에서 직접 수정' },
     { icon: '📋', title: '상담 신청 및 관리 시스템', desc: '상담 신청·레벨테스트 예약, 새 상담 알림, 등록까지 단계별 관리' },
     { icon: '🎒', title: '학생 및 출석 관리 시스템', desc: '학생부·출결·성적, 학부모 리포트 공유' },
     { icon: '✏️', title: '문제 및 답변관리, 첨삭 관리', desc: '문제은행·시험지, 자동 채점, 서술형 첨삭과 결과지' },
@@ -198,11 +198,11 @@ export default async function MarketingHome() {
         </div>
       </section>
 
-      {/* 3-theme preview */}
+      {/* 4-theme preview */}
       <section style={{ padding: 'clamp(56px, 7vw, 104px) clamp(20px, 4vw, 56px)' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 40 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#8A6400' }}>3가지 테마</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: '#8A6400' }}>4가지 테마</div>
             <h2 style={{ margin: 0, fontSize: 'clamp(28px, 3.2vw, 42px)', lineHeight: 1.35, letterSpacing: '-0.8px' }}>학원 분위기에 맞게 고릅니다</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
@@ -231,6 +231,14 @@ export default async function MarketingHome() {
                 bg: '#F0FDF8',
                 preview: { heading: '안심하고 보내세요', btn: '상담 신청하기', btnBg: '#0F766E' },
               },
+              {
+                badge: '테마 D',
+                name: '오답 노트형',
+                desc: '흰 모눈 바탕, 큰 고딕 제목. 틀린 문제를 끝까지 챙기는 내신 학원에.',
+                accent: '#18223A',
+                bg: '#F3F6FB',
+                preview: { heading: '틀린 문제를 끝까지 봅니다', btn: '레벨테스트 예약하기', btnBg: '#18223A' },
+              },
             ].map((t) => (
               <div key={t.badge} style={{ borderRadius: 20, overflow: 'hidden', border: '1px solid #E3E7EE' }}>
                 <div style={{ padding: 'clamp(20px, 2.5vw, 32px)', background: t.bg, display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -248,7 +256,7 @@ export default async function MarketingHome() {
             ))}
           </div>
           <div style={{ textAlign: 'center' }}>
-            <Link href="/demo" style={{ height: 48, padding: '0 24px', borderRadius: 10, border: '1px solid #14213D', color: '#14213D', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>3가지 테마 데모 보기</Link>
+            <Link href="/demo" style={{ height: 48, padding: '0 24px', borderRadius: 10, border: '1px solid #14213D', color: '#14213D', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>4가지 테마 데모 보기</Link>
           </div>
         </div>
       </section>
