@@ -115,6 +115,8 @@ export const navHiddenFor = cache(async (slug: string): Promise<string[]> => {
       },
     });
     if (!t || !isThemeKey(t.theme)) return [];
+    // 데모 학원 DB가 비어 있으면 홈페이지는 코드의 고정 샘플을 보여 준다(lib/academy-data getAcademyPageData) — 메뉴도 숨기지 않는다
+    if (slug.startsWith('demo-') && t.classes.length === 0 && !t.directorProfile) return [];
     const d = t.directorProfile;
     const content: NavContent = {
       director: !!d && [d.headline, d.philosophy, d.career, d.education, d.photo].some((v) => !!v?.trim()),
