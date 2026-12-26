@@ -27,7 +27,6 @@ const demos = [
     bg: '#E4EEE9',
     fontLabel: 'Noto Serif KR (명조)',
     target: '중소형 학원 · 원장 브랜딩',
-    sections: ['원장 소개', '수업 원칙', '시간표', '교습비', '후기', '오시는 길'],
   },
   {
     slug: 'demo-result',
@@ -40,7 +39,6 @@ const demos = [
     bg: '#E6EBF8',
     fontLabel: 'Noto Sans KR (굵은 고딕)',
     target: '입시 전문관 · 상위권 중심',
-    sections: ['성과 통계', '시험 대비', '커리큘럼', '성적 사례', '강사진', '교습비'],
   },
   {
     slug: 'demo-bright',
@@ -53,7 +51,6 @@ const demos = [
     bg: '#DCFCE7',
     fontLabel: 'Gowun Dodum (둥근 제목)',
     target: '유아·초등 학원 · 친근함 강조',
-    sections: ['하루 일과', '연령별 반', '수업 사진', '안전·셔틀', '교습비', '후기'],
   },
   {
     slug: 'demo-note',
@@ -66,14 +63,7 @@ const demos = [
     bg: '#EEF2FA',
     fontLabel: 'IBM Plex Sans KR (고딕)',
     target: '중등 내신 학원 · 깔끔함 강조',
-    sections: ['원장 소개', '반 안내', '시간표', '교습비', '후기', '오시는 길'],
   },
-];
-
-const COMPARISON_ROWS = [
-  { label: '주요 대상', key: 'target' as const },
-  { label: '제목 폰트', key: 'fontLabel' as const },
-  { label: '대표 섹션', key: 'sections' as const },
 ];
 
 export default function DemoPage() {
@@ -146,100 +136,6 @@ export default function DemoPage() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Side-by-side comparison table */}
-      <section style={{ padding: 'clamp(40px, 5vw, 72px) clamp(20px, 4vw, 56px)', background: '#F8F9FB' }}>
-        <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 32 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <h2 style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 36px)', fontWeight: 700 }}>테마 비교</h2>
-            <p style={{ margin: 0, fontSize: 16, color: '#4A5568' }}>어떤 테마가 우리 학원에 맞는지 한눈에 확인하세요.</p>
-          </div>
-
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 640 }}>
-              <thead>
-                <tr>
-                  <th style={{ padding: '14px 20px', textAlign: 'left', fontSize: 13, fontWeight: 600, color: '#4A5568', borderBottom: '2px solid #E3E7EE', width: '20%' }}>항목</th>
-                  {demos.map((d) => (
-                    <th key={d.slug} style={{ padding: '14px 20px', textAlign: 'left', borderBottom: `2px solid ${d.color}`, width: '26.6%' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <div style={{ width: 12, height: 12, borderRadius: 3, background: d.color, flexShrink: 0 }} />
-                        <span style={{ fontSize: 14, fontWeight: 700 }}>{d.label} {d.sub}</span>
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_ROWS.map((row, ri) => (
-                  <tr key={row.key} style={{ background: ri % 2 === 0 ? '#FFFFFF' : '#F8F9FB' }}>
-                    <td style={{ padding: '14px 20px', fontSize: 13, fontWeight: 600, color: '#4A5568', borderBottom: '1px solid #EEF0F3', verticalAlign: 'top' }}>
-                      {row.label}
-                    </td>
-                    {demos.map((d) => (
-                      <td key={d.slug} style={{ padding: '14px 20px', fontSize: 14, borderBottom: '1px solid #EEF0F3', verticalAlign: 'top' }}>
-                        {row.key === 'sections' ? (
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                            {(d[row.key] as string[]).map((s) => (
-                              <span key={s} style={{ padding: '3px 8px', borderRadius: 5, background: d.bg, color: d.color, fontSize: 12, fontWeight: 600 }}>
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                        ) : (
-                          <span>{d[row.key] as string}</span>
-                        )}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-                {/* 상담 신청 row */}
-                <tr>
-                  <td style={{ padding: '14px 20px', fontSize: 13, fontWeight: 600, color: '#4A5568', borderBottom: '1px solid #EEF0F3' }}>상담 신청 폼</td>
-                  {demos.map((d) => (
-                    <td key={d.slug} style={{ padding: '14px 20px', fontSize: 14, color: '#1E5645', fontWeight: 600, borderBottom: '1px solid #EEF0F3' }}>
-                      ✓ 공통 제공
-                    </td>
-                  ))}
-                </tr>
-                <tr style={{ background: '#FFFFFF' }}>
-                  <td style={{ padding: '14px 20px', fontSize: 13, fontWeight: 600, color: '#4A5568', borderBottom: '1px solid #EEF0F3' }}>학부모 안내 문자 · 원장님 알림</td>
-                  {demos.map((d) => (
-                    <td key={d.slug} style={{ padding: '14px 20px', fontSize: 14, color: '#1E5645', fontWeight: 600, borderBottom: '1px solid #EEF0F3' }}>
-                      ✓ 공통 제공
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <td style={{ padding: '14px 20px', fontSize: 13, fontWeight: 600, color: '#4A5568', borderBottom: '1px solid #EEF0F3' }}>직접 보기</td>
-                  {demos.map((d) => (
-                    <td key={d.slug} style={{ padding: '14px 20px', borderBottom: '1px solid #EEF0F3' }}>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                        <Link
-                          href={`/${d.slug}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', height: 36, padding: '0 14px', borderRadius: 8, background: d.color, color: '#FFFFFF', textDecoration: 'none', fontSize: 13, fontWeight: 600 }}
-                        >
-                          학원 홈 보기 →
-                        </Link>
-                        <Link
-                          href={`/${d.slug}/admin`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{ display: 'inline-flex', alignItems: 'center', height: 36, padding: '0 14px', borderRadius: 8, border: `1px solid ${d.color}`, color: d.color, background: '#FFFFFF', textDecoration: 'none', fontSize: 13, fontWeight: 600 }}
-                        >
-                          관리자 보기 →
-                        </Link>
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
