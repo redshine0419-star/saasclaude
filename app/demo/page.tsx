@@ -5,8 +5,8 @@ import { FdFooter } from '@/components/fd/FdFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, abs, breadcrumb, webPage } from '@/lib/seo/jsonld';
 
-const TITLE = '학원 홈페이지 디자인 예시 4가지 (테마 데모) — 더클';
-const DESC = '원장 직강형·성과 중심형·밝은 친근형·오답 노트형, 4가지 학원 홈페이지 디자인 예시와 원장님 관리 화면을 데모로 직접 둘러보세요. 수학·영어 학원 예시가 있습니다.';
+const TITLE = '학원 홈페이지 디자인 예시 6가지 (테마 데모) — 더클';
+const DESC = '원장 직강형·성과 중심형·밝은 친근형·오답 노트형·지문 분석형·원고지형, 6가지 학원 홈페이지 디자인 예시와 원장님 관리 화면을 데모로 직접 둘러보세요. 수학·영어·논술 학원 예시가 있습니다.';
 
 export const metadata = {
   title: TITLE,
@@ -64,6 +64,30 @@ const demos = [
     fontLabel: 'IBM Plex Sans KR (고딕)',
     target: '중등 내신 학원 · 깔끔함 강조',
   },
+  {
+    slug: 'demo-passage',
+    theme: 'passage',
+    label: '테마 E',
+    sub: '지문 분석형',
+    name: '한결영어학원',
+    desc: '흰 시험지 바탕 · 형광펜 노랑 · 영어 지문 끊어 읽기 그림',
+    color: '#1E4A8C',
+    bg: '#E9F0FA',
+    fontLabel: 'IBM Plex Sans KR (굵은 고딕)',
+    target: '중고등 영어 학원 · 내신·수능',
+  },
+  {
+    slug: 'demo-essay',
+    theme: 'essay',
+    label: '테마 F',
+    sub: '원고지형',
+    name: '글담논술학원',
+    desc: '원고지 칸 · 명조 제목 · 첨삭 표시 그림',
+    color: '#9B3B26',
+    bg: '#F7EBE6',
+    fontLabel: 'Gowun Batang (명조)',
+    target: '논술·독서 학원 · 초등~중등',
+  },
 ];
 
 export default function DemoPage() {
@@ -83,7 +107,7 @@ export default function DemoPage() {
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 48 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 640 }}>
             <h1 style={{ margin: 0, fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 700, letterSpacing: '-1px', lineHeight: 1.25 }}>
-              4가지 테마로<br />우리 학원에 맞게
+              6가지 테마로<br />우리 학원에 맞게
             </h1>
             <p style={{ margin: 0, fontSize: 17, lineHeight: 1.75, color: '#4A5568' }}>
               각 테마는 학원의 특성에 맞게 설계되었습니다.<br />

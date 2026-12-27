@@ -137,6 +137,8 @@ enum Theme {
   result
   bright
   note
+  passage
+  essay
 }
 
 enum PlanStatus {

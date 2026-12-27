@@ -5,7 +5,7 @@
  */
 export const HERO_LIMITS = { badge: 20, title: 40, subtitle: 120, photos: 5 } as const;
 
-export type HeroTheme = 'warm' | 'result' | 'bright' | 'note';
+export type HeroTheme = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay';
 
 export function heroDefaults(theme: HeroTheme, subjects: string | null) {
   const subj = subjects?.trim() || '공부';
@@ -16,6 +16,10 @@ export function heroDefaults(theme: HeroTheme, subjects: string | null) {
       return { title: `${subj}${hasBatchim(subj) ? '이' : '가'} 재밌어지는\n우리 동네 첫 학원`, subtitle: '말하기로 시작하는 수업. 아이가 먼저 “오늘 학원 가?” 하고 묻는 곳이 되고 싶습니다.' };
     case 'note':
       return { title: '틀린 문제를\n끝까지 봅니다', subtitle: `${subj} 내신 대비. 틀린 한 줄을 찾아 고치고, 같은 유형을 다시 풀 때까지 함께 봅니다.` };
+    case 'passage':
+      return { title: '읽는 순서부터\n다시 잡습니다', subtitle: `${subj} 내신·수능 대비. 구문을 끊어 읽고 핵심 어휘를 정리해, 처음 보는 지문도 같은 순서로 풀게 합니다.` };
+    case 'essay':
+      return { title: '생각이 글이 되도록\n한 줄씩 고칩니다', subtitle: `${subj} 수업. 읽고, 쓰고, 첨삭받고, 다시 씁니다. 고친 글은 아이와 학부모님께 함께 돌려드립니다.` };
     default:
       return { title: '소수 정예로,\n원장이 직접 가르칩니다', subtitle: `${subj} 내신 대비부터 기초까지. 레벨테스트로 아이 수준을 먼저 확인하고, 맞는 반을 정해 드립니다.` };
   }
@@ -24,6 +28,16 @@ export function heroDefaults(theme: HeroTheme, subjects: string | null) {
 function hasBatchim(word: string): boolean {
   const c = word.charCodeAt(word.length - 1);
   return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 !== 0;
+}
+
+/** 사진이 없을 때 첫 화면 그림 — 테마와 과목이 맞을 때만 (테마 D·E·F) */
+export type HeroArt = 'graph' | 'passage' | 'manuscript';
+export function heroArtFor(theme: string, subjects: string | null): HeroArt | null {
+  const s = subjects ?? '';
+  if (theme === 'note' && s.includes('수학')) return 'graph';
+  if (theme === 'passage' && /영어/.test(s)) return 'passage';
+  if (theme === 'essay' && /논술|국어|독서|글쓰기|작문/.test(s)) return 'manuscript';
+  return null;
 }
 
 /** 제목 줄바꿈: 최대 2줄 */

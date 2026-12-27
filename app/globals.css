@@ -119,8 +119,21 @@ body {
 [data-theme="note"] .acad-form { border: 2px solid var(--ink); }
 [data-theme="note"] .acad-fee-amount { color: var(--ink); }
 
-.note-btn { box-shadow: 3px 3px 0 0 var(--surface), 4.5px 4.5px 0 0 var(--ink); transition: transform .2s, box-shadow .2s; }
-.note-btn:hover { transform: translate(-1px, -1px); }
+.study-title { font-family: var(--font-heading); font-weight: var(--hero-weight, 600); letter-spacing: var(--h2-ls); }
+.study-btn { border-radius: var(--btn-radius); background: var(--accent); color: var(--on-accent); transition: transform .2s, box-shadow .2s; }
+.study-btn:hover { transform: translate(-1px, -1px); }
+[data-theme="note"] .study-btn { box-shadow: 3px 3px 0 0 var(--surface), 4.5px 4.5px 0 0 var(--ink); }
+[data-theme="passage"] .study-btn { box-shadow: 0 8px 20px rgba(30, 74, 140, .22); }
+/* 테마 E 영어 지문 그림 — 형광펜, 뜻풀이(ruby), 끊어 읽기(/) */
+.passage-text { font-family: "Noto Serif KR", Georgia, serif; }
+.passage-mark { background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%); ruby-position: over; }
+.passage-mark rt { font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0; }
+.passage-slash { color: var(--accent); font-weight: 700; font-family: var(--font-sans); }
+/* 테마 F 원고지 첨삭 표시가 늦게 그려진다 */
+@media (prefers-reduced-motion: no-preference) {
+  .ms-mark { animation: ms-mark 1.2s ease-out .4s both; }
+}
+@keyframes ms-mark { from { opacity: 0; } to { opacity: 1; } }
 .note-art-pen { mix-blend-mode: multiply; }
 @media (prefers-reduced-motion: no-preference) {
   .note-art-pen { animation: note-register 1.4s cubic-bezier(.23,1,.32,1) .3s both; }

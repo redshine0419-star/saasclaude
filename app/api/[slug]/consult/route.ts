@@ -58,7 +58,7 @@ export async function POST(
   }
 
   // 데모 테넌트: DB 저장 없이 mock 응답
-  const DEMO_SLUGS = new Set(['demo', 'demo-warm', 'demo-result', 'demo-bright', 'demo-note']);
+  const DEMO_SLUGS = new Set(['demo', 'demo-warm', 'demo-result', 'demo-bright', 'demo-note', 'demo-passage', 'demo-essay']);
   if (DEMO_SLUGS.has(slug)) {
     return NextResponse.json({ ok: true, demo: true });
   }

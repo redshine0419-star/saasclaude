@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inserts demo tenants (demo-warm, demo-result, demo-bright, demo-note) and their
+ * Inserts demo tenants (demo-warm, demo-result, demo-bright, demo-note, demo-passage, demo-essay) and their
  * default sections if they don't already exist. Runs as part of the build
  * after prisma migrate deploy.
  */
@@ -67,6 +67,34 @@ const DEMOS = [
     hours: '평일 14:00~22:00 / 토 10:00~18:00',
     regNo: '제2024-서울노원-0004호',
     sections: ['hero', 'director', 'classes', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
+  },
+  {
+    // 테마 E 지문 분석형 (2026-12). 내용이 비어 있으면 코드의 고정 샘플(DEMO_DATA_PASSAGE)을 보여 준다
+    slug: 'demo-passage',
+    name: '한결영어학원',
+    theme: 'passage',
+    accentColor: '#1E4A8C',
+    subjects: '영어',
+    targetGrades: '중1~고3',
+    address: '서울시 노원구 상계로 125, 한결빌딩 4층',
+    phone: '02-0000-0005',
+    hours: '평일 15:00~22:00 / 토 10:00~18:00',
+    regNo: '0000-노원-2026',
+    sections: ['hero', 'director', 'exam_system', 'classes', 'timetable', 'fees', 'score_cases', 'faq', 'consult_form', 'location'],
+  },
+  {
+    // 테마 F 원고지형 (2026-12). 내용이 비어 있으면 코드의 고정 샘플(DEMO_DATA_ESSAY)을 보여 준다
+    slug: 'demo-essay',
+    name: '글담논술학원',
+    theme: 'essay',
+    accentColor: '#9B3B26',
+    subjects: '논술·독서',
+    targetGrades: '초4~중3',
+    address: '서울시 노원구 상계로 127, 글담빌딩 2층',
+    phone: '02-0000-0006',
+    hours: '평일 14:00~20:00 / 토 10:00~14:00',
+    regNo: '0000-노원-2026',
+    sections: ['hero', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
   },
 ];
 

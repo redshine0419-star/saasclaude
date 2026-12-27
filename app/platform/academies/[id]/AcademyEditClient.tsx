@@ -78,6 +78,8 @@ const THEMES = [
   { value: 'result', label: '테마 B', sub: '성과 중심형', color: '#1D3FA8', bg: '#E6EBF8' },
   { value: 'bright', label: '테마 C', sub: '밝은 친근형', color: '#0F766E', bg: '#DCFCE7' },
   { value: 'note', label: '테마 D', sub: '오답 노트형', color: '#18223A', bg: '#EEF2FA' },
+  { value: 'passage', label: '테마 E', sub: '지문 분석형', color: '#1E4A8C', bg: '#E9F0FA' },
+  { value: 'essay', label: '테마 F', sub: '원고지형', color: '#9B3B26', bg: '#F7EBE6' },
 ];
 
 export function AcademyEditClient(props: Props) {

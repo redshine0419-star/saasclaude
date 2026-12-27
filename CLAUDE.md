@@ -10,7 +10,7 @@
 
 동네 학원·교습소용 **멀티테넌트 SaaS**. 하나의 코드베이스로 여러 학원의 홈페이지와 관리자를 운영한다.
 
-1. **학원 홈페이지** (학부모용) — `growweb.me/{slug}`, 4가지 테마 중 하나로 보인다.
+1. **학원 홈페이지** (학부모용) — `growweb.me/{slug}`, 6가지 테마 중 하나로 보인다.
 2. **학원 관리자** (원장용) — `growweb.me/{slug}/admin`, 상담 관리, 알림함·앱 알림, 학부모 보낼 문자, 콘텐츠 관리, 월간 리포트.
 3. **더클 서비스 사이트** (원장 대상 마케팅) — `growweb.me/`, 서비스 소개, 무료 진단, 신청.
 4. **플랫폼 관리자** (더클 운영자용) — `growweb.me/platform`, 학원 목록, 테마·섹션 설정, 무료 진단 처리. (제작 대행 신청은 2026-11 삭제)
@@ -91,7 +91,10 @@ CSS 변수는 `styles/tokens.css`, Tailwind 연결은 `tailwind.config.ts`.
 - 테마 A 원장 직강형: 종이색 바탕, 칠판 녹색 강조, 주황 섹션 라벨, 명조 제목 (Noto Serif KR + IBM Plex Sans KR) — 2026-11 시안으로 교체, 가운데 1280px 상자 레이아웃
 - 테마 B 성과 중심형: 남색 첫 화면·흰 바탕, 파랑 강조, 라임 포인트, 굵은 고딕 제목 (Noto Sans KR 900 + IBM Plex Sans KR) — 2026-11 시안
 - 테마 C 밝은 친근형: 흰 바탕 + 파스텔 카드, 청록 강조, 노랑 둥근 버튼, 둥근 제목 (Gowun Dodum + IBM Plex Sans KR) — 2026-11 시안
-- 테마 D 오답 노트형(`note`): 흰 모눈 바탕, 남색 글씨, 연필 파랑·펜 주홍, 큰 고딕 제목 (IBM Plex Sans KR) — 2026-12 시안. 히어로는 대표 사진 > 원장 사진 > (수학) 겹친 그래프 그림 (`HeroSectionNote`)
+- 테마 D 오답 노트형(`note`): 흰 모눈 바탕, 남색 글씨, 연필 파랑·펜 주홍, 큰 고딕 제목 (IBM Plex Sans KR) — 2026-12 시안. 히어로는 대표 사진 > 원장 사진 > (수학) 겹친 그래프 그림
+- 테마 E 지문 분석형(`passage`): 흰 시험지 바탕, 옥스퍼드 파랑 강조, 형광펜 노랑, 굵은 고딕 제목 — 2026-12, 중고등 영어. 그림은 (영어) 끊어 읽기·뜻풀이 예문
+- 테마 F 원고지형(`essay`): 흰 바탕, 원고지 붉은 갈색 칸, 첨삭 파랑, 명조 제목 (Gowun Batang) — 2026-12, 논술·독서. 그림은 (논술·국어·독서) 원고지 첨삭
+- 테마 D·E·F 첫 화면은 한 컴포넌트(`HeroSectionStudy`), 그림 선택은 `lib/hero.ts` `heroArtFor`, 그림은 `components/academy/hero-art/`
 - 섹션 틀(폭·여백·라벨·제목·카드 둥글기)은 테마 토큰으로 정한다: `.acad-wrap` `.acad-section` `.acad-eyebrow` `.acad-h2` (app/globals.css), 섹션 라벨 문구는 `lib/sections.ts` `sectionEyebrow`
 - 관리자: 테마와 무관하게 공통 (남색 사이드바, 녹색 주요 버튼)
 - 더클 서비스 사이트: 남색 + 스쿨버스 노랑, IBM Plex Sans KR

@@ -37,9 +37,23 @@ export const NAV_SECTIONS: Record<ThemeKey, Record<string, string[]>> = {
     safe: ['safety'],
     location: ['location'],
   },
-  // D: A와 같은 머리말(메뉴가 따로 페이지)을 쓴다
+  // D·E·F: A와 같은 머리말(메뉴가 따로 페이지)을 쓴다
   note: {
     about: ['director'],
+    classes: ['classes', 'timetable'],
+    reviews: ['reviews'],
+    news: ['news'],
+    location: ['location'],
+  },
+  passage: {
+    about: ['director'],
+    classes: ['classes', 'timetable'],
+    reviews: ['score_cases', 'reviews'],
+    news: ['news'],
+    location: ['location'],
+  },
+  essay: {
+    about: ['director', 'principles'],
     classes: ['classes', 'timetable'],
     reviews: ['reviews'],
     news: ['news'],
@@ -73,21 +87,20 @@ export type NavContent = {
 
 /** 내용이 없어 갈 곳이 빈 메뉴 */
 export function emptyNavKeys(theme: ThemeKey, c: NavContent): string[] {
+  // A·D·E·F는 같은 머리말(학원 소개·수업 안내·성과·후기·소식 페이지)
+  const pages = {
+    about: !c.director && c.principles === 0 && c.facilities === 0,
+    classes: c.classes === 0,
+    reviews: c.reviews === 0 && c.resultStats === 0,
+    news: c.posts === 0,
+  };
   const empty: Record<ThemeKey, Record<string, boolean>> = {
-    warm: {
-      about: !c.director && c.principles === 0 && c.facilities === 0,
-      classes: c.classes === 0,
-      reviews: c.reviews === 0 && c.resultStats === 0,
-      news: c.posts === 0,
-    },
+    warm: pages,
     result: { results: c.resultStats === 0, teachers: c.staff === 0, curriculum: c.classes === 0 },
     bright: { classes: c.classes === 0, gallery: c.posts === 0 },
-    note: {
-      about: !c.director && c.principles === 0 && c.facilities === 0,
-      classes: c.classes === 0,
-      reviews: c.reviews === 0 && c.resultStats === 0,
-      news: c.posts === 0,
-    },
+    note: pages,
+    passage: pages,
+    essay: pages,
   };
   return Object.entries(empty[theme]).filter(([, v]) => v).map(([k]) => k);
 }

@@ -7,25 +7,25 @@ import { partnerSlotsLeft } from '@/lib/partners';
 type Props = { params: Promise<{ id: string }> };
 
 const ALL_SECTIONS = [
-  { key: 'hero', label: '히어로', themes: ['warm', 'result', 'bright', 'note'] },
+  { key: 'hero', label: '히어로', themes: ['warm', 'result', 'bright', 'note', 'passage', 'essay'] },
   { key: 'quick_info', label: '빠른 안내 (주소·전화)', themes: ['warm'] },
-  { key: 'director', label: '원장 소개', themes: ['warm', 'result', 'bright', 'note'] },
-  { key: 'principles', label: '수업 원칙', themes: ['warm'] },
-  { key: 'classes', label: '반·수업 정보', themes: ['warm', 'bright', 'note'] },
-  { key: 'timetable', label: '주간 시간표', themes: ['warm', 'note'] },
-  { key: 'fees', label: '교습비', themes: ['warm', 'result', 'note'] },
-  { key: 'reviews', label: '학부모 후기', themes: ['warm', 'bright', 'note'] },
-  { key: 'news', label: '최신 소식', themes: ['warm'] },
+  { key: 'director', label: '원장 소개', themes: ['warm', 'result', 'bright', 'note', 'passage', 'essay'] },
+  { key: 'principles', label: '수업 원칙', themes: ['warm', 'essay'] },
+  { key: 'classes', label: '반·수업 정보', themes: ['warm', 'bright', 'note', 'passage', 'essay'] },
+  { key: 'timetable', label: '주간 시간표', themes: ['warm', 'note', 'passage', 'essay'] },
+  { key: 'fees', label: '교습비', themes: ['warm', 'result', 'note', 'passage', 'essay'] },
+  { key: 'reviews', label: '학부모 후기', themes: ['warm', 'bright', 'note', 'passage', 'essay'] },
+  { key: 'news', label: '최신 소식', themes: ['warm', 'essay'] },
   { key: 'results_stats', label: '성과 통계', themes: ['result'] },
-  { key: 'exam_system', label: '시험 대비 시스템', themes: ['result'] },
+  { key: 'exam_system', label: '시험 대비 시스템', themes: ['result', 'passage'] },
   { key: 'curriculum', label: '커리큘럼', themes: ['result'] },
-  { key: 'score_cases', label: '성적 사례', themes: ['result'] },
+  { key: 'score_cases', label: '성적 사례', themes: ['result', 'passage'] },
   { key: 'teachers', label: '강사 소개', themes: ['result'] },
   { key: 'day_flow', label: '하루 일과', themes: ['bright'] },
   { key: 'gallery', label: '갤러리', themes: ['bright'] },
   { key: 'safety', label: '안전·후기', themes: ['bright'] },
-  { key: 'location', label: '오시는 길', themes: ['warm', 'note'] },
-  { key: 'consult_form', label: '상담 신청 폼', themes: ['warm', 'result', 'bright', 'note'] },
+  { key: 'location', label: '오시는 길', themes: ['warm', 'note', 'passage', 'essay'] },
+  { key: 'consult_form', label: '상담 신청 폼', themes: ['warm', 'result', 'bright', 'note', 'passage', 'essay'] },
 ];
 
 export default async function AcademyEditPage({ params }: Props) {

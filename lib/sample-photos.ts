@@ -1,4 +1,5 @@
 import type { ThemeKey } from '@/lib/sections';
+import { heroArtFor } from '@/lib/hero';
 
 /**
  * 새 학원 기본 사진 — 데모 학원과 같은 사진(Unsplash 무료 이미지)으로 시작한다.
@@ -13,11 +14,13 @@ export const SAMPLE_HERO_PHOTOS: Record<ThemeKey, string[]> = {
   result: [U('photo-1434030216411-0b793f4b4173'), U('photo-1509062522246-3755977927d7'), U('photo-1453738773917-9c3eff1db985', 500), U('photo-1434648957308-5e6a859697e8', 500), U('photo-1562774053-701939374585')],
   bright: [U('photo-1509062522246-3755977927d7', 1000), U('photo-1503676260728-1c00da094a0b', 700), U('photo-1503454537195-1dcabb73ffb9', 700), U('photo-1562774053-701939374585')],
   note: [U('photo-1434030216411-0b793f4b4173', 1400), U('photo-1562774053-701939374585')],
+  passage: [U('photo-1434030216411-0b793f4b4173', 1400), U('photo-1562774053-701939374585')],
+  essay: [U('photo-1434030216411-0b793f4b4173', 1400), U('photo-1562774053-701939374585')],
 };
 
-/** 새 학원 첫 사진. 테마 D 수학 학원은 사진 대신 그래프 그림으로 시작한다 (HeroSectionNote) */
+/** 새 학원 첫 사진. 테마 D·E·F에서 과목에 맞는 그림이 있으면 사진 없이 그림으로 시작한다 (HeroSectionStudy) */
 export function sampleHeroPhotos(theme: ThemeKey, subjects: string | null): string[] {
-  if (theme === 'note' && subjects?.includes('수학')) return [];
+  if (heroArtFor(theme, subjects)) return [];
   return SAMPLE_HERO_PHOTOS[theme];
 }
 

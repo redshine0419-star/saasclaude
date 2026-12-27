@@ -60,7 +60,7 @@ export default async function NewsPage({
   const currentPage = Math.max(1, parseInt(sp.page ?? '1', 10) || 1);
 
   // For demo slugs use static data
-  const isDemoSlug = ['demo', 'demo-warm', 'demo-result', 'demo-bright', 'demo-note'].includes(slug);
+  const isDemoSlug = ['demo', 'demo-warm', 'demo-result', 'demo-bright', 'demo-note', 'demo-passage', 'demo-essay'].includes(slug);
 
   let posts: typeof data.posts = [];
   let totalCount = 0;

@@ -54,6 +54,8 @@ export default function NewAcademyPage() {
     { value: 'result', label: '테마 B — 성과 중심형', color: '#1D3FA8', desc: '남색·흰색, 진한 파랑 강조, 굵은 고딕' },
     { value: 'bright', label: '테마 C — 밝은 친근형', color: '#0F766E', desc: '흰 바탕 + 파스텔 카드, 청록 강조, 둥근 제목' },
     { value: 'note', label: '테마 D — 오답 노트형', color: '#18223A', desc: '흰 모눈 바탕, 큰 고딕 제목, 연필 파랑·펜 주홍' },
+    { value: 'passage', label: '테마 E — 지문 분석형', color: '#1E4A8C', desc: '흰 시험지 바탕, 형광펜 노랑, 중고등 영어' },
+    { value: 'essay', label: '테마 F — 원고지형', color: '#9B3B26', desc: '원고지 칸, 명조 제목, 논술·독서' },
   ];
 
   return (

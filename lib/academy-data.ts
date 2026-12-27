@@ -452,13 +452,110 @@ export const DEMO_DATA_NOTE: AcademyPageData = {
   sections: ['hero', 'director', 'classes', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
 };
 
+// ─── 테마 E 지문 분석형 데모 (중고등 영어) — 가상의 학원, 연락처는 예시 번호 ───
+// 성적 사례는 지어내지 않는다: 원장이 동의를 받아 직접 올린 사례만 보인다(score_cases는 비어 있으면 숨김)
+export const DEMO_DATA_PASSAGE: AcademyPageData = {
+  ...DEMO_DATA,
+  tenant: {
+    ...DEMO_DATA.tenant, slug: 'demo-passage', name: '한결영어학원', theme: 'passage', subjects: '영어', targetGrades: '중1 ~ 고3',
+    address: '서울시 노원구 상계로 125, 한결빌딩 4층', phone: '02-0000-0005', heroBadge: null, regNo: '0000-노원-2026',
+    locationHeadline: '상계역 2번 출구에서 걸어서 4분',
+    transitInfo: '**지하철** 4호선 상계역 2번 출구, 도보 4분\n**버스** 상계주공 5단지 하차',
+  },
+  sections: ['hero', 'director', 'exam_system', 'classes', 'timetable', 'fees', 'score_cases', 'faq', 'consult_form', 'location'],
+  director: {
+    photo: null, name: '이한결',
+    headline: '"감으로 푸는 영어를\n순서로 푸는 영어로 바꿉니다."',
+    philosophy: '처음 보는 지문 앞에서 막히는 이유는 대부분 단어가 아니라 읽는 순서에 있습니다. 문장을 구문 단위로 끊어 읽고, 주제문을 먼저 찾고, 선택지를 지문 근거로 지우는 순서를 수업마다 반복합니다.',
+    education: 'OO대학교 영어교육과', career: '중고등 영어 강의 10년, 현 한결영어학원 원장', subjectsTaught: '고1~고3 독해·수능 직강',
+  },
+  principles: [],
+  classes: [
+    { id: 'pc1', name: '중2 내신 문법반', gradeBand: '중등', days: ['월', '수'], startTime: '17:30', endTime: '19:30', textbook: '학교 교과서 · 문법 교재', description: '교과서 본문 분석과 서술형 문법 대비', seatsLeft: 3, capacity: 10, waitlistCount: 0, sortOrder: 0 },
+    { id: 'pc2', name: '중3 독해 기초반', gradeBand: '중등', days: ['화', '목'], startTime: '17:30', endTime: '19:30', textbook: '구문 독해 교재', description: '구문 끊어 읽기와 주제문 찾기 연습', seatsLeft: 2, capacity: 10, waitlistCount: 0, sortOrder: 1 },
+    { id: 'pc3', name: '고1 내신·모의고사반', gradeBand: '고등', days: ['월', '수', '금'], startTime: '19:40', endTime: '21:40', textbook: '학교 부교재 · 모의고사 기출', description: '학교별 부교재 변형 문제와 모의고사 유형 병행', seatsLeft: 0, capacity: 10, waitlistCount: 2, sortOrder: 2 },
+    { id: 'pc4', name: '고3 수능 독해반', gradeBand: '고등', days: ['화', '목', '토'], startTime: '19:40', endTime: '21:40', textbook: 'EBS 연계 교재 · 수능 기출', description: '빈칸·순서·삽입 유형을 근거 표시로 풀기', seatsLeft: 4, capacity: 10, waitlistCount: 0, sortOrder: 3 },
+  ],
+  fees: [
+    { id: 'pf1', classId: 'pc1', label: '중2 내신 문법반', sessionsPerWeek: 2, monthlyHours: 16, amount: 260000, note: '교재비 별도' },
+    { id: 'pf2', classId: 'pc2', label: '중3 독해 기초반', sessionsPerWeek: 2, monthlyHours: 16, amount: 270000, note: '교재비 별도' },
+    { id: 'pf3', classId: 'pc3', label: '고1 내신·모의고사반', sessionsPerWeek: 3, monthlyHours: 24, amount: 360000, note: '교재비 별도' },
+    { id: 'pf4', classId: 'pc4', label: '고3 수능 독해반', sessionsPerWeek: 3, monthlyHours: 24, amount: 380000, note: '교재비 별도' },
+  ],
+  reviews: [],
+  posts: [],
+  shuttle: [],
+  faqItems: [
+    { id: 'pq1', question: '레벨테스트는 어떻게 보나요?', answer: '어휘·구문·독해 문항 40분 시험을 본 뒤, 바로 결과를 같이 보고 맞는 반을 안내해 드립니다.' },
+    { id: 'pq2', question: '내신과 수능을 같이 준비할 수 있나요?', answer: '고1·고2 반은 시험 4주 전까지 모의고사 유형을, 그 뒤로는 학교 부교재 내신 대비를 합니다.' },
+  ],
+};
+
+// ─── 테마 F 원고지형 데모 (논술·독서) — 가상의 학원, 연락처는 예시 번호 ───
+export const DEMO_DATA_ESSAY: AcademyPageData = {
+  ...DEMO_DATA,
+  tenant: {
+    ...DEMO_DATA.tenant, slug: 'demo-essay', name: '글담논술학원', theme: 'essay', subjects: '논술·독서', targetGrades: '초4 ~ 중3',
+    address: '서울시 노원구 상계로 127, 글담빌딩 2층', phone: '02-0000-0006', heroBadge: null, regNo: '0000-노원-2026',
+    locationHeadline: '상계역 1번 출구에서 걸어서 6분',
+    transitInfo: '**지하철** 4호선 상계역 1번 출구, 도보 6분\n**주차** 건물 뒤 공영주차장 이용',
+  },
+  sections: ['hero', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
+  director: {
+    photo: null, name: '정글담',
+    headline: '"잘 쓴 글보다\n자기 생각이 담긴 글을 먼저 봅니다."',
+    philosophy: '논술은 글솜씨보다 생각의 순서입니다. 책 한 권을 같이 읽고, 질문으로 생각을 꺼내고, 원고지에 직접 써 본 뒤, 첨삭한 글을 다시 고쳐 쓰는 데까지가 한 번의 수업입니다.',
+    education: 'OO대학교 국어국문학과', career: '독서·논술 지도 12년, 현 글담논술학원 원장', subjectsTaught: '초등 독서논술 · 중등 논술 직강',
+  },
+  principles: [
+    { id: 'ep1', number: '01', title: '한 반 6명', description: '모든 아이가 수업 시간 안에 자기 글을 소리 내어 읽고 피드백을 받을 수 있는 인원입니다.' },
+    { id: 'ep2', number: '02', title: '쓴 글은 다시 씁니다', description: '첨삭받은 글을 그대로 두지 않고 다음 수업 첫 20분에 고쳐 씁니다. 고친 글이 진짜 실력입니다.' },
+    { id: 'ep3', number: '03', title: '첨삭지는 집으로', description: '매번 첨삭한 원고지를 사진으로 학부모님께 보내 드립니다. 아이 글이 어떻게 바뀌는지 함께 보세요.' },
+  ],
+  classes: [
+    { id: 'ec1', name: '초4·5 독서논술반', gradeBand: '초등', days: ['화'], startTime: '16:00', endTime: '17:40', textbook: '월 2권 선정 도서', description: '책 읽고 질문 만들기, 한 단락 쓰기', seatsLeft: 2, capacity: 6, waitlistCount: 0, sortOrder: 0 },
+    { id: 'ec2', name: '초6 서술형 대비반', gradeBand: '초등', days: ['목'], startTime: '16:00', endTime: '17:40', textbook: '선정 도서 · 서술형 문제', description: '주장과 근거를 나눠 쓰는 연습', seatsLeft: 0, capacity: 6, waitlistCount: 1, sortOrder: 1 },
+    { id: 'ec3', name: '중등 논술반', gradeBand: '중등', days: ['토'], startTime: '10:00', endTime: '12:30', textbook: '시사 자료 · 선정 도서', description: '찬반 토론 후 800자 논술문 쓰기와 고쳐 쓰기', seatsLeft: 3, capacity: 6, waitlistCount: 0, sortOrder: 2 },
+  ],
+  fees: [
+    { id: 'ef1', classId: 'ec1', label: '초4·5 독서논술반', sessionsPerWeek: 1, monthlyHours: 7, amount: 180000, note: '도서는 직접 준비' },
+    { id: 'ef2', classId: 'ec2', label: '초6 서술형 대비반', sessionsPerWeek: 1, monthlyHours: 7, amount: 180000, note: '도서는 직접 준비' },
+    { id: 'ef3', classId: 'ec3', label: '중등 논술반', sessionsPerWeek: 1, monthlyHours: 10, amount: 220000, note: '자료비 포함' },
+  ],
+  extraCosts: [
+    { id: 'ee1', label: '교재비', amount: 0, note: '선정 도서는 가정에서 준비 (도서관 대출 가능)' },
+    { id: 'ee2', label: '체험 수업', amount: 0, note: '무료 · 1회' },
+  ],
+  reviews: [
+    { id: 'er1', kind: 'review', body: '첨삭한 원고지를 매번 사진으로 보내 주셔서 아이 글이 어떻게 바뀌는지 볼 수 있어 좋아요.', authorLabel: '초5 학부모', gradeBand: '초등', source: '데모 예시', beforeValue: null, afterValue: null, periodLabel: null, comment: null },
+    { id: 'er2', kind: 'review', body: '글쓰기를 싫어하던 아이가 이제는 책 읽고 할 말이 생겼다고 먼저 이야기해요.', authorLabel: '초4 학부모', gradeBand: '초등', source: '데모 예시', beforeValue: null, afterValue: null, periodLabel: null, comment: null },
+  ],
+  posts: [
+    {
+      id: 'ep-1', category: 'notice', title: '이번 달 첨삭 이야기 — 주장과 근거 나누기',
+      summary: '초6 반 아이들이 가장 많이 고친 부분을 정리했어요',
+      body: '이번 달 초6 반은 "학교에 휴대폰을 가져와도 될까?"를 주제로 글을 썼습니다.\n\n가장 많이 고친 부분은 주장과 근거가 한 문장에 섞여 있는 곳이었습니다. 주장을 한 문장으로 먼저 쓰고, 근거를 두 개로 나눠 쓰도록 고쳐 썼습니다.',
+      imageUrl: null, summaryFields: null, publishedAt: new Date('2026-12-10'),
+    },
+  ],
+  shuttle: [],
+  levelTestSlots: [
+    { id: 'es1', weekday: 3, time: '16:00' },
+    { id: 'es2', weekday: 6, time: '13:00' },
+  ],
+  faqItems: [
+    { id: 'eq1', question: '체험 수업은 어떻게 진행되나요?', answer: '짧은 글 한 편을 같이 읽고 한 단락을 써 봅니다. 수업 뒤 첨삭한 원고지를 보며 상담해 드립니다.' },
+    { id: 'eq2', question: '책은 학원에서 주나요?', answer: '선정 도서는 가정에서 준비합니다. 매달 첫 주에 다음 달 도서 목록을 안내해 드리고, 도서관 대출도 괜찮습니다.' },
+  ],
+};
+
 // ─── 요일 숫자 → 한글 ────────────────────────────────────────
 export { weekdayLabel } from './weekday';
 import { readSectionCopy, type SectionCopy } from './section-copy';
 
 // ─── DB 조회 ──────────────────────────────────────────────────
 // 데모 주소 → DB의 데모 학원 (관리자에서 고친 샘플 데이터). 'demo'는 demo-warm의 별칭
-const DEMO_DB_SLUG: Record<string, string> = { demo: 'demo-warm', 'demo-warm': 'demo-warm', 'demo-result': 'demo-result', 'demo-bright': 'demo-bright', 'demo-note': 'demo-note' };
+const DEMO_DB_SLUG: Record<string, string> = { demo: 'demo-warm', 'demo-warm': 'demo-warm', 'demo-result': 'demo-result', 'demo-bright': 'demo-bright', 'demo-note': 'demo-note', 'demo-passage': 'demo-passage', 'demo-essay': 'demo-essay' };
 
 /** DB에서 찾을 학원 주소 — 데모 별칭('demo')은 실제 데모 학원 주소로 바꾼다 */
 export function dbSlugOf(slug: string): string {
@@ -469,6 +566,8 @@ function staticDemo(slug: string): AcademyPageData {
   if (slug === 'demo-result') return DEMO_DATA_RESULT;
   if (slug === 'demo-bright') return DEMO_DATA_BRIGHT;
   if (slug === 'demo-note') return DEMO_DATA_NOTE;
+  if (slug === 'demo-passage') return DEMO_DATA_PASSAGE;
+  if (slug === 'demo-essay') return DEMO_DATA_ESSAY;
   return { ...DEMO_DATA, tenant: { ...DEMO_DATA.tenant, slug } };
 }
 
@@ -637,6 +736,9 @@ export async function getPostData(slug: string, postId: string): Promise<Academy
   }
   if (slug === 'demo-note') {
     return DEMO_DATA_NOTE.posts.find((p) => p.id === postId) ?? null;
+  }
+  if (slug === 'demo-essay') {
+    return DEMO_DATA_ESSAY.posts.find((p) => p.id === postId) ?? null;
   }
   return findPublishedPost(slug, postId);
 }

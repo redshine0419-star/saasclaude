@@ -291,6 +291,7 @@
   --h2-size: 40px;
   --h2-size-m: 28px;
   --h2-weight: 500;
+  --hero-weight: 500;
   --h2-ls: -0.035em;
   --eyebrow-size: 14px;
   --eyebrow-weight: 700;
@@ -306,4 +307,103 @@
   --footer-ink: #ffffff;
   --footer-muted: #c3cbdc;
   --section-shadow: 0 10px 30px rgba(24, 34, 58, 0.08);
+}
+
+/* ── 테마 E 지문 분석형 ── (2026-12 시안: 흰 시험지 바탕, 남색 글씨, 옥스퍼드 파랑 강조, 형광펜 노랑) */
+[data-theme="passage"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --subtle: #f5f7fb;
+  --ink: #121a2b;
+  --body: #475068;
+  --muted: #5b647a;
+  --line: #e1e6ef;
+  --input-line: #c3cbda;
+  --accent: #1e4a8c;
+  --on-accent: #ffffff;
+  --accent-soft: #e9f0fa;
+  --accent-ink: #173c73;
+  --highlight: #ffe27a;
+  --highlight-soft: #fff4c7;
+  --highlight-ink: #4a3b00;
+  --label: #1e4a8c;
+  --warn-bg: #fdecea;
+  --warn-ink: #8f2a1f;
+  --dark: #121a2b;
+  --dark-surface: #1d2740;
+  --on-dark: #ffffff;
+  --on-dark-muted: #c0c8d8;
+  --pastel-sky: #f5f7fb;
+  --pastel-pink: #f5f7fb;
+  --font-heading: var(--font-sans);
+  --font-serif: var(--font-sans);
+  --h2-size: 40px;
+  --h2-size-m: 28px;
+  --h2-weight: 700;
+  --hero-weight: 700;
+  --h2-ls: -0.04em;
+  --eyebrow-size: 14px;
+  --eyebrow-weight: 700;
+  --eyebrow-ls: 0;
+  --wrap-max: 1180px;
+  --gutter: 24px;
+  --gutter-m: 20px;
+  --sec-py: 96px;
+  --sec-py-m: 64px;
+  --card-radius: 10px;
+  --btn-radius: 8px;
+  --footer-bg: #121a2b;
+  --footer-ink: #ffffff;
+  --footer-muted: #c0c8d8;
+  --section-shadow: 0 14px 36px rgba(18, 26, 43, 0.08);
+}
+
+/* ── 테마 F 원고지형 ── (2026-12 시안: 흰 바탕, 원고지 붉은 갈색 칸, 먹색 글씨, 첨삭 파랑, 명조 제목) */
+[data-theme="essay"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --subtle: #faf6f2;
+  --ink: #2a2622;
+  --body: #57504a;
+  --muted: #6a625b;
+  --line: #ece4dc;
+  --input-line: #d6cbc0;
+  --accent: #9b3b26;
+  --on-accent: #ffffff;
+  --accent-soft: #f7ebe6;
+  --accent-ink: #7f2f1e;
+  --highlight: #2f5aa8;
+  --highlight-soft: #e8eef9;
+  --highlight-ink: #22447f;
+  --label: #9b3b26;
+  --grid-line: #d9876f;
+  --warn-bg: #f7ebe6;
+  --warn-ink: #7f2f1e;
+  --dark: #2a2622;
+  --dark-surface: #3a3530;
+  --on-dark: #ffffff;
+  --on-dark-muted: #cfc6bd;
+  --pastel-sky: #faf6f2;
+  --pastel-pink: #faf6f2;
+  --font-serif: "Gowun Batang", "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-heading: var(--font-serif);
+  --h2-size: 40px;
+  --h2-size-m: 28px;
+  --h2-weight: 700;
+  --hero-weight: 700;
+  --h2-ls: -0.03em;
+  --eyebrow-size: 14px;
+  --eyebrow-weight: 700;
+  --eyebrow-ls: 0;
+  --wrap-max: 1180px;
+  --gutter: 24px;
+  --gutter-m: 20px;
+  --sec-py: 96px;
+  --sec-py-m: 64px;
+  --card-radius: 4px;
+  --btn-radius: 4px;
+  --footer-bg: #2a2622;
+  --footer-ink: #ffffff;
+  --footer-muted: #cfc6bd;
+  --section-shadow: 0 12px 30px rgba(42, 38, 34, 0.08);
 }

@@ -1,6 +1,6 @@
-export type ThemeKey = 'warm' | 'result' | 'bright' | 'note';
+export type ThemeKey = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay';
 
-export const THEME_KEYS: ThemeKey[] = ['warm', 'result', 'bright', 'note'];
+export const THEME_KEYS: ThemeKey[] = ['warm', 'result', 'bright', 'note', 'passage', 'essay'];
 
 export const DEFAULT_SECTION_ORDER: Record<ThemeKey, string[]> = {
   warm: ['hero', 'quick_info', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
@@ -8,6 +8,10 @@ export const DEFAULT_SECTION_ORDER: Record<ThemeKey, string[]> = {
   bright: ['hero', 'day_flow', 'classes', 'gallery', 'safety', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
   // 테마 D 오답 노트형 (2026-12): 새 섹션 없이 기존 섹션을 쓴다
   note: ['hero', 'director', 'classes', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
+  // 테마 E 지문 분석형 (2026-12, 중고등 영어 내신·수능)
+  passage: ['hero', 'director', 'exam_system', 'classes', 'timetable', 'fees', 'score_cases', 'faq', 'consult_form', 'location'],
+  // 테마 F 원고지형 (2026-12, 논술·독서)
+  essay: ['hero', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
 };
 
 /**
@@ -19,6 +23,8 @@ export const OPTIONAL_SECTIONS: Record<ThemeKey, string[]> = {
   result: ['director'],
   bright: ['director'],
   note: [],
+  passage: ['reviews'],
+  essay: [],
 };
 
 /** 이 테마에서 쓸 수 있는 섹션 전부 (기본 순서 + 선택 섹션) */
@@ -26,7 +32,7 @@ export function themeSections(theme: ThemeKey): string[] {
   return [...DEFAULT_SECTION_ORDER[theme], ...OPTIONAL_SECTIONS[theme]];
 }
 
-/** 섹션 머리 작은 라벨 — 테마마다 말투가 다르다 (A·D 한글, B·C 영문) */
+/** 섹션 머리 작은 라벨 — 테마마다 말투가 다르다 (A·D·E·F 한글, B·C 영문) */
 const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   warm: {
     director: '원장 소개', principles: '수업 원칙', classes: '수업 안내', timetable: '주간 시간표', fees: '교습비',
@@ -43,6 +49,14 @@ const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   note: {
     director: '가르치는 사람', classes: '반 안내', timetable: '시간표', fees: '교습비', reviews: '학부모 후기',
     faq: '자주 묻는 질문', consult_form: '레벨테스트', location: '오시는 길',
+  },
+  passage: {
+    director: '원장 소개', exam_system: '시험 대비', classes: '반 안내', timetable: '시간표', fees: '교습비',
+    score_cases: '성적 변화', reviews: '학부모 후기', faq: '자주 묻는 질문', consult_form: '레벨테스트', location: '오시는 길',
+  },
+  essay: {
+    director: '가르치는 사람', principles: '수업 원칙', classes: '반 안내', timetable: '시간표', fees: '교습비',
+    reviews: '학부모 후기', news: '첨삭 이야기', faq: '자주 묻는 질문', consult_form: '체험 수업', location: '오시는 길',
   },
 };
 export function sectionEyebrow(theme: ThemeKey, key: string): string | undefined {
