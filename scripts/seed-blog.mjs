@@ -81,6 +81,8 @@ const UPDATES = [
   { marker: 'seed:blog-drafts:v36', slug: 'new-academy-first-3-months', oldBodySha256: ['eb8fcf107d655312df776ca32fd10ddfea73ef266b96679a723ff1d0b87fb3cc'] },
   // v37: 학원·교습소·공부방 차이 — 운영자 원고로 교체하고 공개 (publish: 바꾼 뒤 공개 상태로)
   { marker: 'seed:blog-drafts:v37', slug: 'gyoseupso-vs-academy', oldBodySha256: ['1a122f5edb51323ed30d80d85068b0a8da1127687630799c0f6c35f6de9391bb'], publish: true },
+  // v38: 신규 학원 첫 3개월 글을 운영자 원고로 교체 (공개 중인 글 — 본문이 v36 원고 그대로일 때만)
+  { marker: 'seed:blog-drafts:v38', slug: 'new-academy-first-3-months', oldBodySha256: ['67851fcca9b6b8a259135dc7622d70cbb5f96422c9b3594b668d4bafa08872e0'], evenIfPublished: true },
 ];
 const sha = (t) => createHash('sha256').update(t.replace(/\r\n?/g, '\n').trim()).digest('hex');
 
