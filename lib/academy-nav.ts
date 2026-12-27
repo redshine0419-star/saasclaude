@@ -37,7 +37,7 @@ export const NAV_SECTIONS: Record<ThemeKey, Record<string, string[]>> = {
     safe: ['safety'],
     location: ['location'],
   },
-  // D·E·F: A와 같은 머리말(메뉴가 따로 페이지)을 쓴다
+  // D~H: A와 같은 머리말(메뉴가 따로 페이지)을 쓴다
   note: {
     about: ['director'],
     classes: ['classes', 'timetable'],
@@ -57,6 +57,20 @@ export const NAV_SECTIONS: Record<ThemeKey, Record<string, string[]>> = {
     classes: ['classes', 'timetable'],
     reviews: ['reviews'],
     news: ['news'],
+    location: ['location'],
+  },
+  music: {
+    about: ['director', 'principles'],
+    classes: ['classes', 'timetable'],
+    reviews: ['reviews'],
+    news: ['news', 'gallery'],
+    location: ['location'],
+  },
+  atelier: {
+    about: ['director', 'principles'],
+    classes: ['classes', 'timetable', 'day_flow'],
+    reviews: ['reviews'],
+    news: ['gallery', 'news'],
     location: ['location'],
   },
 };
@@ -87,7 +101,7 @@ export type NavContent = {
 
 /** 내용이 없어 갈 곳이 빈 메뉴 */
 export function emptyNavKeys(theme: ThemeKey, c: NavContent): string[] {
-  // A·D·E·F는 같은 머리말(학원 소개·수업 안내·성과·후기·소식 페이지)
+  // A·D~H는 같은 머리말(학원 소개·수업 안내·성과·후기·소식 페이지)
   const pages = {
     about: !c.director && c.principles === 0 && c.facilities === 0,
     classes: c.classes === 0,
@@ -101,6 +115,8 @@ export function emptyNavKeys(theme: ThemeKey, c: NavContent): string[] {
     note: pages,
     passage: pages,
     essay: pages,
+    music: pages,
+    atelier: pages,
   };
   return Object.entries(empty[theme]).filter(([, v]) => v).map(([k]) => k);
 }

@@ -14,7 +14,7 @@ export default function GallerySection({ posts, slug, eyebrow = 'CLASS GALLERY',
   if (galleryPosts.length === 0) return null;
 
   return (
-    <section id="gallery" className="acad-section" style={{ background: '#fffaf7' }}>
+    <section id="gallery" className="acad-section" style={{ background: 'var(--gallery-bg, #fffaf7)' }}>
       <div className="acad-wrap">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6 md:mb-9">
           <div className="min-w-0">
@@ -29,7 +29,7 @@ export default function GallerySection({ posts, slug, eyebrow = 'CLASS GALLERY',
             <a
               key={p.id}
               href={`/${slug}/news/${p.id}`}
-              className={`relative overflow-hidden rounded-[22px] bg-subtle ${i === 0 && galleryPosts.length >= 3 ? 'row-span-2' : ''} ${i > 0 && galleryPosts.length >= 3 ? 'md:row-span-2' : ''}`}
+              style={{ borderRadius: 'var(--card-radius)' }} className={`relative overflow-hidden bg-subtle ${i === 0 && galleryPosts.length >= 3 ? 'row-span-2' : ''} ${i > 0 && galleryPosts.length >= 3 ? 'md:row-span-2' : ''}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.imageUrl!} alt={p.title} className="block w-full h-full object-cover" />

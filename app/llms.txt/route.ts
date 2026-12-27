@@ -48,7 +48,7 @@ export async function GET() {
     '## 페이지',
     `- [서비스 소개](${SITE_URL}/service): 기능 설명과 홈페이지 만드는 순서`,
     `- [요금](${SITE_URL}/pricing): 요금제, 무료 기간 이벤트, 결제 FAQ`,
-    `- [데모](${SITE_URL}/demo): 테마 6가지(원장 직강형·성과 중심형·밝은 친근형·오답 노트형·지문 분석형·원고지형) 학원 홈페이지와 관리자 화면 데모`,
+    `- [데모](${SITE_URL}/demo): 테마 8가지(원장 직강형·성과 중심형·밝은 친근형·오답 노트형·지문 분석형·원고지형·오선지형·스케치북형) 학원 홈페이지와 관리자 화면 데모`,
     `- [무료 진단](${SITE_URL}/consult): 지금 학원 홈페이지·블로그의 모바일·검색·상담 신청 구조 점검`,
     `- [블로그](${SITE_URL}/blog): 학원 운영·법규·홍보 가이드`,
     '',
@@ -59,6 +59,8 @@ export async function GET() {
     `- [바른수학학원](${SITE_URL}/demo-note): 테마 D 오답 노트형`,
     `- [한결영어학원](${SITE_URL}/demo-passage): 테마 E 지문 분석형`,
     `- [글담논술학원](${SITE_URL}/demo-essay): 테마 F 원고지형`,
+    `- [소리결피아노학원](${SITE_URL}/demo-music): 테마 G 오선지형`,
+    `- [그린결미술학원](${SITE_URL}/demo-atelier): 테마 H 스케치북형`,
     '',
     ...(posts.length
       ? ['## 블로그 글', ...posts.map((p) => `- [${p.title}](${SITE_URL}/blog/${p.slug}) (${categoryLabel(p.category)})${p.summary ? `: ${p.summary.replace(/\s+/g, ' ').slice(0, 160)}` : ''}`), '']

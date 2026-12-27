@@ -2,6 +2,7 @@ import SiteHeader from './SiteHeader';
 import SiteHeaderResult from './SiteHeaderResult';
 import SiteHeaderBright from './SiteHeaderBright';
 import { navHiddenFor } from '@/lib/academy-nav';
+import { ctaLabels } from '@/lib/hero';
 
 interface Props {
   theme: string;
@@ -37,6 +38,7 @@ export default async function ThemeHeader({ theme, name, slug, activePage, phone
       hours={hours ?? null}
       hasResources={hasResources}
       hiddenNav={hiddenNav}
+      ctaLabel={ctaLabels(theme).short}
     />
   );
 }

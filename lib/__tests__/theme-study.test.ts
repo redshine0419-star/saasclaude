@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_SECTION_ORDER, LOCKED_SECTIONS, THEME_KEYS, isThemeKey, normalizeSections, sectionEyebrow, themeSections, type ThemeKey } from '../sections';
-import { heroArtFor, heroDefaults, titleLines } from '../hero';
+import { ctaLabels, heroArtFor, heroDefaults, titleLines } from '../hero';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { sampleHeroPhotos, SAMPLE_HERO_PHOTOS } from '../sample-photos';
 import { hiddenNavKeys, emptyNavKeys } from '../academy-nav';
-import { DEMO_DATA_NOTE, DEMO_DATA_PASSAGE, DEMO_DATA_ESSAY } from '../academy-data';
+import { DEMO_DATA_NOTE, DEMO_DATA_PASSAGE, DEMO_DATA_ESSAY, DEMO_DATA_MUSIC, DEMO_DATA_ATELIER } from '../academy-data';
 
-const STUDY: ThemeKey[] = ['note', 'passage', 'essay'];
+const STUDY: ThemeKey[] = ['note', 'passage', 'essay', 'music', 'atelier'];
 const ORIGINAL = new Set([...DEFAULT_SECTION_ORDER.warm, ...DEFAULT_SECTION_ORDER.result, ...DEFAULT_SECTION_ORDER.bright]);
 
-describe('테마 D 오답 노트형 · E 지문 분석형 · F 원고지형', () => {
+describe('테마 D~H (오답 노트형·지문 분석형·원고지형·오선지형·스케치북형)', () => {
   it.each(STUDY)('%s: 테마 목록에 있고, 기존 섹션만 쓰며 잠금 섹션을 모두 포함한다', (t) => {
     expect(THEME_KEYS).toContain(t);
     expect(isThemeKey(t)).toBe(true);
@@ -21,11 +23,11 @@ describe('테마 D 오답 노트형 · E 지문 분석형 · F 원고지형', ()
   it.each(STUDY)('%s: 섹션 정규화 — 다른 테마 섹션은 버리고 교습비는 끌 수 없다', (t) => {
     const out = normalizeSections(t, [
       { key: 'fees', enabled: false },
-      { key: 'gallery', enabled: true },
+      { key: 'results_stats', enabled: true },
       { key: 'hero', enabled: true },
     ]);
     expect(out[0].key).toBe('hero');
-    expect(out.find((s) => s.key === 'gallery')).toBeUndefined();
+    expect(out.find((s) => s.key === 'results_stats')).toBeUndefined();
     expect(out.find((s) => s.key === 'fees')?.enabled).toBe(true);
   });
 
@@ -46,6 +48,10 @@ describe('테마 D 오답 노트형 · E 지문 분석형 · F 원고지형', ()
     expect(heroArtFor('essay', '영어')).toBeNull();
     expect(heroArtFor('warm', '수학')).toBeNull();
     expect(heroArtFor('passage', null)).toBeNull();
+    expect(heroArtFor('music', '피아노')).toBe('score');
+    expect(heroArtFor('music', '수학')).toBeNull();
+    expect(heroArtFor('atelier', '미술')).toBe('palette');
+    expect(heroArtFor('atelier', '영어')).toBeNull();
   });
 
   it('새 학원 첫 사진: 그림이 있는 과목이면 비워서 그림으로 시작, 아니면 기본 사진', () => {
@@ -70,6 +76,8 @@ describe('테마 D 오답 노트형 · E 지문 분석형 · F 원고지형', ()
     ['demo-note', 'note', DEMO_DATA_NOTE],
     ['demo-passage', 'passage', DEMO_DATA_PASSAGE],
     ['demo-essay', 'essay', DEMO_DATA_ESSAY],
+    ['demo-music', 'music', DEMO_DATA_MUSIC],
+    ['demo-atelier', 'atelier', DEMO_DATA_ATELIER],
   ] as const)('데모 %s: 테마가 맞고 섹션이 테마 규칙 안에 있다', (slug, theme, data) => {
     expect(data.tenant.slug).toBe(slug);
     expect(data.tenant.theme).toBe(theme);
@@ -77,11 +85,30 @@ describe('테마 D 오답 노트형 · E 지문 분석형 · F 원고지형', ()
     for (const c of data.fees) expect(data.classes.some((x) => x.id === c.classId)).toBe(true);
   });
 
-  it('새 데모(E·F)는 지어낸 성적 사례가 없고 예시 연락처를 쓴다', () => {
-    for (const d of [DEMO_DATA_PASSAGE, DEMO_DATA_ESSAY]) {
+  it('새 데모(E~H)는 지어낸 성적 사례가 없고 예시 연락처를 쓴다', () => {
+    for (const d of [DEMO_DATA_PASSAGE, DEMO_DATA_ESSAY, DEMO_DATA_MUSIC, DEMO_DATA_ATELIER]) {
       expect(d.reviews.filter((r) => r.kind === 'score_case')).toHaveLength(0);
       expect(d.resultStats).toHaveLength(0);
       expect(d.tenant.phone).toMatch(/^02-0000-/);
+    }
+  });
+
+  it('상담 버튼 문구: 피아노는 체험 레슨, 논술·미술은 체험 수업, 나머지는 레벨테스트', () => {
+    expect(ctaLabels('music').short).toBe('체험 레슨 신청');
+    expect(ctaLabels('atelier').short).toBe('체험 수업 신청');
+    expect(ctaLabels('essay').long).toBe('체험 수업 신청하기');
+    expect(ctaLabels('warm').short).toBe('레벨테스트 신청');
+    expect(ctaLabels('note').slot).toBe('레벨테스트');
+  });
+
+  it('데모 갤러리(G·H)는 예시 그림임을 밝히고, 그림 파일이 있다', () => {
+    for (const d of [DEMO_DATA_MUSIC, DEMO_DATA_ATELIER]) {
+      const g = d.posts.filter((p) => p.category === 'gallery');
+      expect(g.length).toBeGreaterThanOrEqual(3);
+      for (const p of g) {
+        expect(p.title).toContain('예시 이미지');
+        expect(existsSync(join(process.cwd(), 'public', p.imageUrl!))).toBe(true);
+      }
     }
   });
 });

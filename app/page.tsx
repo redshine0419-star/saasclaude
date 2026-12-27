@@ -71,7 +71,7 @@ export default async function MarketingHome() {
 
   // 첫 화면 카드 — 더클이 하는 일 5가지
   const heroDoes = [
-    { icon: '🏫', title: '학원 홈페이지 제작 및 관리 시스템', desc: '6가지 테마로 바로 공개, 휴대폰에서 직접 수정' },
+    { icon: '🏫', title: '학원 홈페이지 제작 및 관리 시스템', desc: '8가지 테마로 바로 공개, 휴대폰에서 직접 수정' },
     { icon: '📋', title: '상담 신청 및 관리 시스템', desc: '상담 신청·레벨테스트 예약, 새 상담 알림, 등록까지 단계별 관리' },
     { icon: '🎒', title: '학생 및 출석 관리 시스템', desc: '학생부·출결·성적, 학부모 리포트 공유' },
     { icon: '✏️', title: '문제 및 답변관리, 첨삭 관리', desc: '문제은행·시험지, 자동 채점, 서술형 첨삭과 결과지' },
@@ -198,11 +198,11 @@ export default async function MarketingHome() {
         </div>
       </section>
 
-      {/* 6-theme preview */}
+      {/* 8-theme preview */}
       <section style={{ padding: 'clamp(56px, 7vw, 104px) clamp(20px, 4vw, 56px)' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 40 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#8A6400' }}>6가지 테마</div>
+            <div style={{ fontSize: 15, fontWeight: 700, color: '#8A6400' }}>8가지 테마</div>
             <h2 style={{ margin: 0, fontSize: 'clamp(28px, 3.2vw, 42px)', lineHeight: 1.35, letterSpacing: '-0.8px' }}>학원 분위기에 맞게 고릅니다</h2>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20 }}>
@@ -255,6 +255,22 @@ export default async function MarketingHome() {
                 bg: '#FAF6F2',
                 preview: { heading: '생각이 글이 되도록 한 줄씩 고칩니다', btn: '체험 수업 신청하기', btnBg: '#9B3B26' },
               },
+              {
+                badge: '테마 G',
+                name: '오선지형',
+                desc: '상아색 바탕, 오선과 건반. 한 곡을 끝까지 치게 하는 피아노·음악 학원에.',
+                accent: '#1F4D3A',
+                bg: '#F6F2E9',
+                preview: { heading: '한 곡을 끝까지 칩니다', btn: '체험 레슨 신청하기', btnBg: '#1F4D3A' },
+              },
+              {
+                badge: '테마 H',
+                name: '스케치북형',
+                desc: '스케치북 종이, 크레파스 색. 아이들 작품이 주인공인 미술 학원에.',
+                accent: '#C8402A',
+                bg: '#FBF4E6',
+                preview: { heading: '잘 그린 그림보다 오래 본 그림', btn: '체험 수업 신청하기', btnBg: '#C8402A' },
+              },
             ].map((t) => (
               <div key={t.badge} style={{ borderRadius: 20, overflow: 'hidden', border: '1px solid #E3E7EE' }}>
                 <div style={{ padding: 'clamp(20px, 2.5vw, 32px)', background: t.bg, display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -272,7 +288,7 @@ export default async function MarketingHome() {
             ))}
           </div>
           <div style={{ textAlign: 'center' }}>
-            <Link href="/demo" style={{ height: 48, padding: '0 24px', borderRadius: 10, border: '1px solid #14213D', color: '#14213D', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>6가지 테마 데모 보기</Link>
+            <Link href="/demo" style={{ height: 48, padding: '0 24px', borderRadius: 10, border: '1px solid #14213D', color: '#14213D', textDecoration: 'none', fontSize: 15, fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>8가지 테마 데모 보기</Link>
           </div>
         </div>
       </section>

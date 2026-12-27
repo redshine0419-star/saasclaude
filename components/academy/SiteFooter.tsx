@@ -1,5 +1,6 @@
 import type { AcademyTenant } from '@/lib/academy-data';
 import MobileBar from './MobileBar';
+import { ctaLabels } from '@/lib/hero';
 
 type Props = { tenant: AcademyTenant; slug?: string };
 
@@ -36,6 +37,7 @@ export default function SiteFooter({ tenant, slug }: Props) {
           slug={slug}
           phone={tenant.phone ?? null}
           kakaoChannelUrl={tenant.kakaoChannelUrl ?? null}
+          ctaLabel={ctaLabels(tenant.theme).short}
         />
       )}
     </>

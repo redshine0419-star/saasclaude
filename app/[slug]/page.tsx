@@ -58,7 +58,7 @@ export default async function AcademyPage({
     );
   }
 
-  const isDemoSlug = ['demo-warm', 'demo-result', 'demo-bright', 'demo-note', 'demo-passage', 'demo-essay'].includes(slug);
+  const isDemoSlug = ['demo-warm', 'demo-result', 'demo-bright', 'demo-note', 'demo-passage', 'demo-essay', 'demo-music', 'demo-atelier'].includes(slug);
 
   const theme: ThemeKey = isThemeKey(data.tenant.theme) ? data.tenant.theme : 'warm';
   const allowed = DEFAULT_SECTION_ORDER[theme];
@@ -108,7 +108,7 @@ export default async function AcademyPage({
             />
           );
         }
-        if (theme === 'note' || theme === 'passage' || theme === 'essay') {
+        if (theme === 'note' || theme === 'passage' || theme === 'essay' || theme === 'music' || theme === 'atelier') {
           return (
             <HeroSectionStudy
               key="hero"

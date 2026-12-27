@@ -5,7 +5,7 @@
  */
 export const HERO_LIMITS = { badge: 20, title: 40, subtitle: 120, photos: 5 } as const;
 
-export type HeroTheme = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay';
+export type HeroTheme = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay' | 'music' | 'atelier';
 
 export function heroDefaults(theme: HeroTheme, subjects: string | null) {
   const subj = subjects?.trim() || '공부';
@@ -20,6 +20,10 @@ export function heroDefaults(theme: HeroTheme, subjects: string | null) {
       return { title: '읽는 순서부터\n다시 잡습니다', subtitle: `${subj} 내신·수능 대비. 구문을 끊어 읽고 핵심 어휘를 정리해, 처음 보는 지문도 같은 순서로 풀게 합니다.` };
     case 'essay':
       return { title: '생각이 글이 되도록\n한 줄씩 고칩니다', subtitle: `${subj} 수업. 읽고, 쓰고, 첨삭받고, 다시 씁니다. 고친 글은 아이와 학부모님께 함께 돌려드립니다.` };
+    case 'music':
+      return { title: '한 곡을\n끝까지 칩니다', subtitle: `${subj} 개인 레슨. 바른 손 모양과 악보 읽기부터 시작해, 한 곡을 끝까지 연주하는 즐거움을 함께 만듭니다.` };
+    case 'atelier':
+      return { title: '잘 그린 그림보다\n오래 본 그림', subtitle: `${subj} 수업. 보고, 만지고, 섞어 보며 아이만의 색을 찾습니다. 완성한 작품은 사진으로 함께 남겨 드립니다.` };
     default:
       return { title: '소수 정예로,\n원장이 직접 가르칩니다', subtitle: `${subj} 내신 대비부터 기초까지. 레벨테스트로 아이 수준을 먼저 확인하고, 맞는 반을 정해 드립니다.` };
   }
@@ -31,13 +35,22 @@ function hasBatchim(word: string): boolean {
 }
 
 /** 사진이 없을 때 첫 화면 그림 — 테마와 과목이 맞을 때만 (테마 D·E·F) */
-export type HeroArt = 'graph' | 'passage' | 'manuscript';
+export type HeroArt = 'graph' | 'passage' | 'manuscript' | 'score' | 'palette';
 export function heroArtFor(theme: string, subjects: string | null): HeroArt | null {
   const s = subjects ?? '';
   if (theme === 'note' && s.includes('수학')) return 'graph';
   if (theme === 'passage' && /영어/.test(s)) return 'passage';
   if (theme === 'essay' && /논술|국어|독서|글쓰기|작문/.test(s)) return 'manuscript';
+  if (theme === 'music' && /피아노|음악|바이올린|첼로|플루트|기타|성악|보컬|건반/.test(s)) return 'score';
+  if (theme === 'atelier' && /미술|그림|드로잉|회화|디자인|공예|만들기/.test(s)) return 'palette';
   return null;
+}
+
+/** 상담 신청 버튼 문구 — 학원 종류마다 첫 방문 이름이 다르다 (레벨테스트 / 체험 수업 / 체험 레슨) */
+export function ctaLabels(theme: string): { short: string; long: string; slot: string } {
+  if (theme === 'music') return { short: '체험 레슨 신청', long: '체험 레슨 신청하기', slot: '체험 레슨' };
+  if (theme === 'essay' || theme === 'atelier') return { short: '체험 수업 신청', long: '체험 수업 신청하기', slot: '체험 수업' };
+  return { short: '레벨테스트 신청', long: '레벨테스트 예약하기', slot: '레벨테스트' };
 }
 
 /** 제목 줄바꿈: 최대 2줄 */

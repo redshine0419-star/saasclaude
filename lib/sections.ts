@@ -1,6 +1,6 @@
-export type ThemeKey = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay';
+export type ThemeKey = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay' | 'music' | 'atelier';
 
-export const THEME_KEYS: ThemeKey[] = ['warm', 'result', 'bright', 'note', 'passage', 'essay'];
+export const THEME_KEYS: ThemeKey[] = ['warm', 'result', 'bright', 'note', 'passage', 'essay', 'music', 'atelier'];
 
 export const DEFAULT_SECTION_ORDER: Record<ThemeKey, string[]> = {
   warm: ['hero', 'quick_info', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
@@ -12,6 +12,10 @@ export const DEFAULT_SECTION_ORDER: Record<ThemeKey, string[]> = {
   passage: ['hero', 'director', 'exam_system', 'classes', 'timetable', 'fees', 'score_cases', 'faq', 'consult_form', 'location'],
   // 테마 F 원고지형 (2026-12, 논술·독서)
   essay: ['hero', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
+  // 테마 G 오선지형 (2026-12, 피아노·음악)
+  music: ['hero', 'director', 'principles', 'classes', 'timetable', 'gallery', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
+  // 테마 H 스케치북형 (2026-12, 미술)
+  atelier: ['hero', 'director', 'classes', 'gallery', 'day_flow', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
 };
 
 /**
@@ -25,6 +29,8 @@ export const OPTIONAL_SECTIONS: Record<ThemeKey, string[]> = {
   note: [],
   passage: ['reviews'],
   essay: [],
+  music: [],
+  atelier: ['principles', 'news', 'safety'],
 };
 
 /** 이 테마에서 쓸 수 있는 섹션 전부 (기본 순서 + 선택 섹션) */
@@ -32,7 +38,7 @@ export function themeSections(theme: ThemeKey): string[] {
   return [...DEFAULT_SECTION_ORDER[theme], ...OPTIONAL_SECTIONS[theme]];
 }
 
-/** 섹션 머리 작은 라벨 — 테마마다 말투가 다르다 (A·D·E·F 한글, B·C 영문) */
+/** 섹션 머리 작은 라벨 — 테마마다 말투가 다르다 (A·D~H 한글, B·C 영문) */
 const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   warm: {
     director: '원장 소개', principles: '수업 원칙', classes: '수업 안내', timetable: '주간 시간표', fees: '교습비',
@@ -57,6 +63,15 @@ const EYEBROW: Record<ThemeKey, Record<string, string>> = {
   essay: {
     director: '가르치는 사람', principles: '수업 원칙', classes: '반 안내', timetable: '시간표', fees: '교습비',
     reviews: '학부모 후기', news: '첨삭 이야기', faq: '자주 묻는 질문', consult_form: '체험 수업', location: '오시는 길',
+  },
+  music: {
+    director: '가르치는 사람', principles: '레슨 원칙', classes: '레슨 안내', timetable: '시간표', gallery: '연주회',
+    fees: '교습비', reviews: '학부모 후기', news: '학원 소식', faq: '자주 묻는 질문', consult_form: '체험 레슨', location: '오시는 길',
+  },
+  atelier: {
+    director: '가르치는 사람', principles: '수업 원칙', classes: '반 안내', gallery: '아이들 작품', day_flow: '수업 흐름',
+    timetable: '시간표', fees: '교습비', reviews: '학부모 후기', news: '학원 소식', safety: '안전', faq: '자주 묻는 질문',
+    consult_form: '체험 수업', location: '오시는 길',
   },
 };
 export function sectionEyebrow(theme: ThemeKey, key: string): string | undefined {

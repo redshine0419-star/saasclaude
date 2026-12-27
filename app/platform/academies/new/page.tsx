@@ -56,6 +56,8 @@ export default function NewAcademyPage() {
     { value: 'note', label: '테마 D — 오답 노트형', color: '#18223A', desc: '흰 모눈 바탕, 큰 고딕 제목, 연필 파랑·펜 주홍' },
     { value: 'passage', label: '테마 E — 지문 분석형', color: '#1E4A8C', desc: '흰 시험지 바탕, 형광펜 노랑, 중고등 영어' },
     { value: 'essay', label: '테마 F — 원고지형', color: '#9B3B26', desc: '원고지 칸, 명조 제목, 논술·독서' },
+    { value: 'music', label: '테마 G — 오선지형', color: '#1F4D3A', desc: '상아색 바탕, 오선과 건반, 피아노·음악' },
+    { value: 'atelier', label: '테마 H — 스케치북형', color: '#C8402A', desc: '스케치북 종이, 크레파스 색, 미술' },
   ];
 
   return (

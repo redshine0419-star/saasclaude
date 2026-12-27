@@ -1,12 +1,14 @@
 'use client';
 
 type Props = {
+  /** 버튼 문구 — lib/hero ctaLabels(theme).short */
+  ctaLabel?: string;
   slug: string;
   phone: string | null;
   kakaoChannelUrl: string | null;
 };
 
-export default function MobileBar({ slug, phone, kakaoChannelUrl }: Props) {
+export default function MobileBar({ slug, phone, kakaoChannelUrl, ctaLabel = '레벨테스트 신청' }: Props) {
   return (
     <>
       {/* spacer so content isn't hidden behind the bar */}
@@ -75,7 +77,7 @@ export default function MobileBar({ slug, phone, kakaoChannelUrl }: Props) {
           </a>
         )}
 
-        {/* 레벨테스트 신청 */}
+        {/* 상담 신청 (레벨테스트 / 체험 수업 / 체험 레슨) */}
         <a
           href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
           style={{
@@ -92,7 +94,7 @@ export default function MobileBar({ slug, phone, kakaoChannelUrl }: Props) {
             textDecoration: 'none',
           }}
         >
-          레벨테스트 신청
+          {ctaLabel}
         </a>
       </div>
     </>

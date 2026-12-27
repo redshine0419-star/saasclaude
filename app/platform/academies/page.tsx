@@ -17,6 +17,8 @@ function themeBadge(theme: string) {
     note: { label: '테마 D', bg: '#EEF2FA', color: '#18223A' },
     passage: { label: '테마 E', bg: '#E9F0FA', color: '#1E4A8C' },
     essay: { label: '테마 F', bg: '#F7EBE6', color: '#9B3B26' },
+    music: { label: '테마 G', bg: '#E8F0EB', color: '#1F4D3A' },
+    atelier: { label: '테마 H', bg: '#FBE9E4', color: '#C8402A' },
   };
   return map[theme] ?? { label: theme, bg: '#F0F1F3', color: '#3C4659' };
 }

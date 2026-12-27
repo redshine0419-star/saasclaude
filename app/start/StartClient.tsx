@@ -6,7 +6,7 @@ import { ConsentList } from '@/components/legal/ConsentList';
 import { START_CONSENTS, requiredAgreed } from '@/lib/legal/consents';
 import { useRouter } from 'next/navigation';
 
-type ThemeKey = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay';
+type ThemeKey = 'warm' | 'result' | 'bright' | 'note' | 'passage' | 'essay' | 'music' | 'atelier';
 
 const THEMES: { value: ThemeKey; label: string; desc: string; color: string; bg: string; demo: string }[] = [
   { value: 'warm', label: '원장 직강형', desc: '원장 얼굴과 철학이 앞에 나오는 차분한 디자인', color: '#1E5645', bg: '#E4EEE9', demo: '/demo-warm' },
@@ -15,6 +15,8 @@ const THEMES: { value: ThemeKey; label: string; desc: string; color: string; bg:
   { value: 'note', label: '오답 노트형', desc: '큰 제목과 모눈 그래프, 내신 대비 중등 학원에 맞는 깔끔한 디자인', color: '#18223A', bg: '#EEF2FA', demo: '/demo-note' },
   { value: 'passage', label: '지문 분석형', desc: '중고등 영어 내신·수능, 지문과 형광펜 중심의 차분한 디자인', color: '#1E4A8C', bg: '#E9F0FA', demo: '/demo-passage' },
   { value: 'essay', label: '원고지형', desc: '논술·독서 학원, 원고지와 첨삭 중심의 명조 디자인', color: '#9B3B26', bg: '#F7EBE6', demo: '/demo-essay' },
+  { value: 'music', label: '오선지형', desc: '피아노·음악 학원, 오선과 건반 그림의 차분한 명조 디자인', color: '#1F4D3A', bg: '#E8F0EB', demo: '/demo-music' },
+  { value: 'atelier', label: '스케치북형', desc: '미술 학원, 스케치북 종이와 크레파스 색의 둥근 디자인', color: '#C8402A', bg: '#FBE9E4', demo: '/demo-atelier' },
 ];
 
 // 동의 항목은 lib/legal/consents.ts (약관·개인정보는 회원가입 때 받았다)

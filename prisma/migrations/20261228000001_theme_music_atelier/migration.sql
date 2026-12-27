@@ -1,0 +1,2 @@
+ALTER TYPE "Theme" ADD VALUE IF NOT EXISTS 'music';
+ALTER TYPE "Theme" ADD VALUE IF NOT EXISTS 'atelier';

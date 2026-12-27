@@ -549,13 +549,132 @@ export const DEMO_DATA_ESSAY: AcademyPageData = {
   ],
 };
 
+// ─── 테마 G 오선지형 데모 (피아노) — 가상의 학원, 연락처는 예시 번호, 갤러리는 예시 그림 ───
+export const DEMO_DATA_MUSIC: AcademyPageData = {
+  ...DEMO_DATA,
+  tenant: {
+    ...DEMO_DATA.tenant, slug: 'demo-music', name: '소리결피아노학원', theme: 'music', subjects: '피아노', targetGrades: '6세 ~ 초6',
+    address: '서울시 노원구 상계로 131, 소리결빌딩 3층', phone: '02-0000-0007', heroBadge: null, regNo: '0000-노원-2026',
+    locationHeadline: '상계역 3번 출구에서 걸어서 5분',
+    transitInfo: '**지하철** 4호선 상계역 3번 출구, 도보 5분\n**차량** 건물 앞 잠시 정차 가능',
+    sectionCopy: { gallery: { title: '무대에 선 날' } },
+  },
+  sections: ['hero', 'director', 'principles', 'classes', 'timetable', 'gallery', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
+  director: {
+    photo: null, name: '한소리',
+    headline: '"빨리 많이 치는 것보다\n한 곡을 끝까지 치는 경험을 먼저 줍니다."',
+    philosophy: '레슨마다 손 모양과 박자를 먼저 보고, 악보를 소리 내어 읽은 뒤 건반에 옮깁니다. 한 곡을 끝까지 칠 수 있게 되면 학부모님 앞에서 짧게 연주해 보는 시간을 꼭 만듭니다.',
+    education: 'OO대학교 피아노과', career: '어린이 피아노 지도 14년, 현 소리결피아노학원 원장', subjectsTaught: '유아·초등 피아노 개인 레슨',
+  },
+  principles: [
+    { id: 'mp1', number: '01', title: '1:1 레슨 20분', description: '매번 원장 또는 선생님이 아이 옆에 앉아 손 모양과 박자를 직접 봅니다.' },
+    { id: 'mp2', number: '02', title: '연습 기록 노트', description: '오늘 친 곡과 다음 시간까지 연습할 마디를 노트에 적어 집으로 보냅니다.' },
+    { id: 'mp3', number: '03', title: '1년에 두 번 작은 연주회', description: '봄·겨울에 학원 안에서 가족을 모시고 한 곡씩 연주합니다. 참가는 선택입니다.' },
+  ],
+  classes: [
+    { id: 'mc1', name: '유아 피아노 (6~7세)', gradeBand: '유아', days: ['월', '수', '금'], startTime: '14:00', endTime: '16:00', textbook: '유아 피아노 교재', description: '음표 놀이·리듬 활동 후 1:1 레슨 20분', seatsLeft: 2, capacity: 8, waitlistCount: 0, sortOrder: 0 },
+    { id: 'mc2', name: '초등 기초반', gradeBand: '초등', days: ['월', '화', '수', '목', '금'], startTime: '15:00', endTime: '19:00', textbook: '바이엘 · 체르니 100', description: '주 3회 또는 5회 중 선택, 이론 10분 + 레슨', seatsLeft: 4, capacity: 12, waitlistCount: 0, sortOrder: 1 },
+    { id: 'mc3', name: '초등 심화반', gradeBand: '초등', days: ['화', '목', '토'], startTime: '16:00', endTime: '19:00', textbook: '체르니 30 · 소나티네', description: '연주곡 완성과 콩쿠르 준비(희망자)', seatsLeft: 0, capacity: 8, waitlistCount: 1, sortOrder: 2 },
+  ],
+  fees: [
+    { id: 'mf1', classId: 'mc1', label: '유아 피아노 (주 3회)', sessionsPerWeek: 3, monthlyHours: 6, amount: 150000, note: '교재비 별도' },
+    { id: 'mf2', classId: 'mc2', label: '초등 기초반 (주 5회)', sessionsPerWeek: 5, monthlyHours: 10, amount: 170000, note: '주 3회는 140,000원' },
+    { id: 'mf3', classId: 'mc3', label: '초등 심화반 (주 3회)', sessionsPerWeek: 3, monthlyHours: 9, amount: 190000, note: '교재비 별도' },
+  ],
+  extraCosts: [
+    { id: 'me1', label: '교재비', amount: 0, note: '단계별 교재 실비 (권당 약 1만 원)' },
+    { id: 'me2', label: '체험 레슨', amount: 0, note: '무료 · 1회 30분' },
+  ],
+  reviews: [
+    { id: 'mr1', kind: 'review', body: '연습 노트에 오늘 친 마디가 적혀 와서 집에서 무엇을 연습하면 되는지 알 수 있어요.', authorLabel: '초2 학부모', gradeBand: '초등', source: '데모 예시', beforeValue: null, afterValue: null, periodLabel: null, comment: null },
+    { id: 'mr2', kind: 'review', body: '작은 연주회에서 한 곡을 끝까지 친 뒤로 아이가 피아노 앞에 먼저 앉아요.', authorLabel: '7세 학부모', gradeBand: '유아', source: '데모 예시', beforeValue: null, afterValue: null, periodLabel: null, comment: null },
+  ],
+  posts: [
+    { id: 'mg-1', category: 'gallery', title: '겨울 작은 연주회 무대 (예시 이미지)', summary: '데모용으로 그린 예시 그림입니다', body: '데모 학원의 예시 그림입니다. 실제 학원은 원장이 올린 연주회 사진이 이 자리에 보입니다.', imageUrl: '/samples/demo-gallery/music-1.svg', summaryFields: null, publishedAt: new Date('2026-12-20') },
+    { id: 'mg-2', category: 'gallery', title: '연습 노트와 악보 (예시 이미지)', summary: '데모용으로 그린 예시 그림입니다', body: '데모 학원의 예시 그림입니다.', imageUrl: '/samples/demo-gallery/music-2.svg', summaryFields: null, publishedAt: new Date('2026-12-05') },
+    { id: 'mg-3', category: 'gallery', title: '첫 두 손 연주 (예시 이미지)', summary: '데모용으로 그린 예시 그림입니다', body: '데모 학원의 예시 그림입니다.', imageUrl: '/samples/demo-gallery/music-3.svg', summaryFields: null, publishedAt: new Date('2026-11-18') },
+    { id: 'mn-1', category: 'notice', title: '겨울 작은 연주회 안내', summary: '12월 셋째 주 토요일, 학원 연습실에서', body: '올해 겨울 작은 연주회는 12월 셋째 주 토요일 오후 2시에 학원 연습실에서 엽니다.\n\n참가는 선택이며, 곡은 레슨 시간에 선생님과 함께 정합니다. 가족 두 분까지 함께 오실 수 있어요.', imageUrl: null, summaryFields: null, publishedAt: new Date('2026-11-25') },
+  ],
+  shuttle: [],
+  levelTestSlots: [
+    { id: 'ms1', weekday: 2, time: '15:00' },
+    { id: 'ms2', weekday: 4, time: '16:00' },
+    { id: 'ms3', weekday: 6, time: '11:00' },
+  ],
+  faqItems: [
+    { id: 'mq1', question: '집에 피아노가 없어도 되나요?', answer: '처음 몇 달은 학원 연습만으로도 충분합니다. 집 연습이 필요해지면 디지털 피아노 고르는 법을 안내해 드립니다.' },
+    { id: 'mq2', question: '체험 레슨은 어떻게 하나요?', answer: '30분 동안 리듬 놀이와 건반 짚어 보기를 하고, 손 모양과 집중 시간을 보며 맞는 반을 안내해 드립니다.' },
+  ],
+};
+
+// ─── 테마 H 스케치북형 데모 (미술) — 가상의 학원, 연락처는 예시 번호, 작품은 예시 그림 ───
+export const DEMO_DATA_ATELIER: AcademyPageData = {
+  ...DEMO_DATA,
+  tenant: {
+    ...DEMO_DATA.tenant, slug: 'demo-atelier', name: '그린결미술학원', theme: 'atelier', subjects: '미술', targetGrades: '6세 ~ 중3',
+    address: '서울시 노원구 상계로 133, 그린결빌딩 2층', phone: '02-0000-0008', heroBadge: null, regNo: '0000-노원-2026',
+    locationHeadline: '상계역 3번 출구에서 걸어서 6분',
+    transitInfo: '**지하철** 4호선 상계역 3번 출구, 도보 6분\n**버스** 상계초등학교 정류장 하차',
+    sectionCopy: {
+      gallery: { title: '이번 달 아이들 작품' },
+      day_flow: { title: '한 번의 수업은\n이렇게 흘러가요', items: [
+        { title: '보기', body: '오늘 그릴 대상을 직접 보고 만져 봐요' },
+        { title: '이야기', body: '무엇이 보였는지 선생님과 이야기해요' },
+        { title: '스케치', body: '연필로 크게 모양을 잡아요' },
+        { title: '색 찾기', body: '물감을 섞어 내 색을 만들어요' },
+        { title: '감상', body: '서로의 그림을 보고 좋은 점을 말해요' },
+      ] },
+    },
+  },
+  sections: ['hero', 'director', 'classes', 'gallery', 'day_flow', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
+  director: {
+    photo: null, name: '오그린',
+    headline: '"잘 그리는 법보다\n오래 보는 법을 먼저 가르칩니다."',
+    philosophy: '아이마다 보는 것이 다릅니다. 대상을 충분히 관찰하고, 재료를 직접 만져 보고, 자기 색을 고르는 과정을 수업마다 반복합니다. 완성한 작품은 사진으로 찍어 학부모님께 보내 드립니다.',
+    education: 'OO대학교 서양화과', career: '아동 미술 지도 11년, 현 그린결미술학원 원장', subjectsTaught: '유아·초등 미술, 중등 입시 기초',
+  },
+  principles: [],
+  classes: [
+    { id: 'ac1', name: '유아 놀이미술 (6~7세)', gradeBand: '유아', days: ['화', '목'], startTime: '14:00', endTime: '15:20', textbook: '수업 재료 학원 준비', description: '촉감 재료와 큰 붓으로 자유롭게 표현', seatsLeft: 3, capacity: 6, waitlistCount: 0, sortOrder: 0 },
+    { id: 'ac2', name: '초등 창의미술', gradeBand: '초등', days: ['월', '수'], startTime: '15:30', endTime: '17:00', textbook: '수업 재료 학원 준비', description: '관찰화·수채화·입체 만들기를 한 달 단위로', seatsLeft: 2, capacity: 8, waitlistCount: 0, sortOrder: 1 },
+    { id: 'ac3', name: '중등 기초 소묘', gradeBand: '중등', days: ['토'], startTime: '10:00', endTime: '13:00', textbook: '소묘 연필 · 스케치북', description: '형태·명암 기초와 정물 소묘', seatsLeft: 0, capacity: 8, waitlistCount: 2, sortOrder: 2 },
+  ],
+  fees: [
+    { id: 'af1', classId: 'ac1', label: '유아 놀이미술 (주 2회)', sessionsPerWeek: 2, monthlyHours: 11, amount: 150000, note: '재료비 포함' },
+    { id: 'af2', classId: 'ac2', label: '초등 창의미술 (주 2회)', sessionsPerWeek: 2, monthlyHours: 12, amount: 160000, note: '재료비 별도' },
+    { id: 'af3', classId: 'ac3', label: '중등 기초 소묘 (주 1회)', sessionsPerWeek: 1, monthlyHours: 12, amount: 180000, note: '재료비 별도' },
+  ],
+  extraCosts: [
+    { id: 'ae1', label: '재료비', amount: 20000, note: '월 · 초등·중등반 (물감·종이·점토)' },
+    { id: 'ae2', label: '체험 수업', amount: 0, note: '무료 · 1회' },
+  ],
+  reviews: [
+    { id: 'ar1', kind: 'review', body: '매번 작품 사진을 보내 주셔서 아이가 오늘 무엇을 그렸는지 같이 이야기할 수 있어요.', authorLabel: '초3 학부모', gradeBand: '초등', source: '데모 예시', beforeValue: null, afterValue: null, periodLabel: null, comment: null },
+    { id: 'ar2', kind: 'review', body: '색칠 공부만 하던 아이가 이제 물감을 섞어 자기 색을 만든다고 자랑해요.', authorLabel: '7세 학부모', gradeBand: '유아', source: '데모 예시', beforeValue: null, afterValue: null, periodLabel: null, comment: null },
+  ],
+  posts: [
+    { id: 'ag-1', category: 'gallery', title: '수채화 — 우리 동네 언덕 (예시 이미지)', summary: '데모용으로 그린 예시 그림입니다', body: '데모 학원의 예시 그림입니다. 실제 학원은 원장이 올린 아이들 작품 사진이 이 자리에 보입니다.', imageUrl: '/samples/demo-gallery/atelier-1.svg', summaryFields: null, publishedAt: new Date('2026-12-18') },
+    { id: 'ag-2', category: 'gallery', title: '정물 관찰화 — 사과와 컵 (예시 이미지)', summary: '데모용으로 그린 예시 그림입니다', body: '데모 학원의 예시 그림입니다.', imageUrl: '/samples/demo-gallery/atelier-2.svg', summaryFields: null, publishedAt: new Date('2026-12-04') },
+    { id: 'ag-3', category: 'gallery', title: '색 섞기 — 무지개 언덕 (예시 이미지)', summary: '데모용으로 그린 예시 그림입니다', body: '데모 학원의 예시 그림입니다.', imageUrl: '/samples/demo-gallery/atelier-3.svg', summaryFields: null, publishedAt: new Date('2026-11-20') },
+  ],
+  shuttle: [],
+  levelTestSlots: [
+    { id: 'as1', weekday: 2, time: '15:30' },
+    { id: 'as2', weekday: 6, time: '14:00' },
+  ],
+  faqItems: [
+    { id: 'aq1', question: '재료는 무엇을 준비하나요?', answer: '유아반은 학원에서 모두 준비합니다. 초등·중등반은 월 재료비로 학원이 준비하고, 개인 스케치북만 가져오면 됩니다.' },
+    { id: 'aq2', question: '옷에 물감이 묻지 않나요?', answer: '앞치마와 팔토시를 학원에서 드립니다. 그래도 묻을 수 있으니 편한 옷을 권해 드려요.' },
+  ],
+};
+
 // ─── 요일 숫자 → 한글 ────────────────────────────────────────
 export { weekdayLabel } from './weekday';
 import { readSectionCopy, type SectionCopy } from './section-copy';
 
 // ─── DB 조회 ──────────────────────────────────────────────────
 // 데모 주소 → DB의 데모 학원 (관리자에서 고친 샘플 데이터). 'demo'는 demo-warm의 별칭
-const DEMO_DB_SLUG: Record<string, string> = { demo: 'demo-warm', 'demo-warm': 'demo-warm', 'demo-result': 'demo-result', 'demo-bright': 'demo-bright', 'demo-note': 'demo-note', 'demo-passage': 'demo-passage', 'demo-essay': 'demo-essay' };
+const DEMO_DB_SLUG: Record<string, string> = { demo: 'demo-warm', 'demo-warm': 'demo-warm', 'demo-result': 'demo-result', 'demo-bright': 'demo-bright', 'demo-note': 'demo-note', 'demo-passage': 'demo-passage', 'demo-essay': 'demo-essay', 'demo-music': 'demo-music', 'demo-atelier': 'demo-atelier' };
 
 /** DB에서 찾을 학원 주소 — 데모 별칭('demo')은 실제 데모 학원 주소로 바꾼다 */
 export function dbSlugOf(slug: string): string {
@@ -568,6 +687,8 @@ function staticDemo(slug: string): AcademyPageData {
   if (slug === 'demo-note') return DEMO_DATA_NOTE;
   if (slug === 'demo-passage') return DEMO_DATA_PASSAGE;
   if (slug === 'demo-essay') return DEMO_DATA_ESSAY;
+  if (slug === 'demo-music') return DEMO_DATA_MUSIC;
+  if (slug === 'demo-atelier') return DEMO_DATA_ATELIER;
   return { ...DEMO_DATA, tenant: { ...DEMO_DATA.tenant, slug } };
 }
 
@@ -739,6 +860,12 @@ export async function getPostData(slug: string, postId: string): Promise<Academy
   }
   if (slug === 'demo-essay') {
     return DEMO_DATA_ESSAY.posts.find((p) => p.id === postId) ?? null;
+  }
+  if (slug === 'demo-music') {
+    return DEMO_DATA_MUSIC.posts.find((p) => p.id === postId) ?? null;
+  }
+  if (slug === 'demo-atelier') {
+    return DEMO_DATA_ATELIER.posts.find((p) => p.id === postId) ?? null;
   }
   return findPublishedPost(slug, postId);
 }

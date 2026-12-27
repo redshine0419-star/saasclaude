@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inserts demo tenants (demo-warm, demo-result, demo-bright, demo-note, demo-passage, demo-essay) and their
+ * Inserts demo tenants (demo-warm, demo-result, demo-bright, demo-note, demo-passage, demo-essay, demo-music, demo-atelier) and their
  * default sections if they don't already exist. Runs as part of the build
  * after prisma migrate deploy.
  */
@@ -95,6 +95,34 @@ const DEMOS = [
     hours: '평일 14:00~20:00 / 토 10:00~14:00',
     regNo: '0000-노원-2026',
     sections: ['hero', 'director', 'principles', 'classes', 'timetable', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
+  },
+  {
+    // 테마 G 오선지형 (2026-12). 내용이 비어 있으면 코드의 고정 샘플(DEMO_DATA_MUSIC)을 보여 준다
+    slug: 'demo-music',
+    name: '소리결피아노학원',
+    theme: 'music',
+    accentColor: '#1F4D3A',
+    subjects: '피아노',
+    targetGrades: '6세~초6',
+    address: '서울시 노원구 상계로 131, 소리결빌딩 3층',
+    phone: '02-0000-0007',
+    hours: '평일 13:00~20:00 / 토 10:00~15:00',
+    regNo: '0000-노원-2026',
+    sections: ['hero', 'director', 'principles', 'classes', 'timetable', 'gallery', 'fees', 'reviews', 'news', 'faq', 'consult_form', 'location'],
+  },
+  {
+    // 테마 H 스케치북형 (2026-12). 내용이 비어 있으면 코드의 고정 샘플(DEMO_DATA_ATELIER)을 보여 준다
+    slug: 'demo-atelier',
+    name: '그린결미술학원',
+    theme: 'atelier',
+    accentColor: '#C8402A',
+    subjects: '미술',
+    targetGrades: '6세~중3',
+    address: '서울시 노원구 상계로 133, 그린결빌딩 2층',
+    phone: '02-0000-0008',
+    hours: '평일 13:00~19:00 / 토 10:00~15:00',
+    regNo: '0000-노원-2026',
+    sections: ['hero', 'director', 'classes', 'gallery', 'day_flow', 'timetable', 'fees', 'reviews', 'faq', 'consult_form', 'location'],
   },
 ];
 

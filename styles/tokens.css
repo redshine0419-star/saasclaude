@@ -407,3 +407,105 @@
   --footer-muted: #cfc6bd;
   --section-shadow: 0 12px 30px rgba(42, 38, 34, 0.08);
 }
+
+/* ── 테마 G 오선지형 ── (2026-12 시안: 상아색 바탕, 검은 건반 먹색, 깊은 초록 강조, 금색 포인트, 명조 제목) */
+[data-theme="music"] {
+  --bg: #fffdf8;
+  --surface: #ffffff;
+  --subtle: #f6f2e9;
+  --ink: #1c1b19;
+  --body: #55514a;
+  --muted: #6b665d;
+  --line: #ebe5d8;
+  --input-line: #d7cfbf;
+  --accent: #1f4d3a;
+  --on-accent: #ffffff;
+  --accent-soft: #e8f0eb;
+  --accent-ink: #173a2c;
+  --highlight: #c9a24a;
+  --highlight-soft: #f6ecd2;
+  --highlight-ink: #5a4410;
+  --label: #1f4d3a;
+  --warn-bg: #f9ebe6;
+  --warn-ink: #8a3220;
+  --dark: #1c1b19;
+  --dark-surface: #2c2a26;
+  --on-dark: #ffffff;
+  --on-dark-muted: #cfc8ba;
+  --pastel-sky: #f6f2e9;
+  --pastel-pink: #f6f2e9;
+  --gallery-bg: #f6f2e9;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  --font-heading: var(--font-serif);
+  --h2-size: 40px;
+  --h2-size-m: 28px;
+  --h2-weight: 600;
+  --hero-weight: 600;
+  --h2-ls: -0.035em;
+  --eyebrow-size: 14px;
+  --eyebrow-weight: 700;
+  --eyebrow-ls: 0;
+  --wrap-max: 1180px;
+  --gutter: 24px;
+  --gutter-m: 20px;
+  --sec-py: 96px;
+  --sec-py-m: 64px;
+  --card-radius: 8px;
+  --btn-radius: 999px;
+  --footer-bg: #1c1b19;
+  --footer-ink: #ffffff;
+  --footer-muted: #cfc8ba;
+  --section-shadow: 0 14px 34px rgba(28, 27, 25, 0.08);
+}
+
+/* ── 테마 H 스케치북형 ── (2026-12 시안: 스케치북 종이색, 크레파스 빨강 강조, 노랑·파랑 포인트, 둥근 제목) */
+[data-theme="atelier"] {
+  --bg: #fffcf5;
+  --surface: #ffffff;
+  --subtle: #fbf4e6;
+  --ink: #2b2622;
+  --body: #5a524a;
+  --muted: #6e655c;
+  --line: #efe5d2;
+  --input-line: #ddd0b8;
+  --accent: #c8402a;
+  --on-accent: #ffffff;
+  --accent-soft: #fbe9e4;
+  --accent-ink: #9c3020;
+  --highlight: #f2b632;
+  --highlight-soft: #fdf0cc;
+  --highlight-ink: #5a4100;
+  --label: #2f6db5;
+  --warn-bg: #fbe9e4;
+  --warn-ink: #9c3020;
+  --dark: #2b2622;
+  --dark-surface: #3b3530;
+  --on-dark: #ffffff;
+  --on-dark-muted: #d4cabd;
+  --pastel-sky: #e5effa;
+  --pastel-pink: #fbe9e4;
+  --pastel-mint: #e4f3e8;
+  --gallery-bg: #fbf4e6;
+  --font-round: "Jua", "Gowun Dodum", "Apple SD Gothic Neo", sans-serif;
+  --font-heading: var(--font-round);
+  --font-serif: var(--font-round);
+  --h2-size: 42px;
+  --h2-size-m: 29px;
+  --h2-weight: 400;
+  --hero-weight: 400;
+  --h2-ls: -0.02em;
+  --eyebrow-size: 14px;
+  --eyebrow-weight: 700;
+  --eyebrow-ls: 0;
+  --wrap-max: 1180px;
+  --gutter: 24px;
+  --gutter-m: 20px;
+  --sec-py: 96px;
+  --sec-py-m: 64px;
+  --card-radius: 18px;
+  --btn-radius: 999px;
+  --footer-bg: #2b2622;
+  --footer-ink: #ffffff;
+  --footer-muted: #d4cabd;
+  --section-shadow: 0 14px 34px rgba(43, 38, 34, 0.08);
+}

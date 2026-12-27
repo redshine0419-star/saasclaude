@@ -1,20 +1,25 @@
 import type { AcademyTenant, LevelTestSlot } from '@/lib/academy-data';
 import { weekdayLabel } from '@/lib/weekday';
-import { heroArtFor, heroDefaults, titleLines } from '@/lib/hero';
+import { ctaLabels, heroArtFor, heroDefaults, titleLines } from '@/lib/hero';
 import GraphArt from '@/components/academy/hero-art/GraphArt';
 import PassageArt from '@/components/academy/hero-art/PassageArt';
 import ManuscriptArt from '@/components/academy/hero-art/ManuscriptArt';
+import ScoreArt from '@/components/academy/hero-art/ScoreArt';
+import PaletteArt from '@/components/academy/hero-art/PaletteArt';
+
+export type StudyTheme = 'note' | 'passage' | 'essay' | 'music' | 'atelier';
+export const STUDY_THEMES: readonly string[] = ['note', 'passage', 'essay', 'music', 'atelier'];
 
 type Props = {
-  theme: 'note' | 'passage' | 'essay';
+  theme: StudyTheme;
   tenant: AcademyTenant;
   directorPhoto: string | null;
   levelTestSlots: LevelTestSlot[];
 };
 
 /**
- * 테마 D 오답 노트형 · E 지문 분석형 · F 원고지형 첫 화면 (2026-12 시안).
- * 큰 제목 두 줄 → 소개 → 레벨테스트 버튼. 그림은 대표 사진 > 원장 사진 > 과목에 맞는 그림(lib/hero heroArtFor) > 없음.
+ * 테마 D 오답 노트형 · E 지문 분석형 · F 원고지형 · G 오선지형 · H 스케치북형 첫 화면 (2026-12 시안).
+ * 큰 제목 두 줄 → 소개 → 상담 버튼(lib/hero ctaLabels). 그림은 대표 사진 > 원장 사진 > 과목에 맞는 그림(lib/hero heroArtFor) > 없음.
  * 글꼴·색·버튼 모양은 테마 토큰(--font-heading, --hero-weight, .study-btn)이 정한다.
  */
 export default function HeroSectionStudy({ theme, tenant, directorPhoto, levelTestSlots }: Props) {
@@ -24,6 +29,7 @@ export default function HeroSectionStudy({ theme, tenant, directorPhoto, levelTe
   const photo = tenant.heroPhotos[0] ?? directorPhoto ?? null;
   const art = photo ? null : heroArtFor(theme, tenant.subjects);
   const hasVisual = !!photo || !!art;
+  const cta = ctaLabels(theme);
 
   return (
     <section id="top" className="pt-10 pb-10 md:pt-16 md:pb-16">
@@ -46,7 +52,7 @@ export default function HeroSectionStudy({ theme, tenant, directorPhoto, levelTe
               href={`/${tenant.slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="study-btn inline-flex items-center h-[52px] px-6 font-bold text-[16px] no-underline"
             >
-              {theme === 'essay' ? '체험 수업 신청하기' : '레벨테스트 예약하기'}
+              {cta.long}
             </a>
             {tenant.kakaoChannelUrl && (
               <a
@@ -61,7 +67,7 @@ export default function HeroSectionStudy({ theme, tenant, directorPhoto, levelTe
 
           {activeSlots.length > 0 && (
             <p className="m-0 mt-6 text-[14px] text-muted">
-              <strong className="text-ink">이번 주 {theme === 'essay' ? '체험 수업' : '레벨테스트'} 가능 시간</strong>{' '}
+              <strong className="text-ink">이번 주 {cta.slot} 가능 시간</strong>{' '}
               {activeSlots.map((s) => `${s.weekday !== null ? weekdayLabel(s.weekday) : ''} ${s.time ?? ''}`.trim()).join(' · ')}
             </p>
           )}
@@ -76,6 +82,8 @@ export default function HeroSectionStudy({ theme, tenant, directorPhoto, levelTe
         {art === 'graph' && <GraphArt />}
         {art === 'passage' && <PassageArt />}
         {art === 'manuscript' && <ManuscriptArt />}
+        {art === 'score' && <ScoreArt />}
+        {art === 'palette' && <PaletteArt />}
       </div>
     </section>
   );

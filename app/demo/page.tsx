@@ -5,8 +5,8 @@ import { FdFooter } from '@/components/fd/FdFooter';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { SITE_URL, abs, breadcrumb, webPage } from '@/lib/seo/jsonld';
 
-const TITLE = '학원 홈페이지 디자인 예시 6가지 (테마 데모) — 더클';
-const DESC = '원장 직강형·성과 중심형·밝은 친근형·오답 노트형·지문 분석형·원고지형, 6가지 학원 홈페이지 디자인 예시와 원장님 관리 화면을 데모로 직접 둘러보세요. 수학·영어·논술 학원 예시가 있습니다.';
+const TITLE = '학원 홈페이지 디자인 예시 8가지 (테마 데모) — 더클';
+const DESC = '원장 직강형·성과 중심형·밝은 친근형·오답 노트형·지문 분석형·원고지형·오선지형·스케치북형, 8가지 학원 홈페이지 디자인 예시와 원장님 관리 화면을 데모로 직접 둘러보세요. 수학·영어·논술·피아노·미술 학원 예시가 있습니다.';
 
 export const metadata = {
   title: TITLE,
@@ -88,6 +88,30 @@ const demos = [
     fontLabel: 'Gowun Batang (명조)',
     target: '논술·독서 학원 · 초등~중등',
   },
+  {
+    slug: 'demo-music',
+    theme: 'music',
+    label: '테마 G',
+    sub: '오선지형',
+    name: '소리결피아노학원',
+    desc: '상아색 바탕 · 오선과 건반 그림 · 연주회 갤러리',
+    color: '#1F4D3A',
+    bg: '#E8F0EB',
+    fontLabel: 'Noto Serif KR (명조)',
+    target: '피아노·음악 학원 · 유아~초등',
+  },
+  {
+    slug: 'demo-atelier',
+    theme: 'atelier',
+    label: '테마 H',
+    sub: '스케치북형',
+    name: '그린결미술학원',
+    desc: '스케치북 종이 · 크레파스 색 · 아이들 작품 갤러리',
+    color: '#C8402A',
+    bg: '#FBE9E4',
+    fontLabel: 'Jua (둥근 제목)',
+    target: '미술 학원 · 유아~중등',
+  },
 ];
 
 export default function DemoPage() {
@@ -107,7 +131,7 @@ export default function DemoPage() {
         <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 48 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 640 }}>
             <h1 style={{ margin: 0, fontSize: 'clamp(32px, 4vw, 52px)', fontWeight: 700, letterSpacing: '-1px', lineHeight: 1.25 }}>
-              6가지 테마로<br />우리 학원에 맞게
+              8가지 테마로<br />우리 학원에 맞게
             </h1>
             <p style={{ margin: 0, fontSize: 17, lineHeight: 1.75, color: '#4A5568' }}>
               각 테마는 학원의 특성에 맞게 설계되었습니다.<br />

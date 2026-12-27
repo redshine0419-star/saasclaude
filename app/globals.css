@@ -124,6 +124,18 @@ body {
 .study-btn:hover { transform: translate(-1px, -1px); }
 [data-theme="note"] .study-btn { box-shadow: 3px 3px 0 0 var(--surface), 4.5px 4.5px 0 0 var(--ink); }
 [data-theme="passage"] .study-btn { box-shadow: 0 8px 20px rgba(30, 74, 140, .22); }
+[data-theme="music"] .study-btn { padding-left: 28px; padding-right: 28px; }
+[data-theme="atelier"] .study-btn { box-shadow: 0 4px 0 0 var(--accent-ink); }
+[data-theme="atelier"] .study-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 0 var(--accent-ink); }
+/* 스케치북 종이 결 — 아주 옅은 점 무늬 */
+div[data-theme="atelier"] { background-image: radial-gradient(rgba(120, 96, 60, .06) 1px, transparent 1px); background-size: 6px 6px; }
+/* 테마 G 마지막 음과 건반이 같이 빛난다, 테마 H 물감이 섞인다 */
+@media (prefers-reduced-motion: no-preference) {
+  .score-lit { animation: score-lit 2.4s ease-in-out .6s 2 both; }
+  .pal-mix { animation: pal-mix 1.4s ease-out .3s both; transform-origin: 300px 170px; }
+}
+@keyframes score-lit { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes pal-mix { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
 /* 테마 E 영어 지문 그림 — 형광펜, 뜻풀이(ruby), 끊어 읽기(/) */
 .passage-text { font-family: "Noto Serif KR", Georgia, serif; }
 .passage-mark { background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%); ruby-position: over; }

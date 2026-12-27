@@ -3,6 +3,8 @@
 import { useState } from 'react';
 
 type Props = {
+  /** 상담 버튼 문구 — lib/hero ctaLabels(theme).short */
+  ctaLabel?: string;
   name: string;
   slug: string;
   activePage: string;
@@ -30,7 +32,7 @@ function navItems(hasResources?: boolean) {
   return hasResources ? [...NAV_ITEMS.slice(0, -1), { key: 'resources', label: '자료실' }, last] : NAV_ITEMS;
 }
 
-export default function SiteHeader({ name, slug, activePage, phone, kakaoChannelUrl, address, hours, hasResources, hiddenNav }: Props) {
+export default function SiteHeader({ name, slug, activePage, phone, kakaoChannelUrl, address, hours, hasResources, hiddenNav, ctaLabel = '레벨테스트 신청' }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const items = navItems(hasResources).filter((i) => !hiddenNav?.includes(i.key));
 
@@ -79,7 +81,7 @@ export default function SiteHeader({ name, slug, activePage, phone, kakaoChannel
               href={`/${slug}/consult?type=${encodeURIComponent('레벨테스트 예약')}`}
               className="flex items-center h-[46px] px-[19px] rounded-[11px] bg-accent text-on-accent text-[14px] font-bold hover:-translate-y-0.5 transition-transform no-underline whitespace-nowrap"
             >
-              레벨테스트 신청
+              {ctaLabel}
             </a>
           </div>
 
@@ -163,7 +165,7 @@ export default function SiteHeader({ name, slug, activePage, phone, kakaoChannel
               onClick={() => setMenuOpen(false)}
               className="h-[56px] rounded-[12px] bg-accent text-on-accent no-underline text-[17px] font-bold flex items-center justify-center"
             >
-              레벨테스트 신청
+              {ctaLabel}
             </a>
           </div>
         </div>
