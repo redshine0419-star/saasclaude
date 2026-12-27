@@ -35,10 +35,9 @@ export function FdFooter() {
             <span style={{ fontSize: 20, fontWeight: 700, color: '#FFFFFF' }}>{BRAND_NAME}</span>
           </div>
           <div>동네 학원·교습소 전용 홈페이지와 상담 관리</div>
-          {/* 전자상거래법 사업자 정보 표시 */}
+          {/* 사업자 정보(상호·대표·사업자등록번호·주소)는 2026-12 운영자 요청으로 하단에서 뺐다.
+              TODO(확인 필요): 유료 결제(통신판매)를 시작하면 전자상거래법상 하단 표시가 다시 필요할 수 있다 */}
           <div style={{ marginTop: 12, color: '#8A93A8', fontSize: 12, lineHeight: 1.8 }}>
-            <div>상호 {OPERATOR.name} · 대표 {OPERATOR.ceo} · 사업자등록번호 {OPERATOR.bizNo}</div>
-            <div>{OPERATOR.address}</div>
             <div>
               이메일 {OPERATOR.privacyEmail}
               {OPERATOR.mailOrderNo && <> · 통신판매업 신고 {OPERATOR.mailOrderNo}</>}
