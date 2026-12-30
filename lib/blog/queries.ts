@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { publishedWhere, isCategory } from './index';
 
@@ -23,9 +24,10 @@ export async function listPublishedPosts(opts: { category?: string; page?: numbe
   return { posts, total, page, pages: Math.max(1, Math.ceil(total / BLOG_PAGE_SIZE)) };
 }
 
-export async function getPublishedPost(slug: string) {
+/** 공개된 글 하나. 메타데이터와 본문이 같은 요청에서 두 번 불러도 한 번만 읽는다 (React cache) */
+export const getPublishedPost = cache(async (slug: string) => {
   return prisma.blogPost.findFirst({ where: { slug, ...publishedWhere() } }).catch(() => null);
-}
+});
 
 /** 같은 분류의 다른 글 (모자라면 최신 글로 채운다) */
 export async function relatedPosts(post: { id: string; category: string }, n = 3) {

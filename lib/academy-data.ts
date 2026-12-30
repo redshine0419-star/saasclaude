@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { isPublicClass } from '@/lib/classes/visibility';
 
@@ -692,7 +693,13 @@ function staticDemo(slug: string): AcademyPageData {
   return { ...DEMO_DATA, tenant: { ...DEMO_DATA.tenant, slug } };
 }
 
-export async function getAcademyPageData(slug: string): Promise<AcademyPageData | null> {
+/**
+ * 학원 공개 페이지 데이터. 한 요청 안에서 메타데이터·레이아웃·본문이 각각 불러도 DB는 한 번만 읽는다 (React cache).
+ * 돌려받은 객체는 같은 요청의 다른 곳과 공유되므로 고치지 말고 복사해서 쓴다.
+ */
+export const getAcademyPageData = cache(loadAcademyPageData);
+
+async function loadAcademyPageData(slug: string): Promise<AcademyPageData | null> {
   const demoDb = DEMO_DB_SLUG[slug];
   if (demoDb) {
     // 샘플 데이터가 채워진 데모는 DB 내용을, 비어 있거나 DB 오류면 코드의 고정 샘플을 보여 준다 (데모 페이지는 깨지면 안 된다)

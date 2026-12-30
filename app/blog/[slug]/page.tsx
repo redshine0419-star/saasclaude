@@ -19,6 +19,12 @@ import { JsonLd } from '@/components/seo/JsonLd';
 // 공개 날짜가 된 예약 글도 늦어도 5분 안에 보이게
 export const revalidate = 300;
 
+// 빈 목록을 돌려주면 글 페이지를 처음 방문할 때 만들어 캐시해 둔다 (런타임 ISR).
+// 이게 없으면 revalidate가 있어도 방문마다 서버에서 다시 그린다. 글을 고치면 플랫폼 블로그 API가 revalidatePath로 바로 갱신한다
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 const abs = (u: string) => (u.startsWith('/') ? `${BLOG_BASE_URL}${u}` : u);
