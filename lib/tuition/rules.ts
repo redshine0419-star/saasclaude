@@ -1,3 +1,5 @@
+import { parseDateOnly } from '@/lib/students/input';
+
 /**
  * 수납 관리 규칙 (2026-12) — DB를 쓰지 않는 순수 함수. 화면과 서버가 같이 쓴다.
  * 더클은 돈을 받지 않는다: 학원이 직접 받은 교습비를 기록만 한다.
@@ -116,6 +118,14 @@ export function dueDateFor(period: string, billingDay: number, dueDays: number):
   return d.toISOString().slice(0, 10);
 }
 
+/** 달 중간 입학생은 납부 기한을 입학일 + 기한 일수로 (기본 기한보다 늦을 때만) */
+export function dueAfterEnroll(baseDue: string, enrolledOn: string, dueDays: number): string {
+  const d = new Date(`${enrolledOn}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() + Math.min(60, Math.max(0, Math.round(dueDays ?? 7))));
+  const own = d.toISOString().slice(0, 10);
+  return own > baseDue ? own : baseDue;
+}
+
 /**
  * 교습비 반환 금액 (교습기간 1개월 이내 기준) — 학원법 시행령 제18조 [별표 4], lib/refund.ts 문구와 같은 기준.
  * 학습자가 수강을 포기한 경우. 1개월을 넘는 기간은 반환 사유가 생긴 달만 이 기준, 나머지 달은 전액 반환이라 따로 더한다.
@@ -129,3 +139,18 @@ export function refundAmount(paid: number, totalUnits: number, usedUnits: number
   if (r < 1 / 2) return { amount: Math.floor(paid / 2), rule: '총 교습시간의 1/3이 지난 후 1/2이 지나기 전: 1/2 반환' };
   return { amount: 0, rule: '총 교습시간의 1/2이 지난 후: 반환하지 않음' };
 }
+
+export type PaymentInput = { amount?: unknown; method?: unknown; paidAt?: unknown; cashReceipt?: unknown; memo?: unknown };
+
+/** 납부 기록 입력 검사. 환불(method=refund)은 음수로 저장한다 */
+export function parsePayment(b: PaymentInput): { ok: true; data: { amount: number; method: string; paidAt: Date; cashReceipt: boolean; memo: string | null } } | { ok: false; error: string } {
+  const method = b.method;
+  if (!isPayMethod(method)) return { ok: false, error: '받은 방식을 골라 주세요.' };
+  const n = Number(b.amount);
+  if (!Number.isInteger(n) || n <= 0 || n > MAX_AMOUNT) return { ok: false, error: '금액은 0원보다 큰 원 단위 정수로 입력해 주세요.' };
+  const paidAt = parseDateOnly(b.paidAt);
+  if (!paidAt) return { ok: false, error: '날짜를 확인해 주세요.' };
+  const memo = typeof b.memo === 'string' ? b.memo.trim().slice(0, 200) || null : null;
+  return { ok: true, data: { amount: method === 'refund' ? -n : n, method, paidAt, cashReceipt: method === 'cash' || method === 'transfer' ? b.cashReceipt === true : false, memo } };
+}
+

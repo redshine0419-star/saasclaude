@@ -10,6 +10,7 @@ export type AccessAction =
   | 'view_student' | 'update_student' | 'delete_student'
   | 'view_leads' | 'update_lead'
   | 'view_sms'
+  | 'view_tuition' | 'update_tuition'
   | 'export_leads' | 'export_consents' | 'export_data';
 
 export const ACCESS_ACTION_LABEL: Record<AccessAction, string> = {
@@ -19,6 +20,8 @@ export const ACCESS_ACTION_LABEL: Record<AccessAction, string> = {
   view_leads: '상담 목록·연락처 열람',
   update_lead: '상담 정보 수정',
   view_sms: '보낼 문자(연락처 포함) 열람',
+  view_tuition: '수납(청구·납부) 열람',
+  update_tuition: '수납 기록 추가·수정',
   export_leads: '상담 목록 내려받기(CSV)',
   export_consents: '수신 동의 이력 내려받기(CSV)',
   export_data: '학원 데이터 전체 내보내기',

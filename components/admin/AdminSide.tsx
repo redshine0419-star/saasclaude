@@ -25,6 +25,7 @@ type ActiveKey =
   | 'grading'
   | 'students'
   | 'attendance'
+  | 'tuition'
   | 'billing'
   | 'feedback'
   | 'resources';
@@ -117,6 +118,7 @@ const ACTIVE_LABEL: Record<ActiveKey, string> = {
   grading: '채점함',
   students: '학생부',
   attendance: '출결',
+  tuition: '수납',
   billing: '결제',
   feedback: '의견 보내기',
   resources: '자료실',
@@ -135,6 +137,7 @@ export function AdminSide({ slug, tenantName, active }: AdminSideProps) {
       <SectionLabel>원생</SectionLabel>
       <NavItem href={`${base}/students`} label="학생부" active={active === 'students'} />
       <NavItem href={`${base}/attendance`} label="출결" active={active === 'attendance'} />
+      <NavItem href={`${base}/tuition`} label="수납" active={active === 'tuition'} />
 
       {kakaoOn && (
         <>

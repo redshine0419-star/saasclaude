@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validateItems, defaultItems, invoiceState, dueDateFor, shiftPeriod, isPeriod, refundAmount } from '@/lib/tuition/rules';
+import { dueAfterEnroll, validateItems, defaultItems, invoiceState, dueDateFor, shiftPeriod, isPeriod, refundAmount } from '@/lib/tuition/rules';
 
 const fees = [
   { id: 'f1', label: '중등 주 3회', amount: 300000, classId: 'c1' },
@@ -75,5 +75,26 @@ describe('환불 계산 (시행령 제18조 별표 4, 1개월 이내)', () => {
     expect(refundAmount(300000, 12, 4).amount).toBe(150000); // 1/3 지난 후
     expect(refundAmount(300000, 12, 6).amount).toBe(0); // 1/2 지난 후
     expect(refundAmount(0, 12, 0).amount).toBe(0);
+  });
+});
+
+import { parsePayment } from '@/lib/tuition/rules';
+describe('납부 기록 입력', () => {
+  it('환불은 음수로, 현금영수증은 현금·이체만', () => {
+    expect(parsePayment({ method: 'refund', amount: 10000, paidAt: '2027-03-02' })).toMatchObject({ ok: true, data: { amount: -10000 } });
+    expect(parsePayment({ method: 'card', amount: 10000, paidAt: '2027-03-02', cashReceipt: true })).toMatchObject({ ok: true, data: { cashReceipt: false } });
+    expect(parsePayment({ method: 'cash', amount: 10000, paidAt: '2027-03-02', cashReceipt: true })).toMatchObject({ ok: true, data: { cashReceipt: true } });
+  });
+  it('잘못된 값 거절', () => {
+    expect(parsePayment({ method: 'bitcoin', amount: 1, paidAt: '2027-03-02' }).ok).toBe(false);
+    expect(parsePayment({ method: 'card', amount: 0, paidAt: '2027-03-02' }).ok).toBe(false);
+    expect(parsePayment({ method: 'card', amount: 100, paidAt: '2027-02-30' }).ok).toBe(false);
+  });
+});
+
+describe('중간 입학 납부 기한', () => {
+  it('입학일 + 기한 일수가 더 늦으면 그 날', () => {
+    expect(dueAfterEnroll('2026-12-08', '2026-12-10', 7)).toBe('2026-12-17');
+    expect(dueAfterEnroll('2026-12-08', '2026-09-01', 7)).toBe('2026-12-08');
   });
 });
