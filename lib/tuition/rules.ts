@@ -17,7 +17,7 @@ export type PayMethod = 'card' | 'transfer' | 'cash' | 'link' | 'other' | 'refun
 export const PAY_METHOD_LABEL: Record<PayMethod, string> = {
   card: '카드', transfer: '계좌이체', cash: '현금', link: '결제 링크', other: '기타', refund: '환불',
 };
-export const isPayMethod = (m: unknown): m is PayMethod => typeof m === 'string' && m in PAY_METHOD_LABEL;
+export const isPayMethod = (m: unknown): m is PayMethod => typeof m === 'string' && Object.hasOwn(PAY_METHOD_LABEL, m);
 
 export type InvoiceState = 'issued' | 'partial' | 'paid' | 'overdue' | 'waived' | 'review';
 export const INVOICE_STATE_LABEL: Record<InvoiceState, string> = {
@@ -154,3 +154,14 @@ export function parsePayment(b: PaymentInput): { ok: true; data: { amount: numbe
   return { ok: true, data: { amount: method === 'refund' ? -n : n, method, paidAt, cashReceipt: method === 'cash' || method === 'transfer' ? b.cashReceipt === true : false, memo } };
 }
 
+
+/** 설정 › 수납 입력 검사. 기존 청구서의 기한은 바꾸지 않는다(새로 만드는 청구서부터) */
+export function parseTuitionSettings(b: { billingDay?: unknown; dueDays?: unknown; guide?: unknown }):
+  { ok: true; data: { tuitionBillingDay: number; tuitionDueDays: number; tuitionGuide: string | null } } | { ok: false; error: string } {
+  const day = Number(b.billingDay);
+  const due = Number(b.dueDays);
+  if (!Number.isInteger(day) || day < 1 || day > 28) return { ok: false, error: '청구일은 1일부터 28일 사이로 골라 주세요.' };
+  if (!Number.isInteger(due) || due < 0 || due > 60) return { ok: false, error: '납부 기한은 0일부터 60일 사이로 입력해 주세요.' };
+  const guide = typeof b.guide === 'string' ? b.guide.replace(/\r\n/g, '\n').trim().slice(0, 300) : '';
+  return { ok: true, data: { tuitionBillingDay: day, tuitionDueDays: due, tuitionGuide: guide || null } };
+}

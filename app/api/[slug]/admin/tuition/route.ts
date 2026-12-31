@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { tuitionAccess } from '@/lib/tuition/access';
 import { generateMonth } from '@/lib/tuition/server';
+import { createBillTasks } from '@/lib/tuition/notices';
+import { prisma } from '@/lib/prisma';
 import { isPeriod } from '@/lib/tuition/rules';
 import { logAccess } from '@/lib/security/access-log';
 
@@ -14,6 +16,8 @@ export async function POST(req: NextRequest, { params }: { params: Params }) {
   const body = await req.json().catch(() => null);
   if (!isPeriod(body?.period)) return NextResponse.json({ error: '청구 월을 확인해 주세요.' }, { status: 400 });
   const r = await generateMonth(a.tenantId, body.period, a.email);
+  const t = await prisma.tenant.findUnique({ where: { id: a.tenantId }, select: { tuitionBillingDay: true } });
+  const notices = await createBillTasks(a.tenantId, body.period, t?.tuitionBillingDay ?? 1);
   await logAccess(a.tenantId, a.email, 'update_tuition', { type: 'tuition_month', id: body.period }, req);
-  return NextResponse.json({ ok: true, ...r });
+  return NextResponse.json({ ok: true, ...r, notices });
 }

@@ -12,7 +12,7 @@ export type SmsRow = {
 };
 
 const BTN: React.CSSProperties = { height: 42, padding: '0 14px', borderRadius: 8, border: '1px solid #D5D0C6', background: '#FFFFFF', font: 'inherit', fontSize: 14, fontWeight: 600, cursor: 'pointer', color: '#1B2430' };
-const KIND_COLOR: Record<SmsKind, string> = { receipt: '#1E5645', reminder: '#1D4ED8', followup: '#8A5A00', test_link: '#6D28D9' };
+const KIND_COLOR: Record<SmsKind, string> = { receipt: '#1E5645', reminder: '#1D4ED8', followup: '#8A5A00', test_link: '#6D28D9', tuition_bill: '#0F766E', tuition_overdue: '#B42318' };
 const KIND_LABEL: Record<TemplatedSmsKind, string> = { receipt: '접수 확인', reminder: '레벨테스트 전날 안내', followup: '상담 후 안내' };
 const fmt = (iso: string) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(iso));
 

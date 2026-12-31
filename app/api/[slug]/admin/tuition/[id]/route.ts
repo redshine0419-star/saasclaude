@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { tuitionAccess } from '@/lib/tuition/access';
 import { replaceItems } from '@/lib/tuition/server';
+import { createBillTasks } from '@/lib/tuition/notices';
 import { logAccess } from '@/lib/security/access-log';
 
 type Params = Promise<{ slug: string; id: string }>;
@@ -14,12 +15,13 @@ export async function PATCH(req: NextRequest, { params }: { params: Params }) {
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== 'object') return NextResponse.json({ error: '요청이 올바르지 않습니다.' }, { status: 400 });
 
-  const inv = await prisma.tuitionInvoice.findFirst({ where: { id, tenantId: a.tenantId }, select: { id: true } });
+  const inv = await prisma.tuitionInvoice.findFirst({ where: { id, tenantId: a.tenantId }, select: { id: true, period: true, tenant: { select: { tuitionBillingDay: true } } } });
   if (!inv) return NextResponse.json({ error: '청구서를 찾을 수 없습니다.' }, { status: 404 });
 
   if (Array.isArray(body.items)) {
     const r = await replaceItems(a.tenantId, id, body.items);
     if (!r.ok) return NextResponse.json({ error: r.error }, { status: r.status });
+    await createBillTasks(a.tenantId, inv.period, inv.tenant.tuitionBillingDay); // 금액이 비어 있던 청구서도 안내가 생기게
   }
   const data: { note?: string | null; status?: string; waivedAt?: Date | null; waivedBy?: string | null } = {};
   if (typeof body.note === 'string') data.note = body.note.trim().slice(0, 300) || null;

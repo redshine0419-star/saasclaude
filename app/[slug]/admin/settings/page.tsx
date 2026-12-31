@@ -5,6 +5,7 @@ import { AccessLogCard } from './AccessLogCard';
 import { kakaoEnabled } from '@/lib/messaging/kakao-enabled';
 import { pushPublicKey } from '@/lib/push';
 import { SiteControlCard } from './SiteControlCard';
+import { TuitionSettingsCard } from './TuitionSettingsCard';
 import { adminSession } from '@/lib/demo-viewer';
 import { prisma } from '@/lib/prisma';
 import { getAdminMembership } from '@/lib/admin-auth';
@@ -101,6 +102,13 @@ export default async function AdminSettingsPage({
           devices={await Promise.all(pushDevices.map(async (d) => ({ id: d.id, label: d.label, email: d.email, createdAt: d.createdAt.toISOString(), lastUsedAt: d.lastUsedAt?.toISOString() ?? null, hash: await endpointHash(d.endpoint) })))}
           pushReplacesKakao={tenant.pushReplacesKakao}
           kakaoOn={kakaoEnabled()}
+        />
+        <TuitionSettingsCard
+          slug={slug}
+          isOwner={membership.role === 'owner'}
+          billingDay={tenant.tuitionBillingDay}
+          dueDays={tenant.tuitionDueDays}
+          guide={tenant.tuitionGuide ?? ''}
         />
         {membership.role === 'owner' && <AccessLogCard tenantId={tenant.id} slug={slug} />}
         <SiteControlCard

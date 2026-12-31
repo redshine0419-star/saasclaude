@@ -4,7 +4,10 @@ import { AdminSide } from '@/components/admin/AdminSide';
 import { studentPageAuth } from '@/lib/students/page-auth';
 import { maskPhone } from '@/lib/students/labels';
 import { SMS_KIND_LABEL, isSmsKind, isTemplatedSmsKind } from '@/lib/sms/tasks';
-import { testLinkSms } from '@/lib/sms/constants';
+import { testLinkSms, tuitionBillSms, tuitionOverdueSms } from '@/lib/sms/constants';
+import { createOverdueTasks, skipSettledTuitionTasks } from '@/lib/tuition/notices';
+import { paidByInvoice } from '@/lib/tuition/server';
+import { dateOnlyString } from '@/lib/format-date';
 import { fillSms, getSmsTemplates, DEFAULT_SMS_TEMPLATES } from '@/lib/sms/templates';
 import { SmsClient, type SmsRow } from './SmsClient';
 
@@ -33,6 +36,10 @@ export default async function SmsPage({ params }: Props) {
     data: { status: 'skipped', doneAt: now, doneBy: 'system' },
   });
 
+  // 교습비: 기한 지난 미납 안내를 만들고, 다 냈거나 면제된 청구서의 안내는 건너뛴다
+  await createOverdueTasks(tenant.id, now).catch(() => 0);
+  await skipSettledTuitionTasks(tenant.id, now).catch(() => undefined);
+
   const [todo, done, templates] = await Promise.all([
     prisma.smsTask.findMany({
       where: { tenantId: tenant.id, status: 'todo', dueAt: { lte: now } },
@@ -49,6 +56,13 @@ export default async function SmsPage({ params }: Props) {
     getSmsTemplates(tenant.id),
   ]);
 
+  const tuitionIds = [...todo, ...done].filter((t) => t.kind.startsWith('tuition_')).map((t) => t.refKey);
+  const [tuitionInvs, tuitionSettings] = await Promise.all([
+    tuitionIds.length ? prisma.tuitionInvoice.findMany({ where: { tenantId: tenant.id, id: { in: tuitionIds } }, select: { id: true, period: true, total: true, dueDate: true } }) : Promise.resolve([]),
+    prisma.tenant.findUnique({ where: { id: tenant.id }, select: { tuitionGuide: true } }),
+  ]);
+  const tuitionPaid = await paidByInvoice(tenant.id, tuitionInvs.map((i) => i.id));
+  const invById = new Map(tuitionInvs.map((i) => [i.id, i]));
   const base = process.env.NEXT_PUBLIC_BASE_URL ?? 'https://growweb.me';
   const toRow = (t: (typeof todo)[number]): SmsRow | null => {
     const kind = isSmsKind(t.kind) ? t.kind : 'receipt';
@@ -66,6 +80,24 @@ export default async function SmsPage({ params }: Props) {
         href: `/${slug}/admin/students/${t.student.id}`,
         hrefLabel: '학생부 보기 →',
         body: testLinkSms(tenant.name, t.student.name, t.attempt.test.title, `${base}/${slug}/test/${t.attempt.token}`),
+      };
+    }
+    if (kind === 'tuition_bill' || kind === 'tuition_overdue') {
+      const inv = invById.get(t.refKey);
+      if (!t.student || !inv) return null;
+      const phone = t.student.parentPhone || '';
+      const guide = tuitionSettings?.tuitionGuide ?? null;
+      return {
+        ...common,
+        name: `${t.student.name} 학부모님`,
+        grade: t.student.grade,
+        phone,
+        phoneMasked: phone ? maskPhone(phone) : '학부모 번호 없음',
+        href: `/${slug}/admin/tuition/${inv.id}`,
+        hrefLabel: '청구서 보기 →',
+        body: kind === 'tuition_bill'
+          ? tuitionBillSms({ academy: tenant.name, student: t.student.name, period: inv.period, amount: inv.total, dueDate: dateOnlyString(inv.dueDate), guide })
+          : tuitionOverdueSms({ academy: tenant.name, student: t.student.name, period: inv.period, remaining: Math.max(0, inv.total - (tuitionPaid.get(inv.id) ?? 0)), guide }),
       };
     }
     if (!t.lead || !isTemplatedSmsKind(kind)) return null;

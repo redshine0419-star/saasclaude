@@ -98,3 +98,20 @@ describe('중간 입학 납부 기한', () => {
     expect(dueAfterEnroll('2026-12-08', '2026-09-01', 7)).toBe('2026-12-08');
   });
 });
+
+import { parseTuitionSettings } from '@/lib/tuition/rules';
+import { tuitionBillSms, tuitionOverdueSms, isSmsKind } from '@/lib/sms/constants';
+describe('수납 설정·안내 문자', () => {
+  it('설정 범위', () => {
+    expect(parseTuitionSettings({ billingDay: 29, dueDays: 7 }).ok).toBe(false);
+    expect(parseTuitionSettings({ billingDay: 5, dueDays: 61 }).ok).toBe(false);
+    expect(parseTuitionSettings({ billingDay: 5, dueDays: 7, guide: '  ' })).toMatchObject({ ok: true, data: { tuitionGuide: null } });
+  });
+  it('안내 문자 문구', () => {
+    const b = tuitionBillSms({ academy: '바른수학', student: '김하늘', period: '2027-03', amount: 300000, dueDate: '2027-03-08', guide: '계좌 OO은행' });
+    expect(b).toBe('[바른수학] 김하늘 학생 3월 교습비 300,000원 안내드립니다. 3월 8일까지 내 주시면 됩니다.\n계좌 OO은행');
+    expect(tuitionOverdueSms({ academy: 'A', student: 'B', period: '2027-03', remaining: 200000, guide: null })).not.toContain('\n');
+    expect(isSmsKind('tuition_overdue')).toBe(true);
+    expect(isSmsKind('toString')).toBe(false);
+  });
+});

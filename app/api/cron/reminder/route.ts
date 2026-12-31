@@ -2,11 +2,13 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { createSmsTask } from '@/lib/sms/tasks';
 import { notifyOwner } from '@/lib/notify/owner';
+import { createOverdueTasks } from '@/lib/tuition/notices';
 
 // Vercel Cron: 0 9 * * * — 매일 18:00 KST (09:00 UTC)
 // 학부모에게 보낼 문자를 '보낼 문자'에 올리고 원장에게 알린다 (자동 발송하지 않는다 — 원장이 휴대폰 문자로 보낸다)
 //  - 레벨테스트 전날 안내: 내일(KST) 테스트가 확정된 상담
 //  - 상담 후 안내: 연락·테스트 뒤 2일 넘게 결정이 없는 최근 30일 상담 (정보성 — 광고 문구 금지)
+//  - 교습비 미납 안내: 납부 기한이 3일 넘게 지났는데 다 내지 않은 청구서 (수납 관리)
 
 const DAY = 24 * 3600 * 1000;
 const KST = 9 * 3600 * 1000;
@@ -48,6 +50,18 @@ export async function GET(req: Request) {
     if (await createSmsTask(l.tenantId, l.id, 'followup', now)) bump(l.tenantId);
   }
 
+  // 교습비 미납 안내 — 기한이 지난 청구서가 있는 학원만
+  const overdueTenants = await prisma.tuitionInvoice.findMany({
+    where: { status: 'issued', total: { gt: 0 }, dueDate: { lte: new Date(now.getTime() - 3 * DAY), gte: new Date(now.getTime() - 92 * DAY) } },
+    distinct: ['tenantId'],
+    select: { tenantId: true },
+    take: 1000,
+  });
+  for (const { tenantId } of overdueTenants) {
+    const n = await createOverdueTasks(tenantId, now).catch(() => 0);
+    for (let i = 0; i < n; i++) bump(tenantId);
+  }
+
   // 학원마다 한 번 알림 (데모 학원 제외)
   let notified = 0;
   for (const [tenantId, n] of created) {
@@ -56,7 +70,7 @@ export async function GET(req: Request) {
     await notifyOwner(tenantId, {
       kind: 'sms_due',
       title: `학부모에게 보낼 문자 ${n}건 — ${t.name}`,
-      body: '레벨테스트 전날 안내·상담 후 안내 문자가 준비되었습니다. 눌러서 휴대폰 문자로 보내 주세요.',
+      body: '레벨테스트 전날 안내·상담 후 안내·교습비 미납 안내 문자가 준비되었습니다. 눌러서 휴대폰 문자로 보내 주세요.',
       url: `/${t.slug}/admin/sms`,
       tag: 'sms-due',
     }).catch(() => undefined);
