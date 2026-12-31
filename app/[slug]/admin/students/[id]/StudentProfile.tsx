@@ -71,7 +71,7 @@ export function StudentProfile({ slug, student: s, classes, me, isOwner, today, 
   }
 
   async function withdraw() {
-    if (!confirm(`${s.name} 학생을 퇴원 처리할까요?\n\n퇴원하면 학생부(기본 정보·성격·메모·성적·출결)가 즉시 영구 삭제되고 되돌릴 수 없습니다. 필요한 자료는 설정 → 데이터 내보내기로 먼저 받아 두세요.`)) return;
+    if (!confirm(`${s.name} 학생을 퇴원 처리할까요?\n\n퇴원하면 학생부(기본 정보·성격·메모·성적·출결·수납 기록)가 즉시 영구 삭제되고 되돌릴 수 없습니다. 환불할 교습비가 있으면 아래 '수납'에서 먼저 계산·기록하고, 필요한 자료는 설정 → 데이터 내보내기로 먼저 받아 두세요.`)) return;
     const r = await send(api, 'DELETE');
     if (r.ok) router.push(`/${slug}/admin/students?withdrawn=1`);
     else setError(r.data.error ?? '퇴원 처리하지 못했습니다.');

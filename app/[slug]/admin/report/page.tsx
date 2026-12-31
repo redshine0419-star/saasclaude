@@ -4,6 +4,10 @@ import { prisma } from '@/lib/prisma';
 import { getAdminMembership } from '@/lib/admin-auth';
 import { AdminSide } from '@/components/admin/AdminSide';
 import { ReportClient } from './ReportClient';
+import Link from 'next/link';
+import { invoiceState } from '@/lib/tuition/rules';
+import { paidByInvoice } from '@/lib/tuition/server';
+import { kstToday, dateOnlyString } from '@/lib/format-date';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -105,6 +109,19 @@ export default async function AdminReportPage({ params }: Props) {
     sixMonthsEnrolled: aiLeads.filter((l) => l.status === 'enrolled').length,
   };
 
+  // 수납 요약 (이번 달) — 청구서가 있을 때만 보인다
+  const tInvs = await prisma.tuitionInvoice.findMany({ where: { tenantId: tenant.id, period: month }, select: { id: true, status: true, total: true, dueDate: true, _count: { select: { items: true } } } });
+  const tPaid = await paidByInvoice(tenant.id, tInvs.map((i) => i.id));
+  const tToday = kstToday();
+  const tuition = tInvs.length
+    ? {
+        billed: tInvs.filter((i) => i.status !== 'waived').reduce((a, i) => a + i.total, 0),
+        received: tInvs.reduce((a, i) => a + (tPaid.get(i.id) ?? 0), 0),
+        overdue: tInvs.filter((i) => invoiceState({ status: i.status, total: i.total, dueDate: dateOnlyString(i.dueDate), itemCount: i._count.items }, tPaid.get(i.id) ?? 0, tToday) === 'overdue').length,
+      }
+    : null;
+  const wonFmt = (n: number) => `${n.toLocaleString('ko-KR')}원`;
+
   return (
     <div style={{ display: 'flex', flex: 1, minHeight: '100vh', background: '#F4F2EE', color: '#1B2430', fontFamily: "'IBM Plex Sans KR','Apple SD Gothic Neo',sans-serif" }}>
       <div data-print-hide><AdminSide slug={slug} tenantName={tenant.name} active="report" /></div>
@@ -119,6 +136,19 @@ export default async function AdminReportPage({ params }: Props) {
           managerNote={report?.managerNote ?? null}
           messageSentCount={messageSentCount}
         />
+        {tuition && (
+          <section style={{ background: '#FFFFFF', borderRadius: 12, padding: 20, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+              <h2 style={{ margin: 0, fontSize: 18, flex: 1 }}>수납 요약</h2>
+              <Link href={`/${slug}/admin/tuition?period=${month}`} data-print-hide style={{ fontSize: 13, color: '#1E5645' }}>수납 보기 →</Link>
+            </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, fontSize: 15 }}>
+              <span>청구 <b>{wonFmt(tuition.billed)}</b></span>
+              <span>받은 금액 <b>{wonFmt(tuition.received)}</b></span>
+              <span>미납 <b style={{ color: tuition.overdue ? '#B42318' : undefined }}>{tuition.overdue}건</b></span>
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );

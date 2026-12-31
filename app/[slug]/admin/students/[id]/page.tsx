@@ -7,6 +7,9 @@ import { dateOnlyString, daysAgo, kstToday } from '@/lib/format-date';
 import { StudentProfile } from './StudentProfile';
 import { StudentTestsPanel, type StudentAttemptRow } from './StudentTestsPanel';
 import { reportStatus } from '@/lib/students/report';
+import { TuitionPanel, type TuitionHistoryRow } from './TuitionPanel';
+import { invoiceState } from '@/lib/tuition/rules';
+import { paidByInvoice } from '@/lib/tuition/server';
 
 type Props = { params: Promise<{ slug: string; id: string }> };
 
@@ -101,6 +104,22 @@ export default async function StudentPage({ params }: Props) {
     lastViewedAt: r.lastViewedAt?.toISOString() ?? null,
   }));
 
+  // 수납 이력 (최근 12개월) — 환불 계산용 수업 횟수: 교습비의 주 횟수 × 4, 지난 수업은 그 달 출석·지각
+  const invoices = await prisma.tuitionInvoice.findMany({
+    where: { tenantId: tenant.id, studentId: id },
+    orderBy: { period: 'desc' },
+    take: 12,
+    select: { id: true, period: true, status: true, total: true, dueDate: true, items: { where: { tenantId: tenant.id }, select: { kind: true, fee: { select: { sessionsPerWeek: true } } } } },
+  });
+  const invPaid = await paidByInvoice(tenant.id, invoices.map((i) => i.id));
+  const todayStr = kstToday();
+  const tuitionRows: TuitionHistoryRow[] = invoices.map((i) => {
+    const paid = invPaid.get(i.id) ?? 0;
+    const spw = i.items.find((x) => x.kind === 'tuition')?.fee?.sessionsPerWeek ?? null;
+    const usedSessions = student.attendances.filter((a) => dateOnlyString(a.date).startsWith(i.period) && (a.status === 'present' || a.status === 'late')).length;
+    return { id: i.id, period: i.period, total: i.total, paid, state: invoiceState({ status: i.status, total: i.total, dueDate: dateOnlyString(i.dueDate), itemCount: i.items.length }, paid, todayStr), totalSessions: spw ? spw * 4 : null, usedSessions };
+  });
+
   // 온라인 시험 (재원생에게 보낸 시험)
   const [tests, attempts] = await Promise.all([
     prisma.test.findMany({ where: { tenantId: tenant.id, archived: false, items: { some: {} } }, orderBy: { updatedAt: 'desc' }, select: { id: true, title: true } }),
@@ -117,6 +136,7 @@ export default async function StudentPage({ params }: Props) {
       <AdminSide slug={slug} tenantName={tenant.name} active="students" />
       <main style={{ flex: 1, minWidth: 0, padding: '32px 40px', maxWidth: 1180 }}>
         <StudentProfile slug={slug} student={data} classes={classes} me={email} isOwner={isOwner} today={kstToday()} reports={reports} />
+        <TuitionPanel slug={slug} isOwner={isOwner} today={todayStr} rows={tuitionRows} />
         {student.status === 'active' && <StudentTestsPanel slug={slug} studentId={id} studentName={student.name} tests={tests} attempts={attemptRows} />}
       </main>
     </div>

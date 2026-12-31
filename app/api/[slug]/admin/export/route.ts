@@ -58,6 +58,15 @@ export async function GET(req: NextRequest, { params }: { params: Params }) {
         notes: { where: { tenantId: tenant.id }, orderBy: { createdAt: 'asc' }, select: { createdAt: true, kind: true, body: true, authorEmail: true } },
         scores: { where: { tenantId: tenant.id }, orderBy: { examDate: 'asc' }, select: { kind: true, examDate: true, label: true, subject: true, score: true, maxScore: true, rankGrade: true, percentile: true, memo: true } },
         attendances: { where: { tenantId: tenant.id }, orderBy: { date: 'asc' }, select: { date: true, status: true, note: true } },
+        tuitionInvoices: {
+          where: { tenantId: tenant.id },
+          orderBy: { period: 'asc' },
+          select: {
+            period: true, dueDate: true, status: true, total: true, note: true,
+            items: { where: { tenantId: tenant.id }, orderBy: { sortOrder: 'asc' }, select: { kind: true, label: true, amount: true } },
+            payments: { where: { tenantId: tenant.id }, orderBy: { paidAt: 'asc' }, select: { paidAt: true, amount: true, method: true, cashReceipt: true, memo: true, recordedBy: true } },
+          },
+        },
       },
     }),
   ]);
@@ -101,6 +110,7 @@ export async function GET(req: NextRequest, { params }: { params: Params }) {
       notes: st.notes,
       scores: st.scores,
       attendances: st.attendances,
+      tuition: st.tuitionInvoices,
     })),
     reviews: reviews.map((r) => ({
       kind: r.kind,
