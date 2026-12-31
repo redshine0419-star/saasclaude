@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { AdminMobileBar } from './AdminMobileBar';
+import { AdminLogout } from './AdminLogout';
 import { AdminInboxNav, AdminBell } from './AdminInboxNav';
 import { kakaoEnabled } from '@/lib/messaging/kakao-enabled';
 
@@ -166,6 +167,7 @@ export function AdminSide({ slug, tenantName, active }: AdminSideProps) {
       <NavItem href={`${base}/settings`} label="설정" active={active === 'settings'} />
       <NavItem href={`${base}/feedback`} label="💬 의견 보내기" active={active === 'feedback'} />
       <NavItem href={`/${slug}`} label="내 홈페이지 보기 ↗" active={false} />
+      <AdminLogout />
     </>
   );
 
@@ -195,14 +197,6 @@ export function AdminSide({ slug, tenantName, active }: AdminSideProps) {
           <span style={{ fontSize: 13, fontWeight: 500, color: '#9AA3AF' }}>관리자</span>
         </div>
         {nav}
-        <div style={{ marginTop: 'auto' }}>
-          <Link
-            href="/auth/signin"
-            style={{ padding: 12, fontSize: 13, color: '#9AA3AF', textDecoration: 'none' }}
-          >
-            로그아웃
-          </Link>
-        </div>
       </aside>
     </>
   );
