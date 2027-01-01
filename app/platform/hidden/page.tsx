@@ -39,7 +39,7 @@ export default async function PlatformHiddenPage() {
         leads: t._count.leads,
         students: t._count.students,
         canRestore: true,
-        isDemo: t.slug.startsWith('demo'),
+        isDemo: t.slug.startsWith('demo-'),
       };
     })
     .sort((a, b) => Number(!!b.deletionRequestedAt) - Number(!!a.deletionRequestedAt) || b.hiddenDays - a.hiddenDays);

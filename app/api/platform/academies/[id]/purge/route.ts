@@ -19,7 +19,7 @@ export async function POST(req: NextRequest, { params }: { params: Params }) {
 
   const tenant = await prisma.tenant.findUnique({ where: { id }, select: { slug: true, status: true, published: true } });
   if (!tenant) return NextResponse.json({ error: '학원을 찾을 수 없습니다.' }, { status: 404 });
-  if (tenant.slug.startsWith('demo')) return NextResponse.json({ error: '데모 학원은 삭제할 수 없습니다.' }, { status: 400 });
+  if (tenant.slug.startsWith('demo-')) return NextResponse.json({ error: '데모 학원은 삭제할 수 없습니다.' }, { status: 400 });
   if (tenant.status === 'active' && tenant.published) {
     return NextResponse.json({ error: '공개 중인 학원은 삭제할 수 없습니다. 먼저 비공개로 바꿔 주세요.' }, { status: 409 });
   }

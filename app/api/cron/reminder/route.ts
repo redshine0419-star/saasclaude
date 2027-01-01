@@ -66,7 +66,7 @@ export async function GET(req: Request) {
   let notified = 0;
   for (const [tenantId, n] of created) {
     const t = await prisma.tenant.findUnique({ where: { id: tenantId }, select: { slug: true, name: true } });
-    if (!t || t.slug.startsWith('demo')) continue;
+    if (!t || t.slug.startsWith('demo-')) continue;
     await notifyOwner(tenantId, {
       kind: 'sms_due',
       title: `학부모에게 보낼 문자 ${n}건 — ${t.name}`,
