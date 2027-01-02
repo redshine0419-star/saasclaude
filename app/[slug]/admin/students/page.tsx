@@ -8,7 +8,7 @@ import { daysAgo, formatKstDate } from '@/lib/format-date';
 import { registrationCutoff } from '@/lib/students/registration';
 import JoinPanel from './JoinPanel';
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ q?: string; status?: string; classId?: string; withdrawn?: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ q?: string; status?: string; classId?: string; withdrawn?: string; consent?: string }> };
 
 const th: React.CSSProperties = { padding: '12px 14px', fontWeight: 600, textAlign: 'left', whiteSpace: 'nowrap' };
 const td: React.CSSProperties = { padding: '12px 14px', borderTop: '1px solid #EEEAE2', verticalAlign: 'middle', whiteSpace: 'nowrap' };
@@ -29,6 +29,7 @@ export default async function StudentsPage({ params, searchParams }: Props) {
     tenantId: tenant.id,
     ...(status === 'all' ? { status: { in: ['active', 'paused'] as StudentStatus[] } } : { status }),
     ...(sp.classId && { classId: sp.classId }),
+    ...(sp.consent === 'missing' && { consentAt: null }),
     ...(q && { OR: [{ name: { contains: q, mode: 'insensitive' } }, { school: { contains: q, mode: 'insensitive' } }, { grade: { contains: q } }] }),
   };
   const since = daysAgo(30);
@@ -99,7 +100,15 @@ export default async function StudentsPage({ params, searchParams }: Props) {
           ))}
         </div>
 
+        {sp.consent === 'missing' && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '10px 14px', borderRadius: 8, background: '#FFF7E6', color: '#7A4B00', fontSize: 14 }}>
+            <span style={{ flex: '1 1 220px' }}>동의 기록이 없는 학생만 보고 있습니다. 학생을 눌러 동의 받은 날과 방법을 기록해 주세요.</span>
+            <Link href={tabHref(status)} style={{ color: '#7A4B00', fontWeight: 700 }}>전체 보기</Link>
+          </div>
+        )}
+
         <form style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {sp.consent === 'missing' && <input type="hidden" name="consent" value="missing" />}
           <input type="hidden" name="status" value={status} />
           <input name="q" defaultValue={q} placeholder="이름·학교·학년 검색" style={{ flex: '1 1 200px', minWidth: 0, height: 40, padding: '0 12px', border: '1px solid #D5D0C6', borderRadius: 8, font: 'inherit', fontSize: 14, background: '#FFFFFF' }} />
           <select name="classId" defaultValue={sp.classId ?? ''} style={{ flex: '0 1 180px', minWidth: 0, height: 40, padding: '0 10px', border: '1px solid #D5D0C6', borderRadius: 8, font: 'inherit', fontSize: 14, background: '#FFFFFF' }}>

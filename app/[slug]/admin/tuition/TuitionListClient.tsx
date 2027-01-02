@@ -8,7 +8,7 @@ import { STATE_STYLE, won, card, btn, btnPrimary } from '@/lib/tuition/ui';
 import { PaymentForm } from './PaymentForm';
 
 export type TuitionRow = { id: string; studentName: string; grade: string | null; className: string | null; left: boolean; total: number; paid: number; dueDate: string; state: InvoiceState };
-type Props = { slug: string; period: string; today: string; rows: TuitionRow[]; missing: number; isOwner: boolean; hasGuide: boolean; billingDay: number; dueDays: number };
+type Props = { slug: string; period: string; today: string; rows: TuitionRow[]; missing: number; isOwner: boolean; hasGuide: boolean; billingDay: number; dueDays: number; initialFilter?: string };
 
 type Filter = 'all' | 'unpaid' | 'overdue' | 'paid' | 'review';
 const FILTERS: { key: Filter; label: string }[] = [
@@ -21,9 +21,9 @@ const FILTERS: { key: Filter; label: string }[] = [
 const match = (f: Filter, s: InvoiceState) =>
   f === 'all' || (f === 'unpaid' ? s === 'issued' || s === 'partial' || s === 'overdue' : s === f);
 
-export function TuitionListClient({ slug, period, today, rows, missing, isOwner, hasGuide, billingDay, dueDays }: Props) {
+export function TuitionListClient({ slug, period, today, rows, missing, isOwner, hasGuide, billingDay, dueDays, initialFilter }: Props) {
   const router = useRouter();
-  const [filter, setFilter] = useState<Filter>('all');
+  const [filter, setFilter] = useState<Filter>(FILTERS.find((f) => f.key === initialFilter)?.key ?? 'all');
   const [openId, setOpenId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);

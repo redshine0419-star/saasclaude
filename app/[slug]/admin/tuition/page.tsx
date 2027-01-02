@@ -9,7 +9,7 @@ import { TuitionListClient, type TuitionRow } from './TuitionListClient';
 
 export const dynamic = 'force-dynamic';
 
-type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ period?: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ period?: string; filter?: string }> };
 
 /** 수납 — 학원이 직접 받은 교습비를 월별로 기록한다. 더클은 돈을 받지 않는다 */
 export default async function TuitionPage({ params, searchParams }: Props) {
@@ -64,6 +64,7 @@ export default async function TuitionPage({ params, searchParams }: Props) {
           key={period}
           slug={slug}
           period={period}
+          initialFilter={sp.filter}
           today={today}
           rows={rows}
           missing={missing}

@@ -240,3 +240,11 @@
 @keyframes adm-jump-flash { 0%, 60% { box-shadow: 0 0 0 3px #F5B700; } 100% { box-shadow: 0 0 0 3px rgba(245, 183, 0, 0); } }
 .adm .adm-jump-flash { animation: adm-jump-flash 2.2s ease-out; }
 
+
+/* 대시보드 '오늘 할 일': 휴대폰에서는 버튼 대신 › 만 (글자 칸을 넓게) */
+.adm .adm-today-arrow { display: none; font-size: 24px; line-height: 1; color: #8A93A0; flex-shrink: 0; }
+@media (max-width: 480px) {
+  .adm .adm-today-cta { display: none !important; }
+  .adm .adm-today-arrow { display: block; }
+  .adm .adm-today-row { padding: 12px !important; gap: 10px !important; }
+}

@@ -6,6 +6,9 @@ import { getAdminMembership } from '@/lib/admin-auth';
 import { AdminSide } from '@/components/admin/AdminSide';
 import { SetupChecklist } from '@/components/admin/SetupChecklist';
 import { getSetupChecklist } from '@/lib/setup-checklist';
+import { TodayList } from '@/components/admin/TodayList';
+import { buildTodayItems } from '@/lib/today/items';
+import { loadTodayCounts } from '@/lib/today/server';
 import { BetaBanner } from '@/components/admin/BetaBanner';
 import { betaStatus, formatKstDate } from '@/lib/beta';
 
@@ -138,6 +141,7 @@ export default async function AdminDashboardPage({
 
   const recentNew = [...newLeads, ...followupLeads];
   const checklist = await getSetupChecklist(tenant);
+  const todayItems = buildTodayItems(await loadTodayCounts(tenant.id, now), { slug, isOwner: membership.role === 'owner', now });
 
   const totalLeads = thisMonthLeads.length;
   const conversionRate =
@@ -180,8 +184,8 @@ export default async function AdminDashboardPage({
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
           <div style={{ flex: '1 1 320px', minWidth: 0 }}>
-            <h1 style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>이번 달 현황</h1>
-            <div style={{ fontSize: 14, color: '#5A6270', marginTop: 4 }}>이번 달 상담·레벨테스트·등록 숫자와 오늘 연락할 상담을 한눈에 봅니다.</div>
+            <h1 style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>{tenant.name}</h1>
+            <div style={{ fontSize: 14, color: '#5A6270', marginTop: 4 }}>오늘 챙길 일과 이번 달 상담·등록 숫자를 한눈에 봅니다.</div>
           </div>
           <div style={{ display: 'flex', gap: 10 }}>
             <Link
@@ -207,8 +211,10 @@ export default async function AdminDashboardPage({
         </div>
 
         {betaBanner}
+        <TodayList items={todayItems} />
         <SetupChecklist items={checklist} slug={slug} welcome={welcome === '1'} />
 
+        <h2 style={{ margin: '8px 0 -8px', fontSize: 20, fontWeight: 700 }}>이번 달 현황</h2>
         {/* 4-col stat cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 16 }}>
           <div

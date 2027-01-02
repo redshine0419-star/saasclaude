@@ -5,7 +5,7 @@ import { studentPageAuth } from '@/lib/students/page-auth';
 import { maskPhone } from '@/lib/students/labels';
 import { SMS_KIND_LABEL, isSmsKind, isTemplatedSmsKind } from '@/lib/sms/tasks';
 import { testLinkSms, tuitionBillSms, tuitionOverdueSms } from '@/lib/sms/constants';
-import { createOverdueTasks, skipSettledTuitionTasks } from '@/lib/tuition/notices';
+import { tidySmsTasks } from '@/lib/sms/tidy';
 import { paidByInvoice } from '@/lib/tuition/server';
 import { dateOnlyString } from '@/lib/format-date';
 import { fillSms, getSmsTemplates, DEFAULT_SMS_TEMPLATES } from '@/lib/sms/templates';
@@ -22,23 +22,7 @@ export default async function SmsPage({ params }: Props) {
   await logAccess(tenant.id, email, 'view_sms', { type: 'sms', id: null });
   const now = new Date();
 
-  // 이미 의미가 없어진 할 일은 자동으로 건너뛴다: 결정이 끝난 상담의 후속 안내, 지난 테스트의 전날 안내
-  await prisma.smsTask.updateMany({
-    where: { tenantId: tenant.id, status: 'todo', kind: 'followup', lead: { status: { in: ['enrolled', 'not_enrolled'] } } },
-    data: { status: 'skipped', doneAt: now, doneBy: 'system' },
-  });
-  const staleReminders = await prisma.smsTask.findMany({ where: { tenantId: tenant.id, status: 'todo', kind: 'reminder' }, select: { id: true, refKey: true } });
-  const past = staleReminders.filter((r) => r.refKey && new Date(r.refKey) < now).map((r) => r.id);
-  if (past.length) await prisma.smsTask.updateMany({ where: { tenantId: tenant.id, id: { in: past } }, data: { status: 'skipped', doneAt: now, doneBy: 'system' } });
-
-  await prisma.smsTask.updateMany({
-    where: { tenantId: tenant.id, status: 'todo', kind: 'test_link', attempt: { status: 'submitted' } },
-    data: { status: 'skipped', doneAt: now, doneBy: 'system' },
-  });
-
-  // 교습비: 기한 지난 미납 안내를 만들고, 다 냈거나 면제된 청구서의 안내는 건너뛴다
-  await createOverdueTasks(tenant.id, now).catch(() => 0);
-  await skipSettledTuitionTasks(tenant.id, now).catch(() => undefined);
+  await tidySmsTasks(tenant.id, now);
 
   const [todo, done, templates] = await Promise.all([
     prisma.smsTask.findMany({
